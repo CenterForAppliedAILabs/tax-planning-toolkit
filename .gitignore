@@ -1,0 +1,6 @@
+# Archives and temp files stay out of the published repo
+*.zip
+calc.js
+*.log
+.DS_Store
+Thumbs.db

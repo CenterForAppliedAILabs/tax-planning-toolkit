@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README — Tax Planning Toolkit · System Guide & Annual Update Runbook</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
+    --line:#334155; --well:#0f1c31; --soft-ink:#cbd5e1; --code-ink:#d7e3f4;
+    --page-grad:linear-gradient(160deg,#0f172a 0%,#101c33 60%,#0d1b2e 100%);
+    --radius:14px; color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#eef2f7; --panel:#ffffff; --ink:#1a2433; --muted:#5c6b7f;
+    --accent:#0369a1; --green:#047857; --amber:#b45309; --red:#dc2626; --violet:#6d28d9;
+    --line:#c3cedd; --well:#eef2f8; --soft-ink:#3d4c60; --code-ink:#22334a;
+    --page-grad:linear-gradient(160deg,#f3f6fa 0%,#eaeff6 60%,#e5ecf4 100%);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page-grad); color:var(--ink); min-height:100vh; padding:24px 16px 70px;}
+  .wrap{max-width:980px; margin:0 auto;}
+  header{text-align:center; margin-bottom:22px;}
+  .badge{display:inline-block; background:#0ea5e91a; border:1px solid #0ea5e955; color:var(--accent);
+    border-radius:999px; padding:4px 13px; font-size:.78rem; margin-bottom:10px; font-weight:700;}
+  h1{font-size:1.7rem; letter-spacing:-.02em;}
+  h1 span{color:var(--accent);}
+  header p{color:var(--muted); margin-top:9px; font-size:.93rem; max-width:780px; margin-inline:auto;}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:18px;}
+  .btn{background:#0ea5e9; color:#06283d; border:none; border-radius:9px; padding:8px 13px;
+    font-size:.8rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block;}
+  .btn.ghost{background:var(--well); color:var(--accent); border:1px solid var(--accent);}
+  .btn.gray{background:var(--well); color:var(--muted); border:1px solid var(--line);}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:16px;}
+  h2{font-size:1.05rem; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  h3{font-size:.92rem; margin:14px 0 6px; color:var(--accent);}
+  p, li{font-size:.87rem; line-height:1.6; color:var(--soft-ink);}
+  p{margin:7px 0;}
+  ul, ol{margin:7px 0 7px 22px;}
+  li{margin:4px 0;}
+  b{color:var(--ink);}
+  code, pre{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem;}
+  code{background:var(--well); border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--code-ink);}
+  pre{background:var(--well); border:1px solid var(--line); border-radius:9px; padding:12px; overflow-x:auto;
+    color:var(--code-ink); line-height:1.5; margin:9px 0; white-space:pre;}
+  table{width:100%; border-collapse:collapse; font-size:.8rem; margin:9px 0;}
+  td,th{padding:6px 7px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left;}
+  th{color:var(--muted); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em;}
+  td:first-child{white-space:normal;}
+  .callout{background:var(--well); border-left:3px solid var(--accent); border-radius:0 9px 9px 0;
+    padding:10px 13px; margin:11px 0; font-size:.82rem; line-height:1.55; color:var(--soft-ink);}
+  .callout.green{border-left-color:var(--green);}
+  .callout.amber{border-left-color:var(--amber);}
+  .callout.red{border-left-color:var(--red);}
+  .callout.violet{border-left-color:var(--violet);}
+  .tag{font-size:.66rem; padding:2px 7px; border-radius:6px; font-weight:700; white-space:nowrap;}
+  .tag.g{background:#065f4633; color:var(--green);}
+  .tag.a{background:#78350f33; color:var(--amber);}
+  .tag.r{background:#7f1d1d33; color:var(--red);}
+  footer{font-size:.75rem; color:var(--muted); line-height:1.65; text-align:center; margin-top:8px;}
+  .copyright{margin-top:10px; font-size:.74rem;} .copyright a{color:var(--accent); text-decoration:none;} .copyright a:hover{text-decoration:underline;}
+  @media print{ body{background:white; color:#111;} .toolbar{display:none;} .card{border-color:#bbb;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">System Guide · Tax Year 2026 build · for humans and future AI agents</div>
+    <h1>Tax Planning <span>Toolkit</span> — README & Runbook</h1>
+    <p>A self-contained, offline, browser-based retirement tax planning suite for a pre-Medicare household (MFJ couple, 60s) with self-employment income, a large Traditional IRA, low-basis brokerage assets, Social Security decisions, ACA marketplace coverage, and five candidate states (UT · WY · ID · NV · AZ).</p>
+  </header>
+
+  <div class="toolbar">
+    <a class="btn gray" href="index.html" title="Back to toolkit home">🏠 Toolkit</a>
+    <a class="btn ghost" href="tax-calculator-2026.html">🧮 Open tax planner</a>
+    <a class="btn ghost" href="tax-tutor.html">🎓 Open tax tutor</a>
+    <a class="btn ghost" href="us-tax-deep-dive-2026.html">📄 Deep-dive report</a>
+    <button class="btn gray" id="btnTheme">🌙 Dark</button>
+  </div>
+
+  <!-- ============ 1. WHAT THIS IS ============ -->
+  <div class="card">
+    <h2>1. What this system is</h2>
+    <p>Four themed pages plus this guide, no build step, no dependencies, no server. Everything runs locally in a browser; data persists in <code>localStorage</code> only. <b><code>index.html</code> is the launch page</b> — the front door that links to everything below.</p>
+    <table>
+      <tr><th>File</th><th>Role</th><th>Where its numbers live</th></tr>
+      <tr><td><b>index.html</b></td><td>Launch page — the front door. Cards linking to the four pages below, with the shared theme toggle and the toolkit disclaimer.</td><td>Links only; no logic.</td></tr>
+      <tr><td><b>tax-calculator-2026.html</b></td><td>The engine. Full federal + state estimate, Schedule-D gain/loss netting, Solo 401(k), QCDs, RMD schedule, ACA premium tax credit with advance-credit payback modeling, prepayments + safe harbor, true-marginal-rate analysis, fill-the-bracket room finder, saved scenarios, tax-pro text export (with a raw data-only section), Form 1040 line map.</td><td>One <code>const T = {...}</code> block near the top of the <code>&lt;script&gt;</code> (search <code>2026 CONSTANTS</code>). All UI copy and helpers follow it.</td></tr>
+      <tr><td><b>test-engine.js</b></td><td>Engine regression harness (Node, no dependencies). Runs the golden scenarios below plus probes for every Dec-2026 feature. Run it after every edit to the calculator.</td><td>Reads the calculator's <code>&lt;script&gt;</code> directly — no duplicated numbers.</td></tr>
+      <tr><td><b>tax-tutor.html</b></td><td>Beginner tutorial with interactive labs (brackets, conversion cost, gain stacking, Social Security taxability, ACA credit, state comparison), notes, and an export. Its lessons point at the planner's current cards and features (Solo 401(k), QCDs, RMD card, room finder, prepayments/safe harbor, scenario workflow).</td><td>Its <b>own duplicated constants</b>: <code>BRACKETS_MFJ</code>, <code>LTCG_MFJ</code>, <code>FPL_COUPLE</code>, <code>stateInfo</code>, <code>acaPct()</code>, <code>LAB_STD_DED</code>, <code>LAB_NIIT_THRESHOLD</code>, the Idaho 0%-band literal in <code>renderState()</code>, and <code>taxableSS()</code>. <span class="tag a">must stay in sync with the calculator</span> — <code>test-engine.js</code> verifies it</td></tr>
+      <tr><td><b>us-tax-deep-dive-2026.html</b></td><td>Written reference: brackets, IRAs, Solo 401(k), RMDs/QCDs, capital gains and losses, five states, ACA cliff and payback, safe harbor, playbook, bibliography. Themed page with the shared dark/light toggle. <b>Single source of truth</b> — edit this file directly during annual updates; the interim markdown version was removed.</td><td>Every section mirrors the calculator's assumptions; <code>test-engine.js</code> checks that every parameter-table figure is present and equal to the calculator's <code>T</code> block.</td></tr>
+    </table>
+    <p><b>Storage keys:</b> <code>taxScenarios2026</code> (calculator scenarios), <code>taxInputs2026</code> (calculator auto-save of the current inputs — restored on reload), <code>taxRepayIncluded</code> (banner toggle: count the ACA payback in totals/rates), <code>toddsTaxTutorNotes2026</code> (tutor notes), <code>toddsTaxTheme</code> (shared dark/light preference). Rename the year suffix when re-pointing at a new tax year (old saved scenarios are year-specific anyway).</p>
+    <p><b>Cross-links:</b> calculator toolbar ↔ tutor; tutor "Related tools" → calculator + deep-dive. Renaming any file requires updating these hrefs.</p>
+  </div>
+
+  <!-- ============ 2. WHAT IS MODELED ============ -->
+  <div class="card">
+    <h2>2. Scope — what is modeled, and what is deliberately not</h2>
+    <h3>Modeled</h3>
+    <ul>
+      <li>Ordinary brackets (4 filing statuses), standard deduction + 65+ add-on, OBBBA senior bonus deduction (2025–2028, $6,000/person, MAGI phase-out)</li>
+      <li>LTCG/QDI stacking (0/15/20%), NIIT, Additional Medicare tax</li>
+      <li>SE tax with Social Security wage-base cap <b>coordinated with W-2 wages</b>, half-SE deduction, QBI deduction (threshold flag only, no wage/SSTB limits)</li>
+      <li><b>Solo 401(k) / SEP</b> for the Schedule C sole proprietor: employee deferral capped by the 402(g)+catch-up limit (age 60–63 super catch-up) and by SE earnings; optional employer share ≈ 20%; reduces AGI, QBI and IRA-deduction eligibility</li>
+      <li><b>Schedule D netting</b>: short-term vs long-term offset, $3,000/$1,500 capital-loss cap, carryforward out (and a carryforward-in input), holding-period toggle on the brokerage sale</li>
+      <li><b>Traditional IRA mechanics:</b> deduction phase-outs (covered / spouse-covered), catch-up, earned-income cap; <b>QCDs</b> at 70½+ (excluded from income, count toward the RMD); <b>Form 8606 basis</b> pro-rata; <b>10% early-distribution tax</b> under 59½; <b>RMD schedule</b> (Uniform Lifetime table, age-73 start) with growth and the effect of this year's conversion</li>
+      <li><b>Social Security:</b> per-spouse benefits, taxability (provisional income, simplified MFS rule), claiming-age helper (62–70 factors for FRA 67)</li>
+      <li><b>ACA:</b> applicable-percentage table, 400% FPL cliff, <b>advance-credit (APTC) payback with statutory caps below 400% FPL and uncapped above</b>, MFS ineligibility, <b>Medicare-eligibility guard</b> (65+ members leave the marketplace household; all-65+ ⇒ no PTC, full repayment)</li>
+      <li><b>Deductions:</b> standard + 65+ add-on, OBBBA senior bonus, <b>Schedule A breakdown</b> (mortgage interest, SALT with the OBBBA cap and MAGI phase-down, 7.5% medical floor, charity, other) — larger of the two is used</li>
+      <li><b>Prepayments &amp; safe harbor:</b> W-2 withholding, federal estimates, state estimates; balance due / refund; annual §6654 safe-harbor check (90% current vs 100%/110% prior-year)</li>
+      <li>States: UT (flat + taxpayer credit + SS credit), ID (flat, SS exempt, 0% band), AZ (flat + 25% LTCG subtraction, all assets), WY/NV (0%); <b>entered nonrefundable state credits</b> subtracted in every state</li>
+      <li>True marginal rate: recomputes everything for +1,000 of ordinary income or +1,000 of LTCG, including ACA credit loss, payback and early-distribution tax; the rates card shows the effective-rate fraction (numerator/denominator breakdown), a component waterfall of the marginal rate, and the phase-out mechanisms the engine detected</li>
+      <li><b>Fill-the-bracket room finder:</b> exact (bisection over the engine) extra ordinary / LTCG income to stay in each bracket, keep 0% gains, stay under NIIT, the ACA cliff, and the senior-deduction phase-out</li>
+    </ul>
+    <h3>Not modeled (stated in the tools' disclaimers)</h3>
+    <ul>
+      <li>AMT, IRMAA, monthly ACA reconciliation (annualized), Form 1095-A detail, Form 2210 quarterly timing / annualized-income method (the safe-harbor check is annual), state safe harbors</li>
+      <li>Child/dependent credits, 60%-of-AGI charity cap, QCD from basis, §72(t) exceptions, blindness add-on, state property/sales taxes, Part-Year residency math</li>
+      <li>QBI wage/SSTB limitations; multi-year conversions beyond this year (the RMD schedule assumes none)</li>
+      <li>Specific ID/AZ/UT credits beyond the modeled ones (use the "other state credits" input)</li>
+    </ul>
+  </div>
+
+  <!-- ============ 3. ANNUAL RUNBOOK ============ -->
+  <div class="card">
+    <h2>3. Annual update runbook — read this every year</h2>
+    <div class="callout violet"><b>Future AI agent (or future maintainer):</b> this is your job ticket. Work top to bottom, update the constants, then <b>run the regression tests in section 4 before declaring done</b>. Expect the whole job to be mostly mechanical unless Congress changed the ACA or OBBBA provisions (see the logic-change checklist).</div>
+
+    <h3>Step 1 — Gather sources (October–December is prime season)</h3>
+    <table>
+      <tr><th>What</th><th>Source</th><th>Typically announced</th></tr>
+      <tr><td>Brackets, std deduction, LTCG breakpoints, aged add-on, QBI threshold</td><td>IRS Revenue Procedure (2026 values = Rev. Proc. 2025-32; next year's = the new one)</td><td>Early October</td></tr>
+      <tr><td>IRA limits + phase-outs, 401(k) limits</td><td>IRS Newsroom (_notice titled "401(k) limit increases to … for &lt;year&gt;, IRA limit increases to …")</td><td>Early November</td></tr>
+      <tr><td>Social Security wage base</td><td>SSA (ssa.gov/oact/cola/cbb.html)</td><td>Early October</td></tr>
+      <tr><td>FPL for the coverage year</td><td>HHS poverty guidelines from the <b>prior</b> calendar year (2026 coverage uses the 2025 guidelines)</td><td>Mid-January of the prior year</td></tr>
+      <tr><td>State rates, exemptions, credits</td><td>UT Tax Commission certified rate + TC-40 instructions; Idaho Tax Commission; Arizona DOR</td><td>Spring</td></tr>
+    </table>
+
+    <h3>Step 2 — Update the calculator's <code>T</code> block</h3>
+    <p>Every key, what it means, and its 2026 value (this is your diff target for the next year):</p>
+    <table>
+      <tr><th>Key</th><th>Meaning</th><th>2026 value</th></tr>
+      <tr><td><code>T.std</code></td><td>Standard deduction (single/mfs, mfj, hoh)</td><td>16,100 / 32,200 / 24,150</td></tr>
+      <tr><td><code>T.aged</code></td><td>65+/blind add-on (OBBBA-reset base, indexed)</td><td>1,650 unmarried / 1,250 married</td></tr>
+      <tr><td><code>T.brackets</code></td><td>Ordinary brackets × 4 statuses</td><td>MFJ tops: 24,800 / 100,800 / 211,400 / 403,550 / 512,450 / 768,700</td></tr>
+      <tr><td><code>T.ltcg</code></td><td>0% and 15% LTCG breakpoints</td><td>MFJ 98,900 / 613,700</td></tr>
+      <tr><td><code>T.ira.limit / catchup</code></td><td>IRA limit / 50+ catch-up</td><td>7,500 / 1,000</td></tr>
+      <tr><td><code>T.ira.covered / spouse</code></td><td>Deduction phase-outs</td><td>81–91k, 128–148k, 238–248k; MFS 0–10k</td></tr>
+      <tr><td><code>T.se.base</code></td><td>SS wage base</td><td>184,500</td></tr>
+      <tr><td><code>T.qbiThr</code></td><td>§199A threshold (24%-bracket top)</td><td>403,550 MFJ / 201,775 others</td></tr>
+      <tr><td><code>T.fpl</code></td><td>FPL first-person + per-additional (prior-year HHS)</td><td>15,650 + 5,500</td></tr>
+      <tr><td><code>T.acaTable</code></td><td>Applicable-% control points <b>+ cliff status</b></td><td>Statutory 2–9.5% table; cliff above 400% (see Step 4)</td></tr>
+      <tr><td><code>T.niit / T.addlMed / T.ssBase</code></td><td>Static thresholds (statutory, never indexed)</td><td>200k/250k; 25k/34k, 32k/44k — verify, usually unchanged</td></tr>
+      <tr><td><code>T.states.*</code></td><td>UT rate/exemption/phase-outs + SS credit thresholds; ID rate + 0% band; AZ rate + subtraction</td><td>UT 4.5% (VERIFY certified rate), ID 5.3% + band (VERIFY), AZ 2.5% + 25% subtraction</td></tr>
+      <tr><td><code>T.senior</code></td><td>OBBBA senior bonus</td><td>6,000; 75k/150k thresholds — <b>expires after 2028</b></td></tr>
+      <tr><td><code>T.k401</code></td><td>Solo 401(k): 402(g) deferral, 50+ catch-up, age 60–63 super catch-up, 415(c) total</td><td>24,500 / 8,000 / 11,250 / 72,000 — <b>VERIFY</b> all but the deferral</td></tr>
+      <tr><td><code>T.qcd</code></td><td>QCD annual limit + age stand-in</td><td>108,000 (last confirmed) — <b>VERIFY 2026</b>; age 70 stands for 70½</td></tr>
+      <tr><td><code>T.salt</code></td><td>OBBBA SALT cap by status, MAGI phase-down threshold/rate/floor</td><td>40,400 MFJ/HOH · 20,200 single/MFS; 30% of MAGI over 500k (250k MFS), floor 10k</td></tr>
+      <tr><td><code>T.safeHarbor</code></td><td>§6654: 90% current, 100%/110% prior-year, prior-AGI threshold</td><td>statutory — verify, usually unchanged</td></tr>
+      <tr><td><code>T.rmd</code></td><td>RMD start age + Uniform Lifetime distribution periods (72–120)</td><td>73 (75 for born 1960+ — revisit ~2033); table is the 2022 final-reg version</td></tr>
+      <tr><td><code>T.ssClaim</code></td><td>Claiming-age % of PIA (FRA 67)</td><td>62→70% … 70→124%; FRA is 66+10m for those born 1959 — adjust if the household includes them</td></tr>
+    </table>
+
+    <h3>Step 3 — Mirror the tutor</h3>
+    <p>The tutor has its own copies: <code>BRACKETS_MFJ</code>, <code>LTCG_MFJ</code>, <code>FPL_COUPLE</code>, <code>stateInfo</code>, <code>acaPct()</code>, plus its lesson table (lesson 02) and lab hints. <span class="tag a">These duplicate the calculator — forgetting one is the #1 update bug.</span> After updating, the tutor's ACA lab, bracket table, and gain-stacking hint must show the new numbers. <code>test-engine.js</code> now compares every duplicated constant and the Social Security worksheet against the calculator's engine and fails on drift; it also guards stale prose (old Rev. Proc. numbers, retired “not modeled” claims) and checks that every hover-help key used in the tutor resolves. Run it after touching either file.</p>
+
+    <h3>Step 4 — Logic-change checklist (not just numbers)</h3>
+    <ul>
+      <li><b>ACA enhanced subsidies:</b> expired after 2025 — 2026 correctly uses the statutory 2–9.5% table + 400% cliff + repayment caps. <b>Each year, check whether Congress extended them.</b> If ever reinstated: restore the enhanced table (0–8.5%, no cliff), remove the cliff branch in <code>calc()</code> and <code>acaPct()</code>, and update all notes that mention the cliff.</li>
+      <li><b>Repayment caps</b> (<code>repayCap</code> in <code>calc()</code>): 700/2,600/3,550 MFJ and 350/1,300/2,150 single are statutory and NOT indexed — verify they still stand; they apply only below 400% FPL.</li>
+      <li><b>Senior bonus sunset:</b> <code>T.senior</code> applies 2025–2028. For TY2029, remove the seniorDed logic (calc, fed table row, export lines) — do not just zero it.</li>
+      <li><b>State rule changes:</b> AZ's 25% LTCG subtraction went "all assets" in 2026 (S.B. 1331) and the old acquisition-date checkbox was <b>removed entirely</b>. Watch for the same pattern: removing a rule means removing its input from <code>FIELDS</code>, <code>DEFAULTS</code>, the HTML, <code>calc()</code>, <code>render()</code>, and <code>renderState()</code> — missing one reference silently breaks the math.</li>
+      <li><b>RMD age:</b> tool assumes 73. Correct for anyone born 1951–1959; becomes 75 for those born 1960+ — revisit defaults around 2033.</li>
+      <li><b>Runbook note:</b> 2026 was also the first year with the enhanced-subsidy cliff in the tool; if you are reading this in 2027+, re-run the ACA notes wording (they currently say "2026 law").</li>
+    </ul>
+
+    <h3>Step 5 — Sweep the prose (mechanical but easy to miss)</h3>
+    <p>Grep all three HTML files for the old year (e.g. <code>grep -n "2025" *.html</code>). Intentional survivors: "2025-form line structure" notes (the IRS 2026 forms publish late — keep these until real 2026 forms exist), "2025–2028" senior-deduction window, "2025 HHS guidelines → 2026 coverage" FPL comments, and bibliography links to prior-year pronouncements. Update: titles, badges, glossary, <code>LINE_HELP</code> strings, AI-prompt templates (<code>buildPrompt</code>/<code>buildAIPrompt</code>), export report headers, export filename, localStorage keys, and the footer sources (point to the new Rev. Proc.).</p>
+
+    <h3>Step 6 — Rename & re-link</h3>
+    <ul>
+      <li><code>tax-calculator-2026.html</code> → next year; rename the deep-dive and README year labels to match.</li>
+      <li>Update hrefs in the tutor toolbar + "Related tools", the calculator footer, and any browser bookmarks.</li>
+      <li>Bump <code>taxScenarios2026</code> / <code>toodsTaxTutorNotes2026</code> keys and export filenames.</li>
+    </ul>
+  </div>
+
+  <!-- ============ 4. TESTING ============ -->
+  <div class="card">
+    <h2>4. Testing — how to prove the update didn't break anything</h2>
+    <div class="callout green"><b>Fast path:</b> run <code>node test-engine.js</code> from this folder (do Step 1 first — the harness does not syntax-check on its own). It evals the real engine under a DOM stub, runs every golden scenario in Step 3 plus ~100 probes for the Dec-2026 features (netting, Solo 401(k), RMD, room finder, safe harbor, QCD, Medicare guard, migration, export), and prints <code>ALL PASS</code> or the failures. When you update constants, update the expectations there. The manual recipe below is kept for understanding and for the tutor.</div>
+    <p>No test framework exists; the pattern below runs the page's real engine under Node with a DOM stub. It has caught real bugs (a corrupted template literal, a leftover removed-input reference). Always run it after edits.</p>
+
+    <h3>Step 1 — Syntax check both scripts</h3>
+<pre>awk '/&lt;script&gt;/{flag=1;next}/&lt;\/script&gt;/{flag=0}flag' tax-calculator-2026.html &gt; calc.js
+node --check calc.js
+# repeat for tax-tutor.html — both must print nothing (success)</pre>
+
+    <h3>Step 2 — Engine smoke test with a DOM stub</h3>
+    <p>The page's script ends with <code>render()</code>, which needs a DOM. Stub it, eval the extracted script, then call <code>calc()</code> directly. This stub is known-good:</p>
+<pre>const fs=require('fs');
+global.window={addEventListener(){},matchMedia:()=&gt;({matches:false})};
+global.document={querySelectorAll:()=&gt;[],querySelector:()=&gt;({classList:{add(){}}}),
+  getElementById:(id)=&gt;({addEventListener(){},style:{},classList:{toggle(){},add(){}},dataset:{},
+    checked:false,value:(id==="status"?"mfj":"0"),type:"text",tagName:(id==="status"?"SELECT":"INPUT")}),
+  addEventListener(){},documentElement:{dataset:{}}};
+global.localStorage={getItem:()=&gt;null,setItem(){},removeItem(){}};
+const src=fs.readFileSync('calc.js','utf8');
+eval(src+';global.__calc=calc;global.__DEFAULTS=DEFAULTS;');
+const calc=global.__calc, DEFAULTS=global.__DEFAULTS;
+// ...assertions below...</pre>
+    <div class="callout amber"><b>Why the status quirks matter:</b> <code>readInputs()</code> parses <code>status</code> as a SELECT (string) and everything else as a number — the stub must tag it <code>tagName:"SELECT"</code> with <code>value:"mfj"</code>, or <code>T.brackets[s]</code> is undefined and the page's own init <code>render()</code> crashes before your assertions run.</div>
+
+    <h3>Step 3 — Golden scenarios (TY2026 expected values)</h3>
+    <table>
+      <tr><th>Scenario</th><th>Inputs</th><th>Expected (TY2026)</th></tr>
+      <tr><td>Defaults regression</td><td><code>calc({...DEFAULTS})</code></td><td>fed ≈ 16,812 · UT ≈ 8,873 · total ≈ 25,684 · PTC 0 (over400=true) · repayment 0</td></tr>
+      <tr><td>Below-cliff ACA</td><td>seProfit 10,000, interest 5,000, qualDiv 20,000, ordDiv 1,000, sale 30,000/20,000</td><td>AGI ≈ 45,294 · ratio ≈ 2.14 · PTC ≈ 19,722</td></tr>
+      <tr><td>Wage-base cap</td><td>seProfit 500,000, acaOn false</td><td>seTax = <b>36,268.75</b> exactly (12.4% × 184,500 + 2.9% × 461,750)</td></tr>
+      <tr><td>Stacking example</td><td>MFJ, wages 80,000, sale 40,000/0, everything else 0, WY</td><td>taxable income 87,800 — ordinary portion 47,800 after the 40,000 preferential · at0=40,000 · at15=at20=0 · ordinary tax 5,240</td></tr>
+      <tr><td>Cliff payback</td><td>defaults + <code>aptc:20000</code></td><td>repayment = 20,000 (uncapped) · total ≈ 45,684</td></tr>
+      <tr><td>Capped payback</td><td>below-cliff inputs + <code>aptc:30000</code></td><td>excess ≈ 10,278 → repayment <b>2,600</b> (band cap)</td></tr>
+      <tr><td>MFS ineligibility</td><td><code>status:'mfs', aptc:10000</code></td><td>PTC 0 · repayment 10,000</td></tr>
+      <tr><td>No-excess payback</td><td>below-cliff inputs + <code>aptc:5000</code></td><td>repayment 0</td></tr>
+    </table>
+    <p>When you update for a new year, recompute this table by hand for two or three scenarios from the new Rev. Proc. numbers and replace the expectations — then the suite protects next year's update too.</p>
+
+    <h3>Step 4 — Browser walk-through</h3>
+    <ul>
+      <li>Toggle 🌙/☀️ — theme persists across both pages (shared <code>toddsTaxTheme</code> key).</li>
+      <li>Type <code>2500000</code> into any money field, tab out — it must reformat to <code>2,500,000</code>; typing with commas must parse.</li>
+      <li>Enter a large Roth conversion — the marginal-rate card should spike near the 400% FPL line when an advance credit is entered.</li>
+      <li>Save two scenarios — comparison card auto-opens with the payback rows.</li>
+      <li>Export (the planner's 📄 Export button) — confirm the year, KEY PARAMETERS block, and REPAYMENT lines are current.</li>
+      <li>Switch state to AZ — the 25% subtraction applies with no checkbox.</li>
+      <li>Refresh the page — the inputs you typed come back (auto-save); Reset returns to defaults.</li>
+      <li>Enter an IRA balance and a 5% return — the RMD card shows the first RMD at 73; raise the age to 75 and under-withhold to see the shortfall warning.</li>
+      <li>Enter last year's tax and some estimates — the prepayment card shows due/refund and the safe-harbor verdict; set both ages to 67 and watch the ACA card switch off.</li>
+      <li>Set SE profit to 40,000 and a Solo 401(k) deferral of 30,000 — the deferral is capped by SE earnings; tick the employer share and the QBI line drops too.</li>
+      <li>Sell at a loss (basis &gt; proceeds) — only $3,000 reaches income and the carryforward appears; export and confirm the <b>data-only</b> section lists raw inputs with no derived lines.</li>
+    </ul>
+  </div>
+
+  <!-- ============ 5. GOTCHAS ============ -->
+  <div class="card">
+    <h2>5. War stories — read before editing (each one actually happened)</h2>
+    <ul>
+      <li><span class="tag r">bug</span> <b>Nested template literal corrupted.</b> A conditional chunk inside a template (<code>${cond?`text`:""}</code>) lost its closing backtick during an edit — the page loaded blank results. <code>node --check</code> on the extracted script catches this in seconds. Always run it.</li>
+      <li><span class="tag r">bug</span> <b>Leftover reference to a removed input.</b> When the AZ acquisition-date checkbox was deleted from the HTML, one calc branch still read it — which would have zeroed Arizona's subtraction with no visible error. Grep the removed id across the whole file: <code>grep -n "inputId" file.html</code> must return nothing.</li>
+      <li><span class="tag r">bug</span> <b>Missing <code>$</code> helper in the tutor.</b> The tutor used <code>$()</code> hundreds of times without defining it — the entire script was dead on load and nobody noticed for two releases. If you touch a file, make its script actually initialize under the stub harness.</li>
+      <li><span class="tag a">edit-safety</span> <b>Edit batches are atomic.</b> If one <code>oldText</code> in a multi-edit call doesn't match, <b>none</b> apply. When a batch fails, re-issue all of it. Watch for: curly vs straight apostrophes, en-dash (–) vs hyphen, the U+2212 minus sign (−) vs hyphen in labels like "Tax − ACA credit", and <code>&amp;amp;</code> vs <code>&amp;</code> in hint text.</li>
+      <li><span class="tag a">edit-safety</span> <b>Read the real line, don't trust memory.</b> Two edits failed because the actual line had an extra <code>Effective rate</code> row or a SELECT branch the memory of it didn't include. <code>grep -n</code> first, paste from the file.</li>
+      <li><span class="tag a">verify</span> <b>Items flagged VERIFY in code comments</b> were best-effort figures at build time (2026 build: HOH 24%/32% tops, aged add-on amounts, Utah's certified 2026 rate/exemption/thresholds, Idaho's 2026 0% band). Replace them with published values on the next pass and delete the flag.</li>
+      <li><span class="tag a">verify</span> <b>The 2026 forms didn't exist at build time.</b> Line-map sections intentionally say "2025-form structure". When the IRS publishes the real 2026 forms, confirm the line numbers (13a/13b, Schedule 1-A lines 37/38, 8962 line 29) and drop the caveat.</li>
+      <li><span class="tag a">verify</span> <b>Golden-table labels must say which figure they compare.</b> "taxable 47,800" in the stacking example was really the <i>ordinary</i> portion (taxable income is 87,800). The first harness run "failed" against a correct engine. <code>test-engine.js</code> now asserts both numbers explicitly.</li>
+      <li><span class="tag a">verify</span> <b>Strict-mode eval hides helpers.</b> Under <code>"use strict"</code>, functions declared inside the eval'd script don't leak to <code>global</code> — the harness must export each one it calls (<code>global.__roomFinder=roomFinder</code> …) or you get <code>ReferenceError</code>s that look like missing code.</li>
+    </ul>
+  </div>
+
+  <!-- ============ 6. KEY DECISIONS ============ -->
+  <div class="card">
+    <h2>6. Design decisions & rationale (so future-you doesn't "fix" them back)</h2>
+    <ul>
+      <li><b>Federal breakdown card stays open; every other result card defaults closed.</b> The user asked for collapsible-below-summary and closed-by-default, but the federal math is the primary output. Deliberate exception — don't "fix" it without asking.</li>
+      <li><b>Payback is folded into <code>total</code></b> (and therefore into effective rate, true-marginal math, and scenario comparison) <b>but displayed as its own row/pill everywhere</b>. Repayment isn't income tax, but it IS filing-season cash — hiding it was exactly the user's complaint.</li>
+      <li><b>APTC input defaults to 0.</b> If a user never took advance credits, there is nothing to repay and old behavior is preserved bit-for-bit.</li>
+      <li><b>Money fields are text inputs</b> (comma-formatted, parsed with <code>parseNum</code>) because <code>&lt;input type="number"&gt;</code> cannot display thousands separators. Ages/counts stay numeric.</li>
+      <li><b>State tax is estimated from federal AGI</b> with each state's documented modifications — not a state-return simulator. UT's taxpayer credit uses the federal deduction + per-dependent exemption with a phase-out; this is a simplification of TC-40 worth keeping an eye on.</li>
+      <li><b>Simplified MFS SS rule</b> (85% of provisional) and MFS PTC ineligibility are statutory-guardrail approximations, flagged in the UI.</li>
+    </ul>
+  </div>
+
+  <!-- ============ 7. CHANGELOG ============ -->
+  <div class="card">
+    <h2>7. Changelog</h2>
+    <table>
+      <tr><th>When</th><th>Change</th></tr>
+      <tr><td>Dec 2026 refresh (TY2026 build 2)</td><td><b>Engine fixes:</b> Schedule-D ST/LT netting with the $3,000 loss cap and carryforward (plus a carryforward-in input and a short-term holding toggle); SE tax now coordinates with W-2 wages on the Social Security wage base; Medicare-eligibility guard on the ACA (65+ members leave the marketplace household; all 65+ ⇒ no PTC, full APTC repayment). <b>New:</b> Solo 401(k)/SEP (employee deferral + optional employer share, age 60–63 super catch-up, capped by SE earnings; counts as plan coverage), QCDs at 70½+, Form 8606 basis pro-rata, 10% early-distribution tax, RMD schedule (Uniform Lifetime table, growth, conversion effect, shortfall warning), fill-the-bracket room finder (exact bisection over the engine), prepayments + balance due/refund + annual §6654 safe-harbor check, per-spouse Social Security with a claiming-age helper, Schedule A breakdown (SALT cap with MAGI phase-down, 7.5% medical floor), entered state credits, validation notes, auto-save of current inputs (<code>taxInputs2026</code>). <b>Export:</b> raw <b>data-only section</b> (nothing computed), new computed sections and line-map rows. Old scenarios migrate on load (<code>ssAnnual</code> → <code>ss1</code>/<code>ss2</code>, new keys defaulted). Added <code>test-engine.js</code> (158 assertions). Labels fixed: footer "Sources (tax year 2026)", $184,500 wage base. <b>Scenarios:</b> "Save new scenario" never overwrites (an existing name gets " (2)", " (3)"…); a status line under the toolbar reports whether the current inputs are saved (green, with the save time), modified since loading a scenario (amber), or not saved yet; the matching chip is marked ● and the comparison header names it. Each chip also has an <b>update</b> button (and the status line shows <b>Update “Name”</b> when you've modified a loaded scenario): the one deliberate overwrite, confirmed before the saved snapshot is replaced. <b>Scenario notes:</b> a <b>📝 Scenario notes</b> panel (results card, also opened by the 📝 Notes toolbar button and the “📝 note” link in the status line) shows one block per saved scenario — name, ● current badge, load link and an autosaving textarea — so any scenario can be annotated without loading it; stored as <code>note</code> on the scenario object, never part of input matching, kept by update, shown as a 📝 chip tooltip, as the first row of the comparison card and in the export. The panel is rebuilt only when the set of scenarios changes, so typing never loses focus. The planner was renamed from “Retirement Tax Planner” to “Tax Planner” (page title, heading, index card, tutor link). Product names dropped the personal possessive everywhere it appears in display text: “Tax Planning Toolkit” (index and README title/heading; renamed from “Tax Planner Toolkit”), “Tax Tutor” (index card, tutor title/badge/heading, export header, clear-notes prompt, download filename), “Tax Planner” in the tutor and deep-dive links/badge. Every page footer carries © 2026 Applied AI Labs with a link to www.appliedailabs.com. The tutor file was renamed <code>todds-tax-tutor.html</code> → <code>tax-tutor.html</code> and every link re-pointed (index card, planner toolbar, deep-dive toolbar, README); <code>test-engine.js</code> now checks that every local link in all five pages resolves. Storage keys (<code>toddsTaxTheme</code>, <code>toddsTaxTutorNotes2026</code>) and file names are unchanged so saved data, links and bookmarks keep working. Toolbar tightened: “📄 Export” (was “Export for tax pro”), “🎓 Tax Tutor”, the theme button reads “☀️” in light mode (icon only) and “🌙 Dark” in dark mode, and the 📝 Scenario notes panel moved to the top position — a full-width card between the toolbar and the two-column grid, with one full-width block per scenario (name, ● current badge, load link, and a 4-row editor spanning the panel). An expandable <b>"How saving works"</b> guide sits under the chips (auto-saved current inputs vs. named snapshots that change only on update; five-step workflow; per-browser storage), the comparison card states what each column is, and <b>load</b> asks before replacing inputs that aren't saved anywhere. <b>Tutor aligned with the refreshed planner:</b> constants re-verified identical; lesson 03 no longer says the planner assumes withdrawals are fully taxable (basis, QCDs and the early-distribution tax are modeled); lesson 02 gained self-employment-tax (wage base shared with W-2 wages) and Solo 401(k) callouts; lesson 04 explains loss netting, the carryforward and the exact 0%-room finder; the lab and lesson 05–07 point to the rates card, RMD card, prepayments/safe-harbor card, per-spouse Social Security + claiming helper, Medicare guard, SALT-cap breakdown, state-credit input and the scenario workflow; case study and AI prompts now describe the 1099-NEC board-stipend/consulting household and the $1.3M / $3.5M pools consistently; glossary gained QCD, Solo 401(k), capital-loss cap, SALT cap, early-distribution tax and effective-vs-marginal entries; footer sources and export line map updated (Rev. Proc. 2025-32, Schedule 1 line 16, Schedule 2 line 10, payments lines); seven new hover-help entries. <b>Deep-dive aligned:</b> every parameter table re-verified against the engine; the "Big picture" flow now lists the above-the-line items, other taxes and the payback; the line map gained Solo 401(k), QCD, capital-loss, early-distribution and payment lines and describes the Schedule A breakdown; new sections on SE tax, Solo 401(k)/SEP, basis/QCD/early-tax/RMDs, losses and the room finder, SALT and state credits; six new playbook items; bibliography extended. <b>Room panel:</b> in-panel "how to read this" guide, a computed "tightest limit right now" callout, plain-English row notes (what each line means and what it's worth), a cell legend, "+ add to conversion" buttons, and an over-the-cliff "cut income by $X" hint. <b>Rates card</b> (was "Marginal-rate reality check"): side-by-side effective vs. marginal definitions, the effective-rate numerator/denominator math (plus the AGI and taxable-income variants), a per-component waterfall of the next $1,000 (ordinary and long-term gain) that sums exactly to the headline rate, and a plain-English list of detected mechanisms (SS torpedo, QBI cap, gain stacking, ACA slope/cliff, deduction phase-outs, Utah credit phase-outs). <b>Fixed:</b> the marginal rate no longer double-counts a falling <i>allowed</i> ACA credit when APTC was already received (only the refundable net credit is a separate cost — the payback is inside the tax delta), and "net premium + payback" now uses premiums actually paid (benchmark − APTC) + payback. The card opens with two side-by-side boxes (formula with your numbers, big figure, what it's for). <b>Banner toggle</b> "Include the ACA payback in the totals, rates and balance due" (<code>taxRepayIncluded</code>): uncheck to leave the payback out of every total, rate, waterfall, balance-due and comparison figure — the payback itself is still calculated and shown in the ACA card, and the export flags the exclusion. New VERIFY flags: 2026 Solo 401(k) catch-up / super catch-up / 415(c), QCD limit, HOH SALT cap, MFS phase-down threshold.</td></tr>
+      <tr><td>TY2026 build</td><td>Full 2026 parameter update (Rev. Proc. 2025-32, SSA 184,500 wage base, 2025 HHS FPL); ACA moved from "enhanced subsidy, no cliff" to statutory table + 400% cliff + APTC payback engine with statutory caps; AZ acquisition-date checkbox retired (S.B. 1331); UI: collapsible result cards (closed by default), dark/light theme with shared preference, comma-formatted money inputs, input panes default closed; files renamed to -2026; launch page added (<code>index.html</code>); fixed pre-existing missing <code>$</code> helper in tutor; deep-dive report converted from Markdown to a themed HTML page (<code>us-tax-deep-dive-2026.html</code>), which is now the single source of truth — the interim markdown file was removed.</td></tr>
+      <tr><td>TY2025 build (prior)</td><td>OBBBA update: standard deduction, senior bonus deduction (Schedule 1-A / line 13b), SALT-cap note; UT HB 106 4.5%, ID HB 40 5.3%; enhanced ACA subsidies (final year).</td></tr>
+    </table>
+    <p><b>Next-update reminders:</b> ① check ACA extension status first — it flips the biggest logic branch; ② senior bonus dies after 2028; ③ re-run the golden table with new expectations; ④ clear the VERIFY flags once official numbers land; ⑤ keep the three files' numbers identical (calculator = tutor = deep-dive).</p>
+  </div>
+
+  <footer class="card">
+    <div class="callout red">⚠️ <b>Educational estimate only — not tax, legal, or investment advice.</b> The tools exclude AMT, IRMAA, credits, QBI wage/SSTB limits, monthly ACA reconciliation, and other items noted in their disclaimers. Take the tax-pro export to a CPA or enrolled agent before acting on large conversions or sales.</div>
+    <p>Built September 2026 as an educational planning toolkit · figures per IRS Rev. Proc. 2025-32, SSA 2026 taxable maximum, 2025 HHS poverty guidelines, and state 2025/2026 publications (flagged items pending final state instructions).</p>
+    <p class="copyright">© 2026 <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">Applied AI Labs</a> · <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">www.appliedailabs.com</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY="toddsTaxTheme";
+  function apply(t){ document.documentElement.dataset.theme=t; var b=document.getElementById("btnTheme"); if(b) b.textContent = t==="light" ? "☀️ Light" : "🌙 Dark"; }
+  var theme=null; try{ theme=localStorage.getItem(KEY); }catch(e){}
+  if(theme!=="light" && theme!=="dark") theme=(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  apply(theme);
+  var btn=document.getElementById("btnTheme");
+  if(btn) btn.addEventListener("click", function(){ theme=(theme==="light")?"dark":"light"; try{ localStorage.setItem(KEY,theme); }catch(e){} apply(theme); });
+})();
+</script>
+</body>
+</html>

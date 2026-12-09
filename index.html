@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Planning Toolkit — Launch</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
+    --line:#334155; --well:#0f1c31; --soft-ink:#cbd5e1;
+    --page-grad:linear-gradient(160deg,#0f172a 0%,#101c33 60%,#0d1b2e 100%);
+    --radius:14px; color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#eef2f7; --panel:#ffffff; --ink:#1a2433; --muted:#4a5a70;
+    --accent:#0369a1; --green:#047857; --amber:#b45309; --red:#dc2626; --violet:#6d28d9;
+    --line:#c3cedd; --well:#eef2f8; --soft-ink:#3d4c60;
+    --page-grad:linear-gradient(160deg,#f3f6fa 0%,#eaeff6 60%,#e5ecf4 100%);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page-grad); color:var(--ink); min-height:100vh; padding:28px 16px 60px;}
+  .wrap{max-width:1020px; margin:0 auto;}
+  header{text-align:center; margin-bottom:22px;}
+  .badge{display:inline-block; background:#0ea5e91a; border:1px solid #0ea5e955; color:var(--accent);
+    border-radius:999px; padding:4px 13px; font-size:.78rem; margin-bottom:10px; font-weight:700;}
+  h1{font-size:1.9rem; letter-spacing:-.02em;}
+  h1 span{color:var(--accent);}
+  header p{color:var(--muted); margin-top:9px; font-size:.93rem; max-width:720px; margin-inline:auto; line-height:1.55;}
+  .topbar{display:flex; justify-content:center; margin-bottom:20px;}
+  .btn{background:var(--well); color:var(--muted); border:1px solid var(--line); border-radius:9px;
+    padding:8px 13px; font-size:.8rem; font-weight:700; cursor:pointer;}
+  .btn:hover{color:var(--accent); border-color:var(--accent);}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:780px){ .grid{grid-template-columns:1fr;} }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+    display:flex; flex-direction:column; transition:transform .15s, border-color .15s;}
+  .card:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .icon{font-size:1.7rem; margin-bottom:10px;}
+  .card h2{font-size:1.08rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .tag{font-size:.62rem; padding:2px 8px; border-radius:999px; font-weight:800; letter-spacing:.04em;}
+  .tag.primary{background:#0ea5e922; border:1px solid #38bdf966; color:var(--accent);}
+  .tag.learn{background:#065f4633; border:1px solid #34d39966; color:var(--green);}
+  .tag.ref{background:#4c1d9533; border:1px solid #a78bfa66; color:var(--violet);}
+  .tag.docs{background:#78350f33; border:1px solid #fbbf2466; color:var(--amber);}
+  .card p.desc{color:var(--soft-ink); font-size:.85rem; line-height:1.55; margin:9px 0 10px;}
+  ul.feat{list-style:none; margin:0 0 14px;}
+  ul.feat li{font-size:.78rem; color:var(--soft-ink); line-height:1.5; padding:3px 0 3px 18px; position:relative;}
+  ul.feat li::before{content:"▸"; position:absolute; left:2px; color:var(--accent);}
+  .open{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .open a{background:#0ea5e9; color:#06283d; text-decoration:none; font-weight:800; font-size:.83rem;
+    border-radius:9px; padding:10px 16px; display:inline-block;}
+  .open a:hover{filter:brightness(1.15);}
+  .open .file{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.68rem; color:var(--muted);}
+  footer{margin-top:22px; text-align:center; font-size:.75rem; color:var(--muted); line-height:1.7;}
+  footer a{color:var(--accent); text-decoration:none;} footer a:hover{text-decoration:underline;}
+  .copyright{margin-top:12px; font-size:.74rem;}
+  footer .disclaimer{margin-top:10px; padding:10px 13px; background:#7f1d1d22; border:1px solid #7f1d1d66;
+    border-radius:9px; color:#fca5a5; font-size:.76rem; line-height:1.55;}
+  html[data-theme="light"] footer .disclaimer{color:#b91c1c;}
+  @media print{ body{background:white; color:#111;} .topbar{display:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Tax Year 2026 · offline · no data leaves this folder</div>
+    <h1>Tax Planning <span>Toolkit</span></h1>
+    <p>Retirement tax planning for a pre-Medicare household: self-employment, a large Traditional IRA, low-basis brokerage sales, Social Security timing, ACA marketplace coverage with advance-credit payback, and the UT · WY · ID · NV · AZ decision.</p>
+  </header>
+
+  <div class="topbar">
+    <button class="btn" id="btnTheme">🌙 Dark</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🧮</div>
+      <h2>Tax Planner <span class="tag primary">PRIMARY TOOL</span></h2>
+      <p class="desc">The full-estimate engine. Model a whole year — 1099-NEC stipends and consulting, Solo 401(k), dividends, brokerage sales and losses, IRA withdrawals, QCDs and Roth conversions, RMDs ahead, Social Security, ACA credits and payback, prepayments and the safe harbor, and all five states.</p>
+      <ul class="feat">
+        <li>2026 brackets, deductions, LTCG stacking, NIIT, SE tax &amp; QBI</li>
+        <li>True marginal rate + fill-the-bracket room finder — what the next 1,000 USD really costs</li>
+        <li>ACA advance-credit payback modeling with statutory caps; Medicare-eligibility guard</li>
+        <li>RMD schedule, safe-harbor check, saved scenarios, five-state comparison, tax-pro export with a raw data-only section</li>
+      </ul>
+      <div class="open"><span class="file">tax-calculator-2026.html</span><a href="tax-calculator-2026.html">Open planner →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h2>Tax Tutor <span class="tag learn">LEARN</span></h2>
+      <p class="desc">A beginner-friendly, interactive course on how the return actually works — with labs you can slide around and notes you can hand to your CPA.</p>
+      <ul class="feat">
+        <li>Seven lessons: brackets, IRAs, gains, SS &amp; ACA, states, planning</li>
+        <li>Hands-on labs: conversion cost, 0%-gain stacking, ACA credit</li>
+        <li>Hover any Form 1040 line reference for plain-English help</li>
+        <li>Notes + progress saved locally; exportable tax-pro packet</li>
+      </ul>
+      <div class="open"><span class="file">tax-tutor.html</span><a href="tax-tutor.html">Open tutor →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="icon">📄</div>
+      <h2>US Tax Deep Dive <span class="tag ref">REFERENCE</span></h2>
+      <p class="desc">The written reference behind every number in the planner: 2026 brackets and deductions, IRAs, Solo 401(k), capital-gain and loss rules, Social Security and the ACA cliff, the five states, RMDs and QCDs, the safe harbor, and the year's planning playbook.</p>
+      <ul class="feat">
+        <li>Full 2026 parameter tables with sources</li>
+        <li>Form 1040 crosswalk — where each planner figure lands</li>
+        <li>State-by-state retirement-income treatment (UT·WY·ID·NV·AZ)</li>
+        <li>ACA cliff + payback rules; playbook keyed to the planner's cards</li>
+      </ul>
+      <div class="open"><span class="file">us-tax-deep-dive-2026.html</span><a href="us-tax-deep-dive-2026.html">Open report →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="icon">📘</div>
+      <h2>README &amp; Annual Runbook <span class="tag docs">MAINTAINER</span></h2>
+      <p class="desc">System documentation for humans and future AI agents: architecture, where every constant lives, the yearly update checklist, and the regression-test recipe.</p>
+      <ul class="feat">
+        <li>Annual update runbook — sources, constants, logic checklist</li>
+        <li>Golden test scenarios with expected values</li>
+        <li>Known gotchas and design decisions, documented</li>
+        <li>Changelog from TY2025 through the current build</li>
+      </ul>
+      <div class="open"><span class="file">readme.html</span><a href="readme.html">Open README →</a></div>
+    </div>
+  </div>
+
+  <footer>
+    Everything runs offline in your browser; scenarios, notes, and the theme preference are saved in this browser's local storage only.
+    <div class="disclaimer">⚠️ <b>Educational estimates only — not tax, legal, or investment advice.</b> The tools exclude AMT, IRMAA, credits, QBI wage/SSTB limits, monthly ACA reconciliation, and other items noted in each tool's disclaimer. Review the planner's tax-pro export with a CPA or enrolled agent before acting on large conversions or sales.</div>
+    <div class="copyright">© 2026 <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">Applied AI Labs</a> · <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">www.appliedailabs.com</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY="toddsTaxTheme";
+  function apply(t){ document.documentElement.dataset.theme=t; var b=document.getElementById("btnTheme"); if(b) b.textContent = t==="light" ? "☀️ Light" : "🌙 Dark"; }
+  var theme=null; try{ theme=localStorage.getItem(KEY); }catch(e){}
+  if(theme!=="light" && theme!=="dark") theme=(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  apply(theme);
+  var btn=document.getElementById("btnTheme");
+  if(btn) btn.addEventListener("click", function(){ theme=(theme==="light")?"dark":"light"; try{ localStorage.setItem(KEY,theme); }catch(e){} apply(theme); });
+})();
+</script>
+</body>
+</html>

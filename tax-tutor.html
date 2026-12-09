@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Tutor — 2026 Retirement Tax Planning Tutorial</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#1a2740; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
+    --line:#334155; --line-soft:#2c3b52; --well:#0f1c31; --well2:#1a2740;
+    --soft-ink:#cbd5e1; --code-ink:#d7e3f4; --tip-bg:#0b1629; --tip-ink:#e2e8f0; --disclaimer-ink:#fca5a5;
+    --page-grad:linear-gradient(160deg,#0f172a 0%,#101c33 60%,#0d1b2e 100%);
+    --radius:14px; color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#eef2f7; --panel:#ffffff; --panel2:#f1f5fa; --ink:#1a2433; --muted:#4a5a70;
+    --accent:#0369a1; --green:#047857; --amber:#b45309; --red:#dc2626; --violet:#6d28d9;
+    --line:#c3cedd; --line-soft:#d9e2ec; --well:#eef2f8; --well2:#e6edf6;
+    --soft-ink:#3d4c60; --code-ink:#22334a; --tip-bg:#ffffff; --tip-ink:#111827; --disclaimer-ink:#b91c1c;
+    --page-grad:linear-gradient(160deg,#f3f6fa 0%,#eaeff6 60%,#e5ecf4 100%);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page-grad);color:var(--ink);
+    min-height:100vh;padding:24px 16px 70px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  header{text-align:center;margin-bottom:18px;}
+  header h1{font-size:2rem;letter-spacing:-.03em;}
+  header h1 span{color:var(--accent);}
+  header p{color:var(--muted);margin:9px auto 0;font-size:.94rem;line-height:1.55;max-width:850px;}
+  .badge{display:inline-block;background:#0ea5e91a;border:1px solid #0ea5e955;color:var(--accent);
+    border-radius:999px;padding:4px 13px;font-size:.78rem;margin-bottom:10px;font-weight:700;}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:16px;position:sticky;top:10px;z-index:20;box-shadow:0 10px 28px #0003;}
+  .progress-wrap{flex:1 1 230px;min-width:210px;}
+  .progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.73rem;font-weight:700;margin-bottom:5px;}
+  .progress-track{height:9px;background:var(--well);border-radius:999px;overflow:hidden;border:1px solid var(--line);}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:999px;transition:width .25s;}
+  .btn{background:#0ea5e9;color:#06283d;border:none;border-radius:9px;padding:9px 13px;font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .btn.ghost{background:var(--well);color:var(--accent);border:1px solid var(--accent);}
+  .btn.gray{background:var(--well);color:var(--muted);border:1px solid var(--line);}
+  .btn.green{background:#065f46;color:#d1fae5;border:1px solid #34d39988;}
+  .btn:hover{filter:brightness(1.14);}
+  a.btn{text-decoration:none;display:inline-block;}
+  .layout{display:grid;grid-template-columns:185px 1fr;gap:16px;align-items:start;}
+  .side{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;}
+  .side h3{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+  .side-hint{font-size:.68rem;color:var(--muted);line-height:1.45;margin:-2px 0 8px;}
+  .side a{display:flex;align-items:center;gap:7px;color:var(--soft-ink);text-decoration:none;font-size:.77rem;padding:8px 7px;border-radius:8px;line-height:1.2;}
+  .side a:hover,.side a.active{background:#0ea5e922;color:var(--accent);}
+  .side .num{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:800;font-size:.68rem;width:18px;}
+  .side .check{margin-left:auto;color:var(--green);display:none;}
+  .side a.done .check{display:block;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin-bottom:15px;}
+  .card h2{font-size:1.13rem;line-height:1.25;margin-bottom:9px;display:flex;align-items:center;gap:8px;}
+  .card h3{font-size:.96rem;margin:13px 0 7px;}
+  .lesson{font-size:.88rem;line-height:1.62;color:var(--soft-ink);}
+  .lesson p{margin:8px 0;}
+  .lesson ul,.lesson ol{margin:8px 0 8px 20px;}
+  .lesson li{margin:5px 0;}
+  .lesson b{color:var(--ink);}
+  .topic-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;}
+  .topic-num{background:#0ea5e922;border:1px solid #38bdf966;color:var(--accent);border-radius:8px;
+    font-size:.72rem;font-weight:900;padding:4px 7px;line-height:1.1;flex:none;}
+  .topic-head h2{margin:0;flex:1;}
+  .topic-sub{color:var(--muted);font-size:.77rem;margin:0 0 12px 38px;}
+  details.topic{scroll-margin-top:92px;}
+  details.topic>summary{cursor:pointer;list-style:none;display:block;position:relative;
+    border-bottom:1px solid transparent;border-radius:11px 11px 0 0;}
+  details.topic>summary::-webkit-details-marker{display:none;}
+  details.topic>summary:hover{background:var(--well2);}
+  details.topic>summary .topic-head{margin-bottom:4px;}
+  details.topic>summary .topic-sub{margin-bottom:0;}
+  details.topic>summary::after{content:"▸ collapsed";position:absolute;right:4px;top:17px;
+    color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.03em;}
+  details.topic[open]>summary{border-bottom-color:var(--line);padding-bottom:13px;margin-bottom:14px;}
+  details.topic[open]>summary::after{content:"▾ open";color:var(--accent);}
+  .topic-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:13px 0 4px;}
+  .topic-tools .btn{font-size:.77rem;padding:8px 11px;}
+  .topic-tools label{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--muted);font-size:.75rem;font-weight:700;}
+  .topic-tools input{accent-color:var(--green);width:15px;height:15px;}
+  .callout{background:var(--well);border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:10px 13px;margin:11px 0;font-size:.8rem;line-height:1.52;color:var(--soft-ink);}
+  .callout.green{border-left-color:var(--green);}.callout.amber{border-left-color:var(--amber);}.callout.red{border-left-color:var(--red);}.callout.violet{border-left-color:var(--violet);}
+  .quote{font-family:Georgia,serif;color:var(--soft-ink);background:var(--well);border-left:3px solid var(--violet);padding:10px 14px;border-radius:0 9px 9px 0;font-size:.84rem;line-height:1.55;margin:10px 0;}
+  .source{font-size:.72rem;color:var(--muted);line-height:1.45;margin-top:8px;}
+  .source a{color:var(--accent);text-decoration:none;}.source a:hover{text-decoration:underline;}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;}
+  .chip{background:var(--well);border:1px solid var(--line);border-radius:999px;color:var(--soft-ink);padding:5px 9px;font-size:.73rem;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .mini{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;}
+  .mini h3{font-size:.88rem;margin:0 0 7px;color:var(--ink);}
+  .mini p{font-size:.78rem;color:var(--soft-ink);line-height:1.48;margin:5px 0;}
+  label{display:block;font-size:.78rem;font-weight:800;margin:9px 0 5px;color:var(--soft-ink);}
+  input[type=number],input[type=text],select,textarea{width:100%;background:var(--well);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.88rem;outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px #38bdf922;}
+  input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;}
+  output{font-variant-numeric:tabular-nums;color:var(--accent);font-size:.9rem;}
+  .range-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;}
+  .metric{background:var(--well);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;}
+  .metric span{display:block;color:var(--muted);font-size:.67rem;text-transform:uppercase;letter-spacing:.04em;}
+  .metric b{display:block;color:var(--ink);font-size:.94rem;margin-top:3px;font-variant-numeric:tabular-nums;}
+  .metric b.good{color:var(--green);}.metric b.warn{color:var(--amber);}
+  .hint{font-size:.73rem;color:var(--muted);line-height:1.45;margin-top:6px;}
+  table{width:100%;border-collapse:collapse;font-size:.8rem;}
+  td,th{padding:7px 5px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:left;}
+  th{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;}
+  td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .state-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;}
+  .state-buttons button{background:var(--well);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 4px;cursor:pointer;font-size:.76rem;font-weight:800;}
+  .state-buttons button.on{background:#0ea5e922;border-color:var(--accent);color:var(--accent);}
+  .state-buttons small{display:block;color:var(--muted);font-weight:500;font-size:.65rem;margin-top:2px;}
+  .checklist{list-style:none;margin:9px 0!important;padding:0!important;}
+  .checklist li{display:flex;gap:8px;align-items:flex-start;background:var(--well);border:1px solid var(--line);border-radius:8px;padding:8px 9px;margin:6px 0;}
+  .checklist input{margin-top:2px;accent-color:var(--green);flex:none;}
+  .checklist label{margin:0;font-weight:500;color:var(--soft-ink);line-height:1.42;cursor:pointer;}
+  .checklist input:checked+label{text-decoration:line-through;color:var(--muted);}
+  .note-box{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;}
+  .note-box h3{margin:0 0 5px;color:var(--green);font-size:.86rem;}
+  .note-box textarea{min-height:100px;resize:vertical;line-height:1.45;font-size:.78rem;}
+  .note-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;}
+  .note-tools .btn{padding:7px 10px;font-size:.74rem;}
+  .note-status{font-size:.7rem;color:var(--muted);}
+  .line-trigger{cursor:help;text-decoration:underline dotted #38bdf999;text-underline-offset:3px;}
+  .line-ref{display:inline-block;margin:0 2px;padding:2px 6px;border:1px solid #38bdf855;border-radius:5px;color:var(--accent);font-size:.68rem;font-weight:800;white-space:nowrap;vertical-align:middle;text-decoration:none;}
+  .line-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .line-hover-tip{position:fixed;z-index:90;display:none;width:min(395px,calc(100vw - 24px));background:var(--tip-bg);color:var(--tip-ink);border:1px solid #38bdf988;border-radius:10px;box-shadow:0 12px 30px #0009;padding:11px 13px;pointer-events:none;font-size:.77rem;line-height:1.45;}
+  .line-hover-tip.show{display:block;}
+  .line-hover-tip .tip-title{color:var(--accent);font-weight:800;font-size:.84rem;}.line-hover-tip .tip-line{color:var(--tip-ink);font-size:.71rem;margin-top:2px;}.line-hover-tip .tip-desc{color:var(--tip-ink);margin-top:6px;}.line-hover-tip .tip-cta{color:var(--muted);font-size:.68rem;margin-top:7px;}
+  .pop{position:fixed;z-index:100;display:none;width:min(520px,calc(100vw - 24px));max-height:min(80vh,670px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--accent);border-radius:var(--radius);box-shadow:0 20px 55px #000b;padding:16px;}
+  .pop.show{display:block;}
+  .pop-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .pop-kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.64rem;font-weight:900;}.pop h3{color:var(--accent);font-size:1rem;margin-top:3px;line-height:1.3;}.pop-line{color:var(--tip-ink);font-size:.74rem;margin-top:4px;line-height:1.4;}.pop-desc{color:var(--tip-ink);font-size:.81rem;line-height:1.5;margin:12px 0 10px;}.pop-source{font-size:.7rem;color:var(--muted);line-height:1.4;margin-top:8px;}.pop-source a{color:var(--accent);}
+  .pop-close{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;cursor:pointer;font-size:1.1rem;line-height:1;padding:4px 8px;flex:none;}.pop-close:hover{border-color:var(--accent);color:var(--ink);}
+  .pop-label{display:block;color:var(--ink);font-size:.77rem;font-weight:800;margin:8px 0 5px;}.pop textarea{width:100%;min-height:145px;resize:vertical;background:var(--well);color:var(--code-ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.71rem;line-height:1.45;}.pop-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:9px;flex-wrap:wrap;}.pop-actions .btn{padding:8px 11px;font-size:.77rem;}
+  .ai-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px;}
+  .ai-row .ai-help-label{font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+  .ai-link{display:inline-flex;align-items:center;background:var(--well);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.75rem;font-weight:700;color:var(--accent);text-decoration:none;cursor:pointer;}
+  .ai-link:hover{border-color:var(--accent);background:#0ea5e922;filter:brightness(1.08);}
+  .ai-hint{margin-top:7px;}
+  .ai-toast{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;background:#065f4622;border:1px solid #34d39966;border-radius:8px;padding:8px 10px;font-size:.74rem;line-height:1.4;color:var(--soft-ink);}
+  .ai-toast.show{display:flex;}
+  .ai-toast-msg{font-weight:700;color:var(--ink);}
+  .ai-toast-quiet{display:inline-flex;align-items:center;gap:5px;font-size:.71rem;color:var(--muted);cursor:pointer;}
+  .ai-toast-quiet input{accent-color:var(--green);width:14px;height:14px;margin:0;}
+  .ai-toast .btn{padding:5px 9px;font-size:.7rem;}
+  .overlay{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:120;padding:20px;}.overlay.show{display:flex;}.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(900px,96vw);max-height:90vh;display:flex;flex-direction:column;padding:16px;}.modal h3{margin-bottom:10px;font-size:1rem;}.modal textarea{flex:1;min-height:58vh;background:var(--well);color:var(--code-ink);border:1px solid var(--line);border-radius:9px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;line-height:1.5;white-space:pre;}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;}
+  .glossary{columns:2;column-gap:30px;}.glossary details{break-inside:avoid;margin:0 0 9px;}.glossary summary{cursor:pointer;color:var(--accent);font-weight:800;font-size:.82rem;}.glossary p{color:var(--soft-ink);font-size:.76rem;line-height:1.45;margin-top:4px;}
+  .preset-row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;}
+  .preset-row .btn{font-size:.73rem;padding:7px 10px;}
+  .tower{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--well);margin:10px 0 8px;}
+  .tower .seg{display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;overflow:hidden;white-space:nowrap;min-width:0;}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;margin:6px 0 2px;}
+  .legend-row{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--soft-ink);}
+  .legend-row .sw{width:11px;height:11px;border-radius:3px;flex:none;}
+  .legend-row .amt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;white-space:nowrap;}
+  .legend-row.dim{opacity:.42;}
+  @media(max-width:720px){.legend{grid-template-columns:1fr;}}
+  footer{font-size:.75rem;color:var(--muted);line-height:1.65;}footer h3{color:var(--ink);font-size:.93rem;margin-bottom:8px;}footer a{color:var(--accent);text-decoration:none;}footer a:hover{text-decoration:underline;}.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;}
+  .copyright{margin-top:12px;font-size:.74rem;}
+  .disclaimer{margin-top:12px;padding:10px 12px;background:#7f1d1d22;border:1px solid #7f1d1d66;border-radius:9px;color:var(--disclaimer-ink);line-height:1.5;}
+  @media(max-width:920px){.layout{grid-template-columns:1fr;}.side{position:static;display:flex;gap:5px;overflow-x:auto;padding:8px;}.side h3{display:none;}.side a{min-width:max-content;}.side .check{display:none;}}
+  @media(max-width:720px){body{padding:15px 10px 50px;}header h1{font-size:1.65rem;}.grid2{grid-template-columns:1fr;}.grid3{grid-template-columns:1fr;}.calc-results{grid-template-columns:1fr 1fr;}.source-grid{grid-template-columns:1fr;}.glossary{columns:1;}.toolbar{position:static;}.state-buttons{grid-template-columns:repeat(5, minmax(54px,1fr));}}
+  @media print{body{background:white;color:#111;padding:0}.toolbar,.side,.topic-tools,.note-box,.line-hover-tip,.pop,.overlay{display:none!important}.card,.mini{background:white;border:1px solid #bbb;color:#111;break-inside:avoid}.lesson,.hint,.source,footer{color:#333}a{color:#111}.line-ref{color:#111;border-color:#777}.progress-track{border-color:#777}.progress-fill{background:#555}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Tax Tutor · Tax Year 2026 · Retirement planning edition</div>
+    <h1>Tax <span>Tutor</span></h1>
+    <p>A beginner-friendly, interactive tour of the federal tax return, Traditional IRAs, Roth conversions, long-term capital gains, Social Security, ACA subsidies, and the UT · WY · ID · NV · AZ choices in the planner. Learn one topic at a time, ask an AI for a deeper explanation, and capture questions for your tax professional.</p>
+  </header>
+
+  <div class="toolbar">
+    <a class="btn gray" href="index.html" title="Back to toolkit home">🏠 Toolkit</a>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 topics complete</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <a class="btn ghost" href="tax-calculator-2026.html">🧮 Open tax planner</a>
+    <button class="btn green" id="btnSaveAll">💾 Save notes</button>
+    <button class="btn ghost" id="btnExport">📄 Export for tax pro</button>
+    <button class="btn gray" id="btnClear">Clear saved notes</button>
+    <button class="btn gray" id="btnTheme" title="Toggle dark / light mode">🌙 Dark</button>
+    <span id="globalStatus" class="note-status" aria-live="polite"></span>
+  </div>
+
+  <div class="layout">
+    <nav class="side" aria-label="Tutorial topics">
+      <h3>Lessons</h3>
+      <div class="side-hint">Lessons start collapsed — click a title or use this menu.</div>
+      <a href="#start" data-nav="start"><span class="num">01</span>Start here<span class="check">✓</span></a>
+      <a href="#ordinary" data-nav="ordinary"><span class="num">02</span>Ordinary income<span class="check">✓</span></a>
+      <a href="#ira" data-nav="ira"><span class="num">03</span>IRAs &amp; conversions<span class="check">✓</span></a>
+      <a href="#gains" data-nav="gains"><span class="num">04</span>Capital gains<span class="check">✓</span></a>
+      <a href="#tax-lab"><span class="num" style="width:auto">🧪</span>One-year lab<span class="check">✓</span></a>
+      <a href="#ss-aca" data-nav="ss-aca"><span class="num">05</span>SS &amp; ACA<span class="check">✓</span></a>
+      <a href="#states" data-nav="states"><span class="num">06</span>Five states<span class="check">✓</span></a>
+      <a href="#planning" data-nav="planning"><span class="num">07</span>Planning &amp; tax pro<span class="check">✓</span></a>
+    </nav>
+
+    <main>
+      <details class="card topic" id="start" data-topic="start">
+        <summary>
+        <div class="topic-head"><span class="topic-num">01</span><h2>Start here: read a tax return as a flow</h2></div>
+        <div class="topic-sub">The order matters more than the vocabulary.</div>
+        </summary>
+        <div class="lesson">
+          <p>Think of the return as a series of filters. Income enters first. Above-the-line adjustments create AGI. A standard or itemized deduction, the QBI deduction, and the senior deduction (2025–2028) reduce taxable income. Then the IRS applies ordinary brackets and the qualified-dividend/capital-gain rules, adds other taxes, and subtracts credits.</p>
+          <div class="callout blue"><b>Beginner shortcut:</b> whenever you ask “what will this $1 of conversion or sale cost?”, follow it through <b>AGI → taxable income → tax → benefits and phase-outs</b>. A tax bracket alone is not the whole answer.</div>
+          <div class="callout violet"><b>Case study for this course:</b> use the companion planner for an MFJ couple over age 62 with ACA coverage, about $1.3 million in Traditional IRA assets, roughly $3.5 million of unrealized long-term gains in low-basis brokerage shares, 1099-NEC board stipends from two for-profit universities plus occasional AI and business-coaching consulting (Schedule C, no separate entity), dividends and interest, and an optional Social Security claim. The balances are planning context; the tax return reports the year's distributions, income, gains, and deductions.</div>
+          <div class="grid2">
+            <div class="mini">
+              <h3>Income lines to recognize</h3>
+              <div class="chips">
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="wages">1040 1a / 1z</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="taxable-interest">1040 2b</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="tax-exempt-interest">1040 2a</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="qualified-dividends">1040 3a</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="ira-withdrawal">1040 4a / 4b</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="social-security">1040 6a / 6b</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">1040 7a</span>
+              </div>
+              <p class="hint">Hover any blue line reference. Click it to open a plain-English explanation and a copyable AI prompt.</p>
+            </div>
+            <div class="mini">
+              <h3>Totals and tax lines</h3>
+              <div class="chips">
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="agi">1040 11a / 11b AGI</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="deductions">1040 12e</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="qbi">1040 13a</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="senior">1040 13b</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="taxable-income">1040 15</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="regular-tax">1040 16</span>
+                <span class="chip line-trigger" role="button" tabindex="0" data-help-key="federal-total">1040 24</span>
+              </div>
+            </div>
+          </div>
+          <div class="quote">“Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income.” — Form 1040, line 15.</div>
+          <div class="source">Primary form: <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">IRS Form 1040</a> · <a href="https://www.irs.gov/instructions/i1040gi">instructions</a> (2025 form; 2026 line structure)</div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="start">✨ Copy AI prompt for this lesson</button><label class="complete-label"><input class="complete-checkbox" type="checkbox" data-topic-check="start"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="start" placeholder="What income lines or totals are confusing? Write a question, an amount to verify, or a document you need to find."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="start">Save this note</button><span class="note-status" data-note-status="start"></span></div></div>
+      </details>
+
+      <details class="card topic" id="ordinary" data-topic="ordinary">
+        <summary>
+        <div class="topic-head"><span class="topic-num">02</span><h2>Ordinary income and the 2026 brackets</h2></div>
+        <div class="topic-sub">Wages are not the only ordinary income.</div>
+        </summary>
+        <div class="lesson">
+          <p>Ordinary income includes wages, self-employment profit, taxable interest, ordinary dividends, short-term gains, and taxable Traditional-IRA distributions. A Roth conversion generally joins that same ordinary-income pile. The tax rates are progressive: each rate applies only to the dollars inside that band.</p>
+          <p>For a 2026 married-filing-jointly return, the ordinary brackets run through <b>10%, 12%, 22%, 24%, 32%, 35%, and 37%</b>. The calculator applies them to the ordinary portion of taxable income, not to every dollar of gross cash flow.</p>
+          <div class="mini">
+            <h3>Explore the 2026 MFJ ordinary brackets</h3>
+            <label for="ordinarySlider">Illustrative ordinary taxable income <output id="ordinarySliderOut">$100,000</output></label>
+            <input type="range" id="ordinarySlider" min="0" max="800000" step="5000" value="100000">
+            <div class="calc-results">
+              <div class="metric"><span>Bracket tax</span><b id="ordinaryTax">$0</b></div>
+              <div class="metric"><span>Top marginal rate</span><b id="ordinaryRate">0%</b></div>
+              <div class="metric"><span>Next $1,000</span><b class="warn" id="ordinaryNext">$0</b></div>
+            </div>
+            <p class="hint">Illustration only: excludes capital gains, SE tax, QBI, credits, state tax, and ACA effects. This is the regular-tax component that helps explain <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="regular-tax">Form 1040 line 16</span>.</p>
+          </div>
+          <table>
+            <tr><th>2026 MFJ ordinary rate</th><th>Taxable income through</th></tr>
+            <tr><td>10%</td><td>$24,800</td></tr><tr><td>12%</td><td>$100,800</td></tr><tr><td>22%</td><td>$211,400</td></tr><tr><td>24%</td><td>$403,550</td></tr><tr><td>32%</td><td>$512,450</td></tr><tr><td>35%</td><td>$768,700</td></tr><tr><td>37%</td><td>over $768,700</td></tr>
+          </table>
+          <p class="hint">The bracket applies to taxable income, not gross cash flow. Click <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="taxable-income">Form 1040 line 15</span> to see what feeds that amount.</p>
+          <div class="callout amber"><b>Planning interaction:</b> a conversion can fill ordinary brackets and also push qualified dividends or long-term gains out of the 0% capital-gain band. It can raise ACA MAGI and make more Social Security taxable at the same time.</div>
+          <div class="grid2">
+            <div class="mini">
+              <h3>Self-employment tax in 2026</h3>
+              <p>Net Schedule C profit (the 1099-NEC board stipends and consulting, less expenses — no separate entity needed) is multiplied by 92.35% to get SE earnings. Social Security tax (12.4%) applies only to the part of the <b>$184,500 wage base not already used by W-2 wages</b>; Medicare (2.9%) applies to all SE earnings. Half of the tax is an above-the-line deduction. The planner coordinates W-2 wages and SE profit on the wage base automatically.</p>
+              <div class="chips"><span class="chip line-trigger" role="button" tabindex="0" data-help-key="se-tax">Sch SE 12 → Sch 2 4</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="half-se">Sch SE 13 → Sch 1 15</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="additional-medicare">Addl Medicare → Sch 2 11</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="self-employment">Sch C 31 → 1040 8</span></div>
+            </div>
+            <div class="mini">
+              <h3>Solo 401(k): the biggest MAGI lever for 1099-NEC income</h3>
+              <p>A sole proprietor with no employees can adopt a Solo 401(k): an employee deferral of up to <b>$24,500</b> plus the 50+ catch-up ($8,000; $11,250 at ages 60–63 — VERIFY 2026), never more than SE earnings, plus an optional employer share of about 20% of SE earnings. It lowers AGI <i>and</i> the QBI base, and adopting one makes you a workplace-plan participant for the IRA phase-out. The planner models it in the Work income section.</p>
+              <div class="chips"><span class="chip line-trigger" role="button" tabindex="0" data-help-key="solo-401k">Sch 1 16 → 1040 10</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="qbi">QBI → 1040 13a</span></div>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="self-employment">Schedule C 31 → Schedule 1 3 → 1040 8</span>
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="taxable-interest">1040 2b taxable interest</span>
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="ordinary-dividends">1040 3b ordinary dividends</span>
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="short-term-gains">Schedule D → 1040 7a</span>
+          </div>
+          <div class="source">Source: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">Form 1040</a></div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="ordinary">✨ Copy AI prompt for this lesson</button><label><input class="complete-checkbox" type="checkbox" data-topic-check="ordinary"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="ordinary" placeholder="List wages, business profit, interest, ordinary dividends, or other income you need to confirm from a W-2, 1099, or Schedule C."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="ordinary">Save this note</button><span class="note-status" data-note-status="ordinary"></span></div></div>
+      </details>
+
+      <details class="card topic" id="ira" data-topic="ira">
+        <summary>
+        <div class="topic-head"><span class="topic-num">03</span><h2>Traditional IRAs and Roth conversions</h2></div>
+        <div class="topic-sub">A conversion is a tax decision, not just an investment move.</div>
+        </summary>
+        <div class="lesson">
+          <p>A Traditional-IRA withdrawal and a Roth conversion are generally reported with IRA distributions. The gross amount is shown on <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="ira-withdrawal">Form 1040 lines 4a / 4b</span>; the taxable amount is what enters federal AGI. The planner adjusts for after-tax basis (Form 8606 pro-rata against your 12/31 balance), excludes qualified charitable distributions from age 70½, and applies the 10% early-distribution tax under 59½; rollovers and other exceptions still need a CPA.</p>
+          <p>A deductible contribution is different: it is an above-the-line adjustment through <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="ira-contribution">Schedule 1 line 20 → Form 1040 line 10</span>. Workplace-plan coverage and income can limit the deduction even when a contribution is allowed.</p>
+          <div class="mini">
+            <h3>2026 IRA contribution and deduction checkpoints</h3>
+            <table><tr><th>Rule</th><th>Quick reference</th></tr><tr><td>Contribution limit</td><td>$7,500 per person</td></tr><tr><td>Catch-up at age 50+</td><td>+$1,000</td></tr><tr><td>Earned-income rule</td><td>Compensation is required</td></tr><tr><td>Deductible contribution destination</td><td>Schedule 1 line 20 → Form 1040 line 10</td></tr></table>
+            <p class="hint">Deduction phase-outs can apply when a taxpayer or spouse is covered by a workplace plan. Ask the tax pro to verify MAGI, filing status, and the exact contribution year.</p>
+          </div>
+          <div class="grid2">
+            <div class="mini">
+              <h3>Conversion cost lab</h3>
+              <label for="iraBase">Illustrative ordinary taxable income before conversion</label>
+              <input type="text" inputmode="decimal" id="iraBase" value="60,000">
+              <label for="iraConversion">Proposed Roth conversion <output id="iraConversionOut">$100,000</output></label>
+              <input type="range" id="iraConversion" min="0" max="500000" step="5000" value="100000">
+              <div class="calc-results">
+                <div class="metric"><span>Tax before</span><b id="iraTaxBefore">$0</b></div>
+                <div class="metric"><span>Tax after</span><b id="iraTaxAfter">$0</b></div>
+                <div class="metric"><span>Added regular tax</span><b class="warn" id="iraTaxAdded">$0</b></div>
+              </div>
+              <p class="hint">Illustrative MFJ regular tax only. The planner's <b>Effective vs. marginal rate</b> card does the full version for your real numbers — ACA credit loss, the Social Security torpedo, gain stacking, NIIT and state tax are all in its waterfall.</p>
+            </div>
+            <div class="mini">
+              <h3>Conversion checklist</h3>
+              <ul class="checklist">
+                <li><input type="checkbox" id="iraCheck1"><label for="iraCheck1">Compare the conversion with current bracket room.</label></li>
+                <li><input type="checkbox" id="iraCheck2"><label for="iraCheck2">Check ACA MAGI and the 2026 subsidy cliff.</label></li>
+                <li><input type="checkbox" id="iraCheck3"><label for="iraCheck3">Project RMDs beginning at age 73 — the planner's RMD card shows the schedule and how a conversion now shrinks it.</label></li>
+                <li><input type="checkbox" id="iraCheck4"><label for="iraCheck4">Ask about withholding, estimates (the planner's prepayments card checks the safe harbor), and IRMAA lookback.</label></li>
+                <li><input type="checkbox" id="iraCheck5"><label for="iraCheck5">Check Solo 401(k) room on the 1099-NEC income before fixing the conversion size.</label></li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout violet"><b>Think in years:</b> converting before RMDs can reduce future forced income, but the best amount is not automatically “fill the 24% bracket.” The real marginal cost may include lost ACA credits, extra taxable Social Security, state tax, NIIT, and later Medicare surcharges.</div>
+          <div class="chips"><span class="chip line-trigger" role="button" tabindex="0" data-help-key="roth-conversion">Roth conversion → 1040 4a / 4b</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="qcd">QCD → 1040 4a (marked)</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="early-withdrawal">Early-distribution tax → Sch 2 10</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="agi">AGI → 1040 11a / 11b</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="qbi">QBI → 1040 13a</span></div>
+          <div class="source">Sources: <a href="https://www.irs.gov/publications/p590a">IRS Publication 590-A</a> · <a href="https://www.irs.gov/taxtopics/tc560">IRS Topic 560</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">Form 1040</a></div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="ira">✨ Copy AI prompt for this lesson</button><label><input class="complete-checkbox" type="checkbox" data-topic-check="ira"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="ira" placeholder="Record account balances, basis, planned conversion amount, RMD concerns, contribution coverage, or questions about Form 8606 and QCDs."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="ira">Save this note</button><span class="note-status" data-note-status="ira"></span></div></div>
+      </details>
+
+      <details class="card topic" id="gains" data-topic="gains">
+        <summary>
+        <div class="topic-head"><span class="topic-num">04</span><h2>Long-term capital gains, QDI, and low-basis brokerage</h2></div>
+        <div class="topic-sub">The gain is taxed, not the cash proceeds.</div>
+        </summary>
+        <div class="lesson">
+          <p>For a brokerage sale, proceeds and cost basis live in <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">Form 8949</span>. The net result flows through Schedule D and reaches <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">Form 1040 line 7a</span>. Selling $100,000 of shares with a $20,000 basis creates an $80,000 gain in the simplified example; the $100,000 proceeds are not themselves taxable income.</p>
+          <p>Assets held more than one year generally receive the 0% / 15% / 20% long-term-capital-gain rates. Qualified dividends use the same preferential ladder. The key stacking rule is: ordinary taxable income fills the lower layers first, and gains sit on top.</p>
+          <div class="mini">
+            <h3>See the stacking rule</h3>
+            <label for="gainOrdinary">MFJ ordinary taxable income before gains <output id="gainOrdinaryOut">$50,000</output></label>
+            <input type="range" id="gainOrdinary" min="0" max="500000" step="5000" value="50000">
+            <label for="gainAmount">Long-term gain + qualified-dividend pool <output id="gainAmountOut">$100,000</output></label>
+            <input type="range" id="gainAmount" min="0" max="800000" step="5000" value="100000">
+            <div class="calc-results">
+              <div class="metric"><span>0% bucket</span><b class="good" id="gainAt0">$0</b></div>
+              <div class="metric"><span>15% bucket</span><b id="gainAt15">$0</b></div>
+              <div class="metric"><span>20% bucket</span><b id="gainAt20">$0</b></div>
+            </div>
+            <p class="hint">For 2026 MFJ, the 0% ceiling is $98,900 of taxable income and the 15% ceiling is $613,700. This lab ignores capital losses and NIIT.</p>
+          </div>
+          <table>
+            <tr><th>2026 LTCG rate</th><th>Single</th><th>Married filing jointly</th><th>Head of household</th><th>Married filing separately</th></tr>
+            <tr><td><b>0%</b></td><td>up to $49,450</td><td>up to $98,900</td><td>up to $66,350</td><td>up to $49,450</td></tr>
+            <tr><td><b>15%</b></td><td>to $545,500</td><td>to $613,700</td><td>to $578,100</td><td>to $306,850</td></tr>
+            <tr><td><b>20%</b></td><td>above</td><td>above</td><td>above</td><td>above</td></tr>
+          </table>
+          <p class="hint">Breakpoints are based on <b>taxable income</b>, with the gains stacked on top of ordinary income — the lab above demonstrates exactly this. Thresholds per IRS Rev. Proc. 2025-32.</p>
+          <div class="callout green"><b>Gain harvesting:</b> in a low-income year, realizing gains up to the available 0% space can reset basis. Rebuying after a gain is not the same as harvesting a loss; ask your tax pro about the full portfolio and charitable gifting alternatives.</div>
+          <div class="callout blue"><b>Losses and holding periods:</b> this lab assumes a positive long-term gain. Real returns net short-term against long-term first, then allow only <b>$3,000</b> ($1,500 MFS) of a net loss against ordinary income each year — the rest carries forward. The planner does that netting, tracks the carryforward, and has a holding-period toggle for the brokerage sale. Its <b>“How much room is left?”</b> panel computes the exact extra long-term gain you could realize and still pay 0% by re-running your whole return, so Social Security and other interactions are included (the lab's simple “$98,900 − taxable income” is an approximation).</div>
+          <div class="chips"><span class="chip line-trigger" role="button" tabindex="0" data-help-key="qualified-dividends">1040 3a qualified dividends</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">Form 8949 → Schedule D → 1040 7a</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="cost-basis">Form 8949 basis column (e)</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="capital-loss">Loss cap → Sch D 21 → 1040 7a</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="regular-tax">Tax result included in 1040 16</span></div>
+          <div class="source">Sources: <a href="https://www.irs.gov/pub/irs-pdf/f1040sd.pdf">Schedule D</a> · <a href="https://www.irs.gov/taxtopics/tc559">IRS Topic 559</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">Form 1040</a></div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="gains">✨ Copy AI prompt for this lesson</button><label><input class="complete-checkbox" type="checkbox" data-topic-check="gains"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="gains" placeholder="Capture account value, basis, holding periods, lots you may sell, charitable-gifting ideas, or questions about Form 8949 and Schedule D."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="gains">Save this note</button><span class="note-status" data-note-status="gains"></span></div></div>
+      </details>
+
+      <details class="card topic" id="tax-lab">
+        <summary>
+        <div class="topic-head"><span class="topic-num">🧪</span><h2>One-year lab: IRA withdrawals vs. gain harvesting</h2></div>
+        <div class="topic-sub">Watch the brackets and gain buckets fill while you choose this year's slice of the $1.3M IRA and $3.5M gain pool.</div>
+        </summary>
+        <div class="lesson">
+          <p>This lab models <b>one tax year for a married-filing-jointly couple</b> using the real 2026 numbers: the $32,200 standard deduction, the seven ordinary brackets, and the 0% / 15% / 20% long-term-gain buckets. Pick how much Traditional-IRA money to take (a withdrawal or Roth conversion — assumed fully taxable) and how much of the low-basis gain pool to realize. Ordinary income fills the brackets from the bottom; the gains stack <b>on top</b> of the last ordinary dollar. The $1.3M and $3.5M are career totals, not one-year decisions — the skill is choosing a slice each year, then repeating with what lesson 07 calls a baseline-and-compare mindset.</p>
+          <div class="preset-row" id="labPresets">
+            <button class="btn gray" data-preset="harvest">🌱 0% gain harvest only</button>
+            <button class="btn gray" data-preset="fill12">🪣 IRA fills the 12% band</button>
+            <button class="btn gray" data-preset="balanced">⚖️ Balanced year</button>
+            <button class="btn gray" data-preset="allin">💸 Everything in one year</button>
+            <span class="hint" style="align-self:center">Presets set the three inputs — read the tower, totals, and strategy readout below.</span>
+          </div>
+          <div class="grid2">
+            <div class="mini">
+              <h3>Build your year (MFJ · 2026)</h3>
+              <label for="labOther">Other ordinary income (wages, SE profit, interest, dividends)</label>
+              <input type="text" inputmode="decimal" id="labOther" value="0">
+              <label for="labIra">Traditional IRA withdrawal / Roth conversion <output id="labIraOut">$50,000</output></label>
+              <input type="range" id="labIra" min="0" max="1300000" step="5000" value="50000">
+              <label for="labGains">Long-term gains realized this year <output id="labGainsOut">$150,000</output></label>
+              <input type="range" id="labGains" min="0" max="3500000" step="10000" value="150000">
+              <p class="hint">Slider maxes mirror the case-study pools ($1.3M IRA, $3.5M gains). Gains mean <b>gain</b> — appreciation over basis — not sale proceeds. Whatever you don't take stays invested and could later receive a basis step-up (lesson 07).</p>
+            </div>
+            <div class="mini">
+              <h3>How taxable income fills</h3>
+              <div class="tower" id="labTower" aria-hidden="true"></div>
+              <div class="legend" id="labLegend"></div>
+              <p class="hint">Ordinary layers fill first (cool colors, left); the 0% / 15% / 20% gain buckets stack on top of the last ordinary dollar — the lesson-04 stacking rule with your real numbers.</p>
+            </div>
+          </div>
+          <div class="calc-results">
+            <div class="metric"><span>Total federal tax</span><b id="labTotal">$0</b></div>
+            <div class="metric"><span>Effective rate (tax ÷ gross income)</span><b id="labEff">0%</b></div>
+            <div class="metric"><span>0% gain room left</span><b class="good" id="labRoom">$0</b></div>
+          </div>
+          <div class="grid2">
+            <div class="mini">
+              <h3>What the next $10,000 costs</h3>
+              <p>One more <b>IRA dollar</b> (up to $10,000 more): <b id="labMargIra" style="color:var(--amber)"></b></p>
+              <p class="hint" id="labMargIraHint"></p>
+              <p>One more dollar of <b>realized gains</b>: <b id="labMargGain"></b></p>
+              <p class="hint" id="labMargGainHint"></p>
+              <p class="hint">The full marginal cost includes the bracket rate, any gains pushed into a higher bucket, and NIIT — this is why asking “what's my bracket?” undersells the real cost. The planner's <b>Effective vs. marginal rate</b> card shows the same kind of waterfall for your complete return, one $1,000 at a time.</p>
+            </div>
+            <div class="mini">
+              <h3>Strategy readout</h3>
+              <ul class="lesson" id="labReadout" style="margin:4px 0 0 0;padding-left:18px;"></ul>
+            </div>
+          </div>
+          <table>
+            <tr><th>2026 federal tax build-up</th><th>Amount</th></tr>
+            <tr><td>Ordinary brackets (IRA + other income) <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="regular-tax">1040 16</span></td><td id="labOrdTax">$0</td></tr>
+            <tr><td>Long-term gain buckets at 0% / 15% / 20% <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">1040 7a</span></td><td id="labCgTax">$0</td></tr>
+            <tr><td>NIIT 3.8% on gains above the $250,000 MAGI line <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="niit">Sch 2 12</span></td><td id="labNiit">$0</td></tr>
+            <tr><td><b>Total federal tax</b> <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="federal-total">1040 24</span></td><td id="labTotal2">$0</td></tr>
+          </table>
+          <div class="callout violet"><b>Applying this to the $3.5M gain pool and $1.3M IRA:</b> this is a multi-year puzzle. Each year you can (1) realize gains up to the 0% ceiling — nearly “free” income that also resets basis, (2) fill a target ordinary bracket with IRA withdrawals or Roth conversions at today's rates before RMDs begin at 73, and (3) steer MAGI under the $250,000 NIIT line — and, in ACA years, under the subsidy cliff (lesson 05). The expensive year is the one where you take everything at once: every dollar stacks into the top layers. Try the 💸 preset, then try spreading it over ten years.</div>
+          <div class="chips">
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="ira-withdrawal">1040 4a / 4b IRA distributions</span>
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="roth-conversion">Roth conversion → 4a / 4b</span>
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="cost-basis">Form 8949 basis</span>
+            <span class="chip line-trigger" role="button" tabindex="0" data-help-key="taxable-income">1040 15 taxable income</span>
+          </div>
+          <p class="hint"><b>Simplifications:</b> MFJ only · 2026 standard deduction $32,200 with no age-65 add-ons (a couple both 65+ would owe slightly less) · IRA amounts assumed fully taxable (no after-tax basis) and free of the under-59½ 10% penalty · all gains long-term with no loss carryforwards · excludes qualified dividends, QBI, credits, Social Security, ACA, IRMAA, and state tax · NIIT here counts only the realized gains as net investment income (interest and ordinary dividends would add more) · MAGI ≈ AGI. The planner itself handles Form 8606 basis, QCDs, the early-distribution tax, loss netting, Social Security, ACA, QBI, a Solo 401(k) and state tax — use it for the full picture.</p>
+          <div class="source">Sources: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32</a> — 2026 brackets, standard deduction, LTCG thresholds · <a href="https://www.irs.gov/individuals/net-investment-income-tax">IRS NIIT overview</a> · <a href="https://www.irs.gov/instructions/i1040gi">Form 1040 instructions</a> — Qualified Dividends and Capital Gain Tax Worksheet</div>
+        </div>
+      </details>
+
+      <details class="card topic" id="ss-aca" data-topic="ss-aca">
+        <summary>
+        <div class="topic-head"><span class="topic-num">05</span><h2>Social Security and ACA: the hidden marginal-rate layer</h2></div>
+        <div class="topic-sub">A dollar of income can change more than the tax bracket.</div>
+        </summary>
+        <div class="lesson">
+          <p>Gross Social Security goes on <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="social-security">Form 1040 line 6a</span>; the taxable portion goes on <span class="line-ref line-trigger" role="button" tabindex="0" data-help-key="taxable-ss">line 6b</span>. In the phase-in zone, extra IRA income can make up to 85 cents of benefits taxable. That is the “tax torpedo.”</p>
+          <p>ACA MAGI is a different definition. For this tutorial's simplified 2026 model, it is AGI plus tax-exempt interest and the untaxed part of Social Security. The premium tax credit uses household income as a percentage of the federal poverty line and the benchmark Silver premium.</p>
+          <div class="grid2">
+            <div class="mini">
+              <h3>Social Security taxability lab — MFJ</h3>
+              <label for="ssOther">Other AGI before Social Security</label><input type="text" inputmode="decimal" id="ssOther" value="30,000">
+              <label for="ssBenefits">Gross household benefits</label><input type="text" inputmode="decimal" id="ssBenefits" value="42,000">
+              <label for="ssExempt">Tax-exempt interest</label><input type="text" inputmode="decimal" id="ssExempt" value="0">
+              <div class="calc-results"><div class="metric"><span>Provisional income</span><b id="ssProv">$0</b></div><div class="metric"><span>Taxable SS</span><b id="ssTaxable">$0</b></div><div class="metric"><span>Taxable %</span><b class="warn" id="ssPercent">0%</b></div></div>
+              <p class="hint">Illustrative worksheet calculation; actual benefits, filing status, and other facts matter. The planner takes each spouse's benefit separately and includes a claiming-age helper (full retirement age 67: claiming at 62 pays 70% of your PIA, at 67 100%, at 70 124%).</p>
+            </div>
+            <div class="mini">
+              <h3>ACA premium-tax-credit lab — 2026</h3>
+              <label for="acaMagi">Estimated ACA MAGI</label><input type="text" inputmode="decimal" id="acaMagi" value="72,000">
+              <label for="acaSlcsp">Benchmark SLCSP premium / month</label><input type="text" inputmode="decimal" id="acaSlcsp" value="1,900">
+              <div class="calc-results"><div class="metric"><span>% of FPL</span><b id="acaRatio">0%</b></div><div class="metric"><span>Expected share</span><b id="acaExpected">$0</b></div><div class="metric"><span>Estimated PTC</span><b class="good" id="acaCredit">$0</b></div></div>
+              <p class="hint">Educational 2026 estimate for a household of two using the 2025 FPL of $21,150. Above 400% FPL ($84,600) the credit is $0. If advance credits were received during the year, any excess is repaid at filing — capped below 400% FPL ($700/$2,600/$3,550 MFJ), uncapped above. Form 8962 reconciles the actual credit. Medicare-eligible members (65+) leave the marketplace household — the planner applies that automatically and shows no credit once everyone is 65.</p>
+            </div>
+          </div>
+          <div class="callout red"><b>Age transition:</b> ACA is generally a pre-Medicare issue. A large conversion at 63 can affect first Medicare premiums through the two-year IRMAA lookback even if ACA coverage has ended by then.</div>
+          <div class="chips"><span class="chip line-trigger" role="button" tabindex="0" data-help-key="aca-magi">Form 8962 2a–3 ACA MAGI</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="slcsp">1095-A 33B → 8962 11b SLCSP</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="aca-fpl">Form 8962 4–5 FPL %</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="aca-ptc">Form 8962 24/26 → 1040 31</span></div>
+          <div class="source">Sources: <a href="https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit">IRS PTC Q&amp;A</a> · <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines">HHS poverty guidelines</a> · <a href="https://www.irs.gov/pub/irs-pdf/f8962.pdf">Form 8962</a></div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="ss-aca">✨ Copy AI prompt for this lesson</button><label><input class="complete-checkbox" type="checkbox" data-topic-check="ss-aca"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="ss-aca" placeholder="Write your Social Security claiming ages, benefit estimate, ACA benchmark premium, household size, subsidy questions, or Medicare/IRMAA concerns."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="ss-aca">Save this note</button><span class="note-status" data-note-status="ss-aca"></span></div></div>
+      </details>
+
+      <details class="card topic" id="states" data-topic="states">
+        <summary>
+        <div class="topic-head"><span class="topic-num">06</span><h2>Utah, Wyoming, Idaho, Nevada, and Arizona</h2></div>
+        <div class="topic-sub">State tax can change the answer even when federal tax is unchanged.</div>
+        </summary>
+        <div class="lesson">
+          <p>The planner compares five states because the treatment of retirement income and gains differs. Wyoming and Nevada have no individual income tax. Utah taxes from federal AGI with credits. Idaho uses a flat rate and does not tax Social Security. Arizona has a flat rate and a 25% long-term-gain subtraction — all assets qualify as of 2026 under S.B. 1331.</p>
+          <p>State tax you pay also feeds the federal return: the planner's deductions section now breaks out Schedule A — mortgage interest, state and local income and property taxes paid (capped at <b>$40,400</b> MFJ / $20,200 single and MFS in 2026, phasing down toward $10,000 above $500,000 of MAGI), charity, and medical expenses over the 7.5%-of-AGI floor — and its state card subtracts any other state credits you enter (Arizona's charitable, dependent and school credits; Idaho's grocery credit). <span class="chip line-trigger" role="button" tabindex="0" data-help-key="deductions">Schedule A → 1040 12e</span></p>
+          <div class="state-buttons" id="stateButtons"><button data-state="UT" class="on">UT<small>4.5% + credits</small></button><button data-state="WY">WY<small>0%</small></button><button data-state="ID">ID<small>5.3%</small></button><button data-state="NV">NV<small>0%</small></button><button data-state="AZ">AZ<small>2.5% + gain sub</small></button></div>
+          <div class="grid2">
+            <div class="mini"><h3 id="stateLabTitle">Utah</h3><p id="stateLabText">Utah starts near federal AGI and uses a taxpayer credit; taxable Social Security can receive a separate Utah credit.</p><label for="stateBase">Illustrative state-taxable income base</label><input type="text" inputmode="decimal" id="stateBase" value="100,000"><label for="stateGain">Included long-term gains</label><input type="text" inputmode="decimal" id="stateGain" value="80,000"><div class="calc-results"><div class="metric"><span>Approx. tax</span><b id="stateTax">$0</b></div><div class="metric"><span>Approx. rate</span><b id="stateRate">0%</b></div><div class="metric"><span>Gain note</span><b id="stateGainNote">—</b></div></div><p class="hint">Illustration, not a state-return calculation. Use the planner's full state card and the state's instructions.</p></div>
+            <div class="mini"><h3>State conversation starters</h3><ul class="checklist"><li><input type="checkbox" id="stateCheck1"><label for="stateCheck1">Where will domicile and residency be on the sale/conversion date?</label></li><li><input type="checkbox" id="stateCheck2"><label for="stateCheck2">Does the state subtract or exempt Social Security?</label></li><li><input type="checkbox" id="stateCheck3"><label for="stateCheck3">Will state tax paid be deductible under the federal SALT cap ($40,400 MFJ in 2026)? Enter it in the planner's deductions section.</label></li><li><input type="checkbox" id="stateCheck4"><label for="stateCheck4">Will Arizona's 25% gain subtraction apply to the assets being sold?</label></li></ul></div>
+          </div>
+          <div class="chips"><span class="chip line-trigger" role="button" tabindex="0" data-help-key="state">State return · no Form 1040 income line</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">Federal gain starts at 1040 7a</span><span class="chip line-trigger" role="button" tabindex="0" data-help-key="deductions">Possible Schedule A 5a/5e interaction</span></div>
+          <div class="source">Sources: <a href="https://tax.utah.gov/forms/current/tc-40inst.pdf">Utah TC-40 instructions</a> · <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/">Idaho State Tax Commission</a> · <a href="https://azdor.gov/individuals">Arizona DOR</a> · <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/">Tax Foundation state rates</a></div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="states">✨ Copy AI prompt for this lesson</button><label><input class="complete-checkbox" type="checkbox" data-topic-check="states"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="states" placeholder="Record current state, possible move dates, domicile facts, state credits, and what you need to verify before selling or converting."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="states">Save this note</button><span class="note-status" data-note-status="states"></span></div></div>
+      </details>
+
+      <details class="card topic" id="planning" data-topic="planning">
+        <summary>
+        <div class="topic-head"><span class="topic-num">07</span><h2>Turn the lesson into a planning meeting</h2></div>
+        <div class="topic-sub">Use the notes as an agenda, not as a filing instruction.</div>
+        </summary>
+        <div class="lesson">
+          <p>For a couple over age 62 with a large Traditional IRA, low-basis brokerage assets, self-employment income, dividends, interest, Social Security choices, and ACA coverage, the best planning question is usually not “what is my tax bracket?” It is “what is the all-in cost of the next move, this year and later?”</p>
+          <div class="grid2">
+            <div class="mini"><h3>Planning checklist</h3><ul class="checklist"><li><input type="checkbox" id="plan1"><label for="plan1">Build a no-conversion baseline and click “Save new scenario” (named snapshots change only when you click “update”; your current inputs auto-save separately).</label></li><li><input type="checkbox" id="plan2"><label for="plan2">Compare several Roth conversion amounts — change the inputs, read the ▶ Current column, save each idea as a new scenario; use “How much room is left?” for the ceiling.</label></li><li><input type="checkbox" id="plan3"><label for="plan3">Model gain realization (holding period, loss carryforward) and specific-lot selection.</label></li><li><input type="checkbox" id="plan4"><label for="plan4">Include ACA credit loss and 400%-FPL cliff risk, and the payback of any advance credit.</label></li><li><input type="checkbox" id="plan5"><label for="plan5">Include Social Security taxability and claiming timing (per-spouse benefits and the claiming-age helper).</label></li><li><input type="checkbox" id="plan6"><label for="plan6">Project RMDs (the planner's RMD card), IRMAA, and future brackets.</label></li><li><input type="checkbox" id="plan7"><label for="plan7">Ask about charitable gifts, QCDs from 70½ (modeled in the planner), and a donor-advised fund.</label></li><li><input type="checkbox" id="plan8"><label for="plan8">Set estimated-tax withholding and safe-harbor payments — enter prepayments and last year's tax in the planner; it shows the balance due and whether the safe harbor is met.</label></li><li><input type="checkbox" id="plan9"><label for="plan9">Check Solo 401(k) room on the 1099-NEC income before fixing the conversion size.</label></li></ul></div>
+            <div class="mini"><h3>Take this packet to the tax pro</h3><ol class="lesson"><li>Saved notes from each lesson.</li><li>Calculator scenarios (export from the planner — it lists your raw inputs first, then every calculation): no conversion, conversion options, gain-sale options, and state comparisons.</li><li>1099s, W-2s, Schedule C information, Form 1095-A, IRA basis records, and brokerage lot reports.</li><li>A short list of decisions you want help making—not just a request to “minimize tax.”</li></ol><div class="callout green"><b>Export now:</b> the button at the top creates a text report with completion status, every topic note, planning prompts, and the Form 1040 line map.</div></div>
+          </div>
+          <div class="callout amber"><b>Questions to ask:</b> What conversion amount keeps the total marginal cost reasonable? What changes at age 65 and 73? What happens to ACA, IRMAA, state tax, estimated payments, and heirs' basis if we sell versus hold?</div>
+          <div class="callout blue"><b>How the planner's scenarios work:</b> your current inputs auto-save on their own; a <b>named scenario</b> is a frozen snapshot you create with “Save new scenario”; it changes only when you click <b>update</b> on its chip (typing an existing name in the save box gives you “(2)” instead). Build a baseline and save it, change the inputs, read the ▶ Current column next to it, then save each idea you want to keep. “How much room is left?” gives the ceiling for each target, the Effective vs. marginal rate card shows where the next $1,000 goes, and the prepayments card shows the balance due and whether the safe harbor is met. <span class="chip line-trigger" role="button" tabindex="0" data-help-key="prepayments">1040 25a / 26 → 33 or 37</span> <span class="chip line-trigger" role="button" tabindex="0" data-help-key="safe-harbor">Form 2210 safe harbor</span></div>
+          <div class="source">Related tools: <a href="tax-calculator-2026.html">Tax Planner</a> · <a href="us-tax-deep-dive-2026.html">US tax deep-dive report</a></div>
+        </div>
+        <div class="topic-tools"><button class="btn ghost topic-prompt" data-prompt-topic="planning">✨ Copy AI prompt for this lesson</button><label><input class="complete-checkbox" type="checkbox" data-topic-check="planning"> Mark complete</label></div>
+        <div class="note-box"><h3>📝 Your notes for the tax pro</h3><textarea class="topic-note" data-note-key="planning" placeholder="Write the decisions you are considering, your preferred timing, the numbers you need modeled, and the questions you want answered."></textarea><div class="note-tools"><button class="btn gray save-note" data-save-note="planning">Save this note</button><span class="note-status" data-note-status="planning"></span></div></div>
+      </details>
+
+      <section class="card" id="glossary">
+        <h2>📖 Quick glossary</h2>
+        <p class="hint">Click a term to expand it. The glossary follows the same alphabetical order as the planner.</p>
+        <div class="glossary">
+          <details><summary>Additional Medicare Tax</summary><p>An extra 0.9% tax on certain wages and self-employment income above filing-status thresholds. It flows through Schedule 2 to Form 1040 line 23.</p></details>
+          <details><summary>Additional tax on early distributions</summary><p>10% of Traditional-IRA withdrawals and Roth conversions taken before age 59½ (Schedule 2 line 10), with exceptions the planner doesn't model. The planner applies it when “your age” is under 60.</p></details>
+          <details><summary>AGI</summary><p>Adjusted gross income. For this tutorial, it is the income total after above-the-line adjustments and appears on Form 1040 lines 11a and 11b.</p></details>
+          <details><summary>Capital loss cap &amp; carryforward</summary><p>After short-term and long-term gains and losses offset each other, only $3,000 ($1,500 MFS) of a net loss reduces ordinary income each year; the rest carries forward and keeps its character. The planner does the netting and tracks the carryforward.</p></details>
+          <details><summary>Cost basis</summary><p>Your adjusted investment cost. Proceeds minus basis and adjustments generally determine gain or loss; basis is detailed on Form 8949.</p></details>
+          <details><summary>Estimated-tax safe harbor</summary><p>No underpayment penalty if withholding plus estimates reach the lesser of 90% of this year's tax or 100% of last year's (110% when last year's AGI exceeded $150,000 MFJ / $75,000 MFS). The planner checks this annually in its prepayments card; quarterly timing and the annualized-income method need Form 2210.</p></details>
+          <details><summary>Effective vs. marginal rate</summary><p>Effective = total tax ÷ income received (the average). Marginal = the cost of the next $1,000, found by re-running the whole return. Phase-outs make the marginal rate much higher than the bracket; the planner's rates card shows both with a full waterfall.</p></details>
+          <details><summary>FPL</summary><p>Federal poverty line. ACA household income is compared with the applicable FPL on Form 8962.</p></details>
+          <details><summary>Gain harvesting</summary><p>Realizing long-term gains intentionally, often in a 0% capital-gain year, to reset basis. It is not the same as harvesting losses.</p></details>
+          <details><summary>IRMAA</summary><p>Medicare premium surcharges based on an earlier year's modified AGI, generally using a two-year lookback.</p></details>
+          <details><summary>LTCG</summary><p>Long-term capital gain from an asset held more than one year, generally taxed at preferential rates.</p></details>
+          <details><summary>MAGI</summary><p>Modified AGI. The definition changes by program; ACA MAGI is not necessarily the same as NIIT or IRA MAGI.</p></details>
+          <details><summary>NIIT</summary><p>Net Investment Income Tax: an additional 3.8% tax that can apply when modified AGI exceeds the statutory threshold.</p></details>
+          <details><summary>QBI deduction</summary><p>Section 199A deduction for eligible qualified business income. It appears on Form 1040 line 13a.</p></details>
+          <details><summary>QCD</summary><p>Qualified charitable distribution: from age 70½, a direct transfer from a Traditional IRA to charity (up to the annual indexed limit — VERIFY 2026) that stays out of income and counts toward the RMD. The planner excludes it from AGI when you enter it.</p></details>
+          <details><summary>QDI</summary><p>Qualified dividend income eligible for the capital-gain rate structure if holding-period and other requirements are met.</p></details>
+          <details><summary>RMD</summary><p>Required minimum distribution. Traditional retirement-account withdrawals generally begin at age 73 under current rules (75 for those born 1960 or later). The planner projects them from your 12/31 balance with the Uniform Lifetime table.</p></details>
+          <details><summary>Roth conversion</summary><p>A Traditional-IRA-to-Roth-IRA move. The taxable portion generally enters Form 1040 lines 4a and 4b as an IRA distribution.</p></details>
+          <details><summary>SALT cap</summary><p>The OBBBA limit on deducting state and local taxes: $40,400 MFJ / $20,200 single and MFS for 2026, phased down toward $10,000 above $500,000 of MAGI. The planner's deductions section applies it.</p></details>
+          <details><summary>SE tax</summary><p>Self-employment tax: Social Security (12.4% on the $184,500 wage base <i>not already used by W-2 wages</i> in 2026) + Medicare (2.9%) on 92.35% of net profit; half is deductible. Schedule SE line 12 flows to Schedule 2 and Form 1040 line 23.</p></details>
+          <details><summary>SLCSP</summary><p>Second-lowest-cost Silver Plan, the ACA benchmark premium used with Form 1095-A and Form 8962.</p></details>
+          <details><summary>Solo 401(k) / SEP-IRA</summary><p>Retirement plans for a sole proprietor with no employees. A Solo 401(k) pairs an employee deferral ($24,500 plus catch-up in 2026) with an employer share of about 20% of net SE earnings; a SEP is the employer share alone. Both lower AGI and QBI, and count as workplace-plan coverage for the IRA phase-out.</p></details>
+          <details><summary>Senior deduction</summary><p>The enhanced senior deduction (2025–2028) is separate from the age-based standard-deduction add-on and flows through Schedule 1-A to Form 1040 line 13b.</p></details>
+          <details><summary>Social Security tax torpedo</summary><p>The range in which additional income causes more Social Security benefits to become taxable, increasing the effective marginal rate.</p></details>
+          <details><summary>Standard deduction</summary><p>The basic deduction shown on Form 1040 line 12e when it is larger than itemized deductions.</p></details>
+          <details><summary>Taxable income</summary><p>The amount after applicable deductions; it appears on Form 1040 line 15 and feeds the regular tax calculation.</p></details>
+        </div>
+      </section>
+
+      <footer class="card">
+        <h3>Sources and limits</h3>
+        <div class="source-grid">
+          <div>• <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">IRS Form 1040</a> (2025 form; 2026 line structure) and <a href="https://www.irs.gov/instructions/i1040gi">instructions</a> — line map</div>
+          <div>• <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32</a> — 2026 brackets and thresholds</div>
+          <div>• <a href="https://www.irs.gov/publications/p590a">IRS Publication 590-A</a> — IRA contributions and deductions</div>
+          <div>• <a href="https://www.irs.gov/pub/irs-pdf/f1040sd.pdf">Schedule D</a> and <a href="https://www.irs.gov/pub/irs-pdf/f1040sse.pdf">Schedule SE</a> — gains and self-employment tax</div>
+          <div>• <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IRS Newsroom (Nov 2025)</a> and <a href="https://www.irs.gov/publications/p560">Publication 560</a> — Solo 401(k)/SEP limits and the self-employed plan worksheet; <a href="https://www.irs.gov/retirement-plans/retirement-topics-beneficiary-rmds">RMD Uniform Lifetime table</a></div>
+          <div>• <a href="https://www.irs.gov/publications/p590b">Publication 590-B</a> and <a href="https://www.irs.gov/instructions/i8606">Form 8606</a> — QCDs, early-distribution tax, nondeductible basis</div>
+          <div>• <a href="https://www.irs.gov/taxtopics/tc306">IRS Topic 306 / Form 2210</a> — estimated-tax safe harbor; <a href="https://www.irs.gov/instructions/ischa">Schedule A instructions</a> — SALT cap and the 7.5% medical floor</div>
+          <div>• <a href="https://www.irs.gov/pub/irs-pdf/f8962.pdf">Form 8962</a> and <a href="https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit">IRS PTC Q&amp;A</a> — ACA reconciliation</div>
+          <div>• <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines">HHS poverty guidelines</a> — 2025 FPL used for 2026 coverage</div>
+          <div>• <a href="https://tax.utah.gov/forms/current/tc-40inst.pdf">Utah TC-40 instructions</a> and <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/">Idaho Tax Commission</a></div>
+          <div>• <a href="https://azdor.gov/individuals">Arizona DOR</a> and <a href="https://www.azleg.gov/legtext/57leg/1R/summary/S.1331FIN_REVISED.DOCX.htm">S.B. 1331</a></div>
+          <div>• <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html">Social Security Administration</a> — claiming-age context</div>
+          <div>• <a href="https://www.congress.gov/crs-product/RL34498">CRS RL34498</a> — OBBBA deduction context</div>
+        </div>
+        <div class="disclaimer">⚠️ <b>Educational tutorial only — not tax, legal, health-insurance, or investment advice.</b> Examples are simplified and use 2026 assumptions. The companion calculator excludes or approximates several items, including AMT, detailed Form 1095-A reconciliation, IRMAA, credits other than Utah's and any you enter, state modifications, QBI wage/SSTB limits, and Form 2210 quarterly penalty math (it checks the annual safe harbor). Save the notes and scenarios, then review them with a CPA or enrolled agent before acting.</div>
+        <p class="copyright">© 2026 <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">Applied AI Labs</a> · <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">www.appliedailabs.com</a></p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- Hover help for Form 1040 references -->
+<div id="lineHoverTip" class="line-hover-tip" role="tooltip" aria-hidden="true"></div>
+<div id="linePopover" class="pop" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="linePopTitle">
+  <div class="pop-head"><div><div class="pop-kicker">Form-line help</div><h3 id="linePopTitle">Return line help</h3><div class="pop-line" id="linePopLine"></div></div><button class="pop-close" id="closeLinePop" type="button" aria-label="Close line help">×</button></div>
+  <div class="pop-desc" id="linePopDesc"></div>
+  <div class="pop-source" id="linePopSource"></div>
+  <label class="pop-label" for="linePrompt">Copyable AI prompt</label><textarea id="linePrompt" readonly></textarea>
+  <div class="ai-row"><span class="ai-help-label">Run it in:</span><a class="ai-link" href="#" data-ai="chatgpt" data-label="ChatGPT">ChatGPT ↗</a><a class="ai-link" href="#" data-ai="claude" data-label="Claude">Claude ↗</a><a class="ai-link" href="#" data-ai="copilot" data-label="Copilot">Copilot ↗</a><a class="ai-link" href="#" data-ai="perplexity" data-label="Perplexity">Perplexity ↗</a></div>
+  <p class="hint ai-hint">Click an AI to copy this prompt to your clipboard and open its site in a new tab — paste it into the message box and send. If copying is blocked, use <b>Copy prompt</b> instead. Each site may ask you to sign in first.</p>
+  <div class="ai-toast"><span class="ai-toast-msg"></span><label class="ai-toast-quiet"><input type="checkbox" class="ai-toast-quiet-box"> Don't remind me about this again</label><button class="btn gray ai-toast-dismiss" type="button">Dismiss</button></div>
+  <div class="pop-actions"><button class="btn ghost" id="copyLinePrompt" type="button">Copy prompt</button><button class="btn gray" id="closeLinePop2" type="button">Close</button></div>
+</div>
+
+<!-- Topic prompt help -->
+<div id="promptPopover" class="pop" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="promptPopTitle">
+  <div class="pop-head"><div><div class="pop-kicker">Learn more with AI</div><h3 id="promptPopTitle">Topic prompt</h3><div class="pop-line" id="promptPopLine">Educational research prompt</div></div><button class="pop-close" id="closePromptPop" type="button" aria-label="Close AI prompt">×</button></div>
+  <div class="pop-desc" id="promptPopDesc">Copy this prompt into an AI chat, then verify the answer against official sources or your tax professional.</div>
+  <label class="pop-label" for="topicPrompt">Copyable AI prompt</label><textarea id="topicPrompt" readonly></textarea>
+  <div class="ai-row"><span class="ai-help-label">Run it in:</span><a class="ai-link" href="#" data-ai="chatgpt" data-label="ChatGPT">ChatGPT ↗</a><a class="ai-link" href="#" data-ai="claude" data-label="Claude">Claude ↗</a><a class="ai-link" href="#" data-ai="copilot" data-label="Copilot">Copilot ↗</a><a class="ai-link" href="#" data-ai="perplexity" data-label="Perplexity">Perplexity ↗</a></div>
+  <p class="hint ai-hint">Click an AI to copy this prompt to your clipboard and open its site in a new tab — paste it into the message box and send. If copying is blocked, use <b>Copy prompt</b> instead. Each site may ask you to sign in first.</p>
+  <div class="ai-toast"><span class="ai-toast-msg"></span><label class="ai-toast-quiet"><input type="checkbox" class="ai-toast-quiet-box"> Don't remind me about this again</label><button class="btn gray ai-toast-dismiss" type="button">Dismiss</button></div>
+  <div class="pop-actions"><button class="btn ghost" id="copyTopicPrompt" type="button">Copy prompt</button><button class="btn gray" id="closePromptPop2" type="button">Close</button></div>
+</div>
+
+<!-- Notes export modal -->
+<div class="overlay" id="exportOverlay"><div class="modal"><h3>📄 Tax Tutor notes for your tax professional</h3><textarea id="exportText" readonly></textarea><div class="modal-actions"><button class="btn ghost" id="copyExport" type="button">Copy report</button><button class="btn ghost" id="downloadExport" type="button">Download .txt</button><button class="btn gray" id="closeExport" type="button">Close</button></div></div></div>
+
+<script>
+"use strict";
+
+const BRACKETS_MFJ=[[0,.10],[24800,.12],[100800,.22],[211400,.24],[403550,.32],[512450,.35],[768700,.37]];
+const LTCG_MFJ=[98900,613700];
+const FPL_COUPLE=21150;
+const stateInfo={
+  UT:{name:"Utah",rate:.045,desc:"Utah starts near federal AGI and uses a taxpayer credit; taxable Social Security may receive a separate Utah credit.",gain:"No general stock/fund LTCG discount."},
+  WY:{name:"Wyoming",rate:0,desc:"Wyoming has no individual income tax; wages, retirement income, gains, and Social Security are state-tax-free.",gain:"No state individual income tax."},
+  ID:{name:"Idaho",rate:.053,desc:"Idaho uses a flat rate, a small 0% MFJ band, and does not tax Social Security.",gain:"Stock/fund gains generally receive no special break."},
+  NV:{name:"Nevada",rate:0,desc:"Nevada has no individual income tax; wages, retirement income, gains, and Social Security are state-tax-free.",gain:"No state individual income tax."},
+  AZ:{name:"Arizona",rate:.025,desc:"Arizona uses a 2.5% flat rate, does not tax Social Security, and applies a 25% long-term-gain subtraction to all LTCG (S.B. 1331, effective 2026).",gain:"25% subtraction on all long-term gains (2026)."}
+};
+
+const LINE_HELP={
+  "generic-line":{title:"Reading a Form 1040 line reference",line:"any numbered line on Form 1040 or its schedules",desc:"This reference identifies where the tutorial's figure is reported or calculated. Click for a copyable AI prompt that asks for a beginner-friendly explanation and official sources.",source:"IRS Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "wages":{title:"W-2 wages",line:"Form 1040 lines 1a → 1z",desc:"Taxable wages from W-2 box 1 begin on line 1a, and the wage lines are totaled on line 1z.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "self-employment":{title:"Self-employment net profit",line:"Schedule C line 31 → Schedule 1 line 3 → Form 1040 line 8",desc:"Business profit after deductible business expenses can create self-employment tax, a half-SE-tax adjustment, and potentially a QBI deduction.",source:"Schedule C / Schedule 1",url:"https://www.irs.gov/pub/irs-pdf/f1040s1.pdf"},
+  "taxable-interest":{title:"Taxable interest",line:"Form 1040 line 2b",desc:"Interest from banks, CDs, bonds, and similar investments generally enters taxable interest. Schedule B may provide payer detail.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "tax-exempt-interest":{title:"Tax-exempt interest",line:"Form 1040 line 2a",desc:"Municipal-bond interest is generally excluded from federal taxable income, but it can still affect Social Security taxability and ACA MAGI.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "qualified-dividends":{title:"Qualified dividends",line:"Form 1040 line 3a; used in the line 16 tax calculation",desc:"Eligible dividends may receive long-term-capital-gain rates when holding-period and other requirements are met.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "ordinary-dividends":{title:"Ordinary dividends",line:"Form 1040 line 3b",desc:"Dividends that do not qualify for preferential rates are generally taxed as ordinary income.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "ira-withdrawal":{title:"Traditional IRA distribution",line:"Form 1040 lines 4a / 4b",desc:"The gross IRA distribution is reported on line 4a and the taxable amount on line 4b. The companion planner adjusts for Form 8606 basis and QCDs and applies the 10% early-distribution tax; rollovers and other exceptions still need a tax professional.",source:"IRS Publication 590-A",url:"https://www.irs.gov/publications/p590a"},
+  "roth-conversion":{title:"Roth conversion",line:"Form 1040 lines 4a / 4b",desc:"A Roth conversion is generally reported within the IRA-distribution lines. The taxable portion can affect ordinary tax, ACA MAGI, Social Security, state tax, and later IRMAA.",source:"IRS Publication 590-A",url:"https://www.irs.gov/publications/p590a"},
+  "social-security":{title:"Social Security benefits",line:"Form 1040 lines 6a / 6b",desc:"Gross benefits go on line 6a and the federally taxable portion goes on line 6b. The taxable percentage depends on provisional income.",source:"IRS Topic 423",url:"https://www.irs.gov/taxtopics/tc423"},
+  "taxable-ss":{title:"Taxable Social Security",line:"Form 1040 line 6b",desc:"This is the portion of Social Security included in federal AGI. Up to 85% can be taxable depending on filing status and other income.",source:"IRS Topic 423",url:"https://www.irs.gov/taxtopics/tc423"},
+  "sale-proceeds":{title:"Brokerage proceeds and net gain",line:"Form 8949 → Schedule D → Form 1040 line 7a",desc:"Proceeds are the sales price, not the taxable gain. Cost basis, holding period, adjustments, and other transactions determine the net gain or loss.",source:"Schedule D",url:"https://www.irs.gov/pub/irs-pdf/f1040sd.pdf"},
+  "cost-basis":{title:"Cost basis",line:"Form 8949 column (e) → Schedule D → Form 1040 line 7a",desc:"Basis is generally adjusted investment cost. Proceeds minus basis and adjustments produce gain or loss; basis is not a standalone Form 1040 line.",source:"Schedule D",url:"https://www.irs.gov/pub/irs-pdf/f1040sd.pdf"},
+  "short-term-gains":{title:"Short-term capital gains",line:"Schedule D Part I → Form 1040 line 7a",desc:"Gains on assets held one year or less are generally taxed using ordinary income rates.",source:"Schedule D",url:"https://www.irs.gov/pub/irs-pdf/f1040sd.pdf"},
+  "ira-contribution":{title:"Deductible IRA contribution",line:"Schedule 1 line 20 → line 26 → Form 1040 line 10",desc:"Only the deductible portion reduces AGI. Compensation, workplace-plan coverage, filing status, income phase-outs, and limits matter.",source:"IRS Publication 590-A",url:"https://www.irs.gov/publications/p590a"},
+  "agi":{title:"Adjusted gross income",line:"Form 1040 lines 11a / 11b",desc:"AGI is the income total after above-the-line adjustments. It influences deductions, Social Security taxability, ACA MAGI, and many phase-outs.",source:"Form 1040 instructions",url:"https://www.irs.gov/instructions/i1040gi"},
+  "deductions":{title:"Standard or itemized deduction",line:"Form 1040 line 12e",desc:"The standard or itemized deduction reduces AGI to begin the taxable-income calculation. Schedule A supports itemized deductions.",source:"Form 1040 instructions",url:"https://www.irs.gov/instructions/i1040gi"},
+  "qbi":{title:"Qualified business income deduction",line:"Form 8995/8995-A → Form 1040 line 13a",desc:"The Section 199A deduction can reduce taxable income for eligible business income, subject to wage, property, specified-service, and other limitations.",source:"IRS QBI guidance",url:"https://www.irs.gov/newsroom/qualified-business-income-deduction"},
+  "senior":{title:"Enhanced senior deduction",line:"Schedule 1-A lines 37/38 → Form 1040 line 13b",desc:"For 2026, eligible taxpayers age 65 or older may qualify for a temporary enhanced deduction subject to filing-status, identification, and income rules.",source:"2025 Schedule 1-A",url:"https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf"},
+  "taxable-income":{title:"Taxable income",line:"Form 1040 line 15",desc:"Taxable income is generally AGI less applicable deductions. It feeds ordinary and preferential tax calculations.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "regular-tax":{title:"Regular federal income tax",line:"Form 1040 line 16",desc:"Line 16 carries the regular income-tax result. The tutorial separates ordinary and LTCG/QDI components for learning, but the return carries the combined result.",source:"Form 1040 instructions",url:"https://www.irs.gov/instructions/i1040gi"},
+  "half-se":{title:"One-half of self-employment tax deduction",line:"Schedule SE line 13 → Schedule 1 line 15/26 → Form 1040 line 10",desc:"One-half of allowable SE tax is an above-the-line adjustment. It is separate from the SE tax added later as an other tax.",source:"Schedule SE",url:"https://www.irs.gov/pub/irs-pdf/f1040sse.pdf"},
+  "se-tax":{title:"Self-employment tax",line:"Schedule SE line 12 → Schedule 2 line 4/21 → Form 1040 line 23",desc:"SE tax generally covers Social Security and Medicare taxes on net self-employment earnings and is separate from regular income tax.",source:"Schedule SE",url:"https://www.irs.gov/pub/irs-pdf/f1040sse.pdf"},
+  "additional-medicare":{title:"Additional Medicare Tax",line:"Form 8959 → Schedule 2 line 11/21 → Form 1040 line 23",desc:"An additional 0.9% tax may apply to wages and self-employment income above the applicable threshold.",source:"Schedule 2",url:"https://www.irs.gov/pub/irs-pdf/f1040s2.pdf"},
+  "niit":{title:"Net Investment Income Tax",line:"Form 8960 → Schedule 2 line 12/21 → Form 1040 line 23",desc:"NIIT is an additional 3.8% tax that can apply to net investment income when modified AGI exceeds the filing-status threshold.",source:"IRS NIIT guidance",url:"https://www.irs.gov/individuals/net-investment-income-tax"},
+  "federal-total":{title:"Total federal tax",line:"Form 1040 line 24",desc:"Line 24 adds tax after credits on line 22 and other taxes on line 23. The companion planner's total excludes federal credits and other items it does not model.",source:"Form 1040",url:"https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+  "aca-magi":{title:"ACA modified AGI",line:"Form 8962 lines 2a–3",desc:"ACA MAGI is program-specific. In the simplified planner model it starts with AGI and adds tax-exempt interest and untaxed Social Security.",source:"Form 8962",url:"https://www.irs.gov/pub/irs-pdf/f8962.pdf"},
+  "aca-fpl":{title:"ACA FPL percentage",line:"Form 8962 lines 4–5",desc:"Household income is compared with the applicable federal poverty line to determine the percentage used in the premium-tax-credit formula.",source:"Form 8962",url:"https://www.irs.gov/pub/irs-pdf/f8962.pdf"},
+  "aca-ptc":{title:"ACA premium tax credit",line:"Form 8962 line 24; net line 26 → Schedule 3 → Form 1040 line 31",desc:"Form 8962 reconciles allowed credit with advance payments. Excess advance payments can instead become additional tax through Schedule 2 and Form 1040 line 17. Repayment of excess advance credits is capped below 400% FPL ($700/$2,600/$3,550 MFJ) and uncapped above.",source:"Form 8962",url:"https://www.irs.gov/pub/irs-pdf/f8962.pdf"},
+  "slcsp":{title:"ACA benchmark SLCSP",line:"Form 1095-A line 33B → Form 8962 line 11b",desc:"The second-lowest-cost Silver Plan is the benchmark premium used in the credit calculation; it is not necessarily the plan you selected.",source:"Form 8962",url:"https://www.irs.gov/pub/irs-pdf/f8962.pdf"},
+  "state":{title:"State income tax",line:"State return — no numbered federal Form 1040 income line",desc:"The selected state changes the state estimate. If itemizing, state and local taxes paid during the year go on Schedule A, subject to the OBBBA SALT cap ($40,400 MFJ in 2026); the companion planner applies the cap and subtracts any other state credits you enter.",source:"State tax authorities",url:"https://tax.utah.gov/forms/current/tc-40inst.pdf"},
+  "solo-401k":{title:"Solo 401(k) / SEP contribution",line:"Schedule 1 line 16 → line 26 → Form 1040 line 10",desc:"A sole proprietor with no employees can adopt a Solo 401(k): an employee deferral (limited by the 402(g) limit plus catch-up and by net SE earnings) plus an employer share of about 20% of earnings after half of SE tax. A SEP-IRA is the employer share alone. Adopt by December 31 for the employee deferral.",source:"IRS Publication 560",url:"https://www.irs.gov/publications/p560"},
+  "early-withdrawal":{title:"Additional tax on early distributions",line:"Schedule 2 line 10 → line 21 → Form 1040 line 23",desc:"A 10% additional tax generally applies to IRA distributions and conversions before age 59½, with exceptions (disability, substantially equal payments, first-time homebuyer, and others). The companion planner applies it when “your age” is under 60.",source:"IRS Publication 590-B",url:"https://www.irs.gov/publications/p590b"},
+  "capital-loss":{title:"Capital loss deduction and carryforward",line:"Schedule D line 21 → Form 1040 line 7a; carryforward to next year's lines 6c / 14c",desc:"Short-term and long-term results are netted first; only $3,000 ($1,500 MFS) of a net loss offsets ordinary income each year. The rest carries forward and keeps its character.",source:"Schedule D instructions",url:"https://www.irs.gov/instructions/isd"},
+  "prepayments":{title:"Withholding and estimated payments",line:"Form 1040 line 25a (W-2 box 2) and line 26 (1040-ES) → line 33 refund or line 37 amount owed",desc:"Prepayments are credited against total tax. 1099-NEC income has nothing withheld, so quarterly estimates are the main prepayment for self-employment income. The companion planner shows the balance due or refund.",source:"IRS Topic 306",url:"https://www.irs.gov/taxtopics/tc306"},
+  "safe-harbor":{title:"Estimated-tax safe harbor",line:"Form 2210 — needed only if the safe harbor is missed",desc:"No underpayment penalty if prepayments reach the lesser of 90% of this year's tax or 100% of last year's (110% if last year's AGI exceeded $150,000 joint / $75,000 separate). The companion planner checks this annually.",source:"IRS Topic 306",url:"https://www.irs.gov/taxtopics/tc306"},
+  "qcd":{title:"Qualified charitable distribution",line:"Form 1040 line 4a marked 'QCD'; excluded from line 4b",desc:"From age 70½, up to the annual indexed limit can be sent directly from a Traditional IRA to charity, excluded from income, and counted toward the RMD. It is not also deductible on Schedule A.",source:"IRS Publication 590-B",url:"https://www.irs.gov/publications/p590b"}
+};
+
+const TOPIC_INFO={
+  start:{title:"Start here: read a tax return as a flow",subject:"how a U.S. federal income tax return is organized — the fixed order in which income, above-the-line adjustments, deductions, tax, and credits are computed",focus:"the sequence from income to AGI, taxable income, tax, and credits",example:"Walk through the flow twice — once with wages only, then again after adding a $100,000 Roth conversion and a $100,000 stock sale with a $20,000 basis — so I can see where each new number first lands",question:"How would you explain the difference between AGI, taxable income, and total tax to a beginner?"},
+  ordinary:{title:"Ordinary income and the 2026 brackets",subject:"what counts as ordinary income on a 2026 married-filing-jointly return and how the progressive 10%–37% brackets apply to taxable income",focus:"ordinary income, progressive brackets, and Form 1040 income lines",example:"Show the bracket math line by line at $150,000 of ordinary taxable income, then map these income sources — self-employment profit, taxable interest, ordinary dividends, Traditional IRA withdrawals — to Form 1040 lines 1a–8",question:"Which of our income sources are ordinary income, and which documents should we use to verify them?"},
+  ira:{title:"Traditional IRAs and Roth conversions",subject:"how Traditional IRA withdrawals and Roth conversions are reported and taxed, when required minimum distributions start, and how to choose a conversion size",focus:"taxable distributions, deductible contributions, conversions, RMDs, and IRMAA",example:"Compare $0, $100,000, and $200,000 Roth conversions on top of $60,000 of other ordinary income and show the regular tax for each — then explain what else (ACA credits, IRMAA, Social Security taxability) could change the decision",question:"What conversion range is appropriate after considering current tax, ACA, Social Security, future RMDs, and IRMAA?"},
+  gains:{title:"Long-term capital gains, QDI, and low-basis brokerage",subject:"how long-term capital gains and qualified dividends are taxed through the 0%/15%/20% stacking rules, and how to choose which low-basis lots to sell",focus:"Form 8949, Schedule D, basis, holding period, stacking, and gain harvesting",example:"Show a specific lot: selling $100,000 of stock with a $20,000 basis on top of $50,000 of ordinary taxable income, and identify which gain dollars fall in the 0%, 15%, and 20% buckets",question:"Which lots should we sell, harvest, gift, or hold, and what is the federal and state result?"},
+  "ss-aca":{title:"Social Security and ACA",subject:"the two hidden marginal-rate layers for early retirees — how Social Security benefits become taxable through provisional income and how ACA premium tax credits shrink as MAGI rises",focus:"taxable Social Security, ACA MAGI, premium tax credits, Medicare, and IRMAA",example:"Show what an extra $10,000 of IRA income does to taxable Social Security and to the ACA premium tax credit at two income levels — one below and one above 400% of the federal poverty line",question:"How does claiming Social Security or doing a conversion change taxable benefits, ACA credits, and Medicare premiums?"},
+  states:{title:"Utah, Wyoming, Idaho, Nevada, and Arizona",subject:"how Utah, Wyoming, Idaho, Nevada, and Arizona each treat ordinary income, Social Security, and long-term capital gains differently for a retiring couple",focus:"state residency, retirement income, gains, and state-specific deductions or credits",example:"Compare the approximate 2026 state tax on $100,000 of ordinary income plus $80,000 of realized long-term gains in all five states, noting each state's special rules (Utah's taxpayer credit, Idaho's 0% band and no tax on Social Security, Arizona's 25% LTCG subtraction)",question:"What state-residency and state-return issues should we plan for before a large sale or conversion?"},
+  planning:{title:"Turn the lesson into a planning meeting",subject:"how to prepare for a tax-planning meeting with a CPA or enrolled agent when you hold a large Traditional IRA and a low-basis brokerage account — which scenarios to model, which documents to bring, and which decisions need professional judgment",focus:"scenario comparisons, documents, timing, estimated taxes, and questions for the tax pro",example:"Turn our situation into a one-page meeting agenda: the three scenarios worth modeling (no action, bracket-filling conversions, staged gain harvesting), the account records and documents to bring, and the two or three decisions where professional judgment matters most",question:"What should we model next, and what assumptions or documents are still missing?"}
+};
+
+function fmt(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function pct(n){return (n*100).toFixed(1)+"%";}
+function num(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return Number.isFinite(n)?n:0;}
+const $ = id => document.getElementById(id);
+function bracketTax(income,br){let tax=0;for(let i=0;i<br.length;i++){const lo=br[i][0],hi=i+1<br.length?br[i+1][0]:Infinity;if(income>lo)tax+=(Math.min(income,hi)-lo)*br[i][1];}return tax;}
+function marginalRate(income,br){let r=br[0][1];for(const [lo,rate] of br)if(income>lo)r=rate;return r;}
+function gainStack(ordinary,gain){const [t0,t1]=LTCG_MFJ;const at0=Math.min(gain,Math.max(0,t0-ordinary));const at15=Math.min(gain-at0,Math.max(0,t1-Math.max(ordinary,t0)));return {at0,at15,at20:gain-at0-at15};}
+function taxableSS(other,taxExempt,ss){if(ss<=0)return 0;const prov=other+taxExempt+.5*ss;if(prov<=32000)return 0;if(prov<=44000)return Math.min(.5*(prov-32000),.5*ss);return Math.min(.85*ss,.85*(prov-44000)+Math.min(.5*(44000-32000),.5*ss));}
+function acaPct(ratio){const t=[[1,.02],[1.33,.03],[1.5,.04],[2,.063],[2.5,.0805],[3,.095],[4,.095]];if(ratio<=t[0][0])return 0;for(let i=1;i<t.length;i++){if(ratio<=t[i][0]){const [x0,y0]=t[i-1],[x1,y1]=t[i];return y0+(y1-y0)*(ratio-x0)/(x1-x0);}}return .095;} /* 2026: statutory table; credit is $0 above 400% FPL (cliff) */
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));}
+function buildPrompt(help){return `Act as a patient U.S. tax educator. I am studying tax year 2026 retirement planning (thresholds per IRS Rev. Proc. 2025-32; 2026 forms not yet final). Give me a plain-English explanation of: ${help.title}. Return location: ${help.line}.
+
+Cover: what this item captures, which documents and schedules feed it, how it flows into AGI, taxable income, tax, or credits, and which nearby lines it gets confused with. Include one small worked example with realistic numbers, and name the mistakes beginners make. Our context: married filing jointly, both over 62, with Traditional IRA withdrawals and long-term brokerage gains in the mix. Cite official IRS sources with links, list the facts a CPA should verify, and keep the answer educational rather than personalized tax advice.`;}
+function buildTopicPrompt(key){const t=TOPIC_INFO[key];return `Act as a patient U.S. tax educator. I am studying tax year 2026 retirement planning (thresholds per IRS Rev. Proc. 2025-32; 2026 forms not yet final). Teach me ${t.subject}, paying particular attention to ${t.focus}.
+
+Our planning context: a married-filing-jointly couple over age 62 with about $1.3 million in a Traditional IRA, roughly $3.5 million of unrealized long-term gains in low-basis brokerage shares, 1099-NEC board stipends from two for-profit universities plus occasional AI and business-coaching consulting (Schedule C, no separate entity), dividends and interest, ACA health coverage before Medicare, and a possible move among Utah, Wyoming, Idaho, Nevada, and Arizona.
+
+Please cover, in plain English for a beginner: (1) the key rules and where each number lands on Form 1040 and its schedules; (2) a worked example — ${t.example}; (3) which of our facts could change the result; (4) the mistakes beginners make with this topic. Cite official IRS or state sources with links, and finish with 3-5 specific questions we should bring to a CPA or enrolled agent. This is educational research, not a request for personalized tax advice.`;}
+const AI_LINKS={
+  chatgpt:{name:"ChatGPT",url:"https://chatgpt.com/"},
+  claude:{name:"Claude",url:"https://claude.ai/"},
+  copilot:{name:"Copilot",url:"https://copilot.microsoft.com/"},
+  perplexity:{name:"Perplexity",url:"https://www.perplexity.ai/"}
+};
+const AI_NOTICE_KEY="toddsTaxAiClipboardNotice";
+async function runAILink(ai){
+  const pop=ai.closest(".pop"),ta=pop?pop.querySelector("textarea"):null,p=ta?ta.value:"",cfg=AI_LINKS[ai.dataset.ai];
+  if(!cfg)return;
+  window.open(cfg.url,"_blank","noopener"); /* open within the user gesture, before any await */
+  let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(p);ok=true;}}catch(err){}
+  if(!ok&&ta){ta.focus();ta.select();try{ok=document.execCommand("copy");}catch(err){}}
+  ai.textContent=ok?"✓ Copied":"Copy blocked";
+  setTimeout(()=>{ai.textContent=(ai.dataset.label||cfg.name)+" ↗";},2200);
+  let dismissed=false;try{dismissed=localStorage.getItem(AI_NOTICE_KEY)==="1";}catch(err){}
+  if(pop&&!dismissed){
+    const toast=pop.querySelector(".ai-toast");
+    if(toast){const msg=toast.querySelector(".ai-toast-msg");if(msg)msg.textContent=ok?("Prompt copied — paste it into "+cfg.name+" when the new tab opens."):"Copy was blocked — select the prompt text and copy it manually.";toast.classList.add("show");}
+  }
+}
+
+// Progress and note storage
+const NOTES_KEY="toddsTaxTutorNotes2026";
+const topicEls=[...document.querySelectorAll(".topic")];
+let saved={notes:{},complete:{}};
+function loadSaved(){try{const raw=localStorage.getItem(NOTES_KEY);if(raw)saved={...saved,...JSON.parse(raw)};}catch(e){};for(const el of document.querySelectorAll(".topic-note")){const v=saved.notes&&saved.notes[el.dataset.noteKey];if(v)el.value=typeof v==="string"?v:v.text||"";}for(const cb of document.querySelectorAll(".complete-checkbox")){cb.checked=!!(saved.complete&&saved.complete[cb.dataset.topicCheck]);}updateProgress();}
+function collectSaved(){const notes={};for(const el of document.querySelectorAll(".topic-note"))notes[el.dataset.noteKey]={text:el.value,updated:new Date().toISOString()};const complete={};for(const cb of document.querySelectorAll(".complete-checkbox"))complete[cb.dataset.topicCheck]=cb.checked;saved={notes,complete};return saved;}
+function saveSaved(message="Saved locally"){collectSaved();try{localStorage.setItem(NOTES_KEY,JSON.stringify(saved));}catch(e){};$("globalStatus").textContent="✓ "+message+" · "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});setTimeout(()=>$("globalStatus").textContent="",2600);}
+function updateProgress(){const done=document.querySelectorAll(".complete-checkbox:checked").length;const total=document.querySelectorAll(".complete-checkbox").length;$("progressText").textContent=`${done} of ${total} topics complete`;$("progressFill").style.width=(total?done/total*100:0)+"%";for(const a of document.querySelectorAll("[data-nav]")){const key=a.dataset.nav;a.classList.toggle("done",!!(saved.complete&&saved.complete[key]));}}
+for(const cb of document.querySelectorAll(".complete-checkbox")){cb.addEventListener("change",()=>{collectSaved();updateProgress();saveSaved("Progress saved");});}
+for(const ta of document.querySelectorAll(".topic-note")){ta.addEventListener("input",()=>{const key=ta.dataset.noteKey;const status=document.querySelector(`[data-note-status="${key}"]`);if(status)status.textContent="Unsaved changes";clearTimeout(ta._saveTimer);ta._saveTimer=setTimeout(()=>{collectSaved();try{localStorage.setItem(NOTES_KEY,JSON.stringify(saved));}catch(e){};if(status)status.textContent="Auto-saved locally";},700);});}
+for(const b of document.querySelectorAll(".save-note")){b.addEventListener("click",()=>{const key=b.dataset.saveNote;saveSaved("Note saved");const status=document.querySelector(`[data-note-status="${key}"]`);if(status)status.textContent="Saved locally";});}
+$("btnSaveAll").addEventListener("click",()=>saveSaved("Notes and progress saved"));
+$("btnClear").addEventListener("click",()=>{if(!confirm("Clear Tax Tutor notes and completion status from this browser?"))return;try{localStorage.removeItem(NOTES_KEY);}catch(e){};saved={notes:{},complete:{}};for(const ta of document.querySelectorAll(".topic-note")){clearTimeout(ta._saveTimer);ta.value="";}for(const cb of document.querySelectorAll(".complete-checkbox"))cb.checked=false;updateProgress();$("globalStatus").textContent="Saved notes cleared";});
+
+// Interactive ordinary-income lab
+function renderOrdinary(){const v=+$("ordinarySlider").value;$("ordinarySliderOut").textContent=fmt(v);$("ordinaryTax").textContent=fmt(bracketTax(v,BRACKETS_MFJ));$("ordinaryRate").textContent=pct(marginalRate(v,BRACKETS_MFJ));$("ordinaryNext").textContent=fmt(bracketTax(v+1000,BRACKETS_MFJ)-bracketTax(v,BRACKETS_MFJ));}
+$("ordinarySlider").addEventListener("input",renderOrdinary);
+function renderIRA(){const base=Math.max(0,num($("iraBase").value)),conv=+$("iraConversion").value;$("iraConversionOut").textContent=fmt(conv);const before=bracketTax(base,BRACKETS_MFJ),after=bracketTax(base+conv,BRACKETS_MFJ);$("iraTaxBefore").textContent=fmt(before);$("iraTaxAfter").textContent=fmt(after);$("iraTaxAdded").textContent=fmt(after-before);}
+$("iraBase").addEventListener("input",renderIRA);$("iraConversion").addEventListener("input",renderIRA);
+function renderGains(){const o=+$("gainOrdinary").value,g=+$("gainAmount").value,s=gainStack(o,g);$("gainOrdinaryOut").textContent=fmt(o);$("gainAmountOut").textContent=fmt(g);$("gainAt0").textContent=fmt(s.at0);$("gainAt15").textContent=fmt(s.at15);$("gainAt20").textContent=fmt(s.at20);}
+$("gainOrdinary").addEventListener("input",renderGains);$("gainAmount").addEventListener("input",renderGains);
+function renderSS(){const other=Math.max(0,num($("ssOther").value)),ss=Math.max(0,num($("ssBenefits").value)),ex=Math.max(0,num($("ssExempt").value)),prov=other+ex+.5*ss,t=taxableSS(other,ex,ss);$("ssProv").textContent=fmt(prov);$("ssTaxable").textContent=fmt(t);$("ssPercent").textContent=ss?pct(t/ss):"0%";}
+for(const id of ["ssOther","ssBenefits","ssExempt"])$(id).addEventListener("input",renderSS);
+function renderACA(){const magi=Math.max(0,num($("acaMagi").value)),slcsp=Math.max(0,num($("acaSlcsp").value)),ratio=magi/FPL_COUPLE,cliff=ratio>4,ap=acaPct(ratio),expected=ap*magi,bench=slcsp*12,credit=cliff?0:Math.max(0,Math.min(bench,bench-expected));$("acaRatio").textContent=(ratio*100).toFixed(0)+"%";$("acaExpected").textContent=fmt(expected);$("acaCredit").textContent=cliff?"$0 (cliff)":fmt(credit);}
+$("acaMagi").addEventListener("input",renderACA);$("acaSlcsp").addEventListener("input",renderACA);
+let selectedState="UT";
+function renderState(){const b=stateInfo[selectedState],base=Math.max(0,num($("stateBase").value)),gain=Math.max(0,num($("stateGain").value));let taxable=base,rate=b.rate,note=b.gain;if(selectedState==="ID")taxable=Math.max(0,base-9622);if(selectedState==="AZ")taxable=Math.max(0,base+.75*gain);if(selectedState==="UT")taxable=base;const tax=taxable*rate;$("stateLabTitle").textContent=b.name;$("stateLabText").textContent=b.desc;$("stateTax").textContent=fmt(tax);$("stateRate").textContent=base+gain?pct(tax/(base+gain)):"0%";$("stateGainNote").textContent=selectedState==="AZ"?"25% sub":(selectedState==="WY"||selectedState==="NV"?"0%":"same rate");document.querySelectorAll("#stateButtons button").forEach(x=>x.classList.toggle("on",x.dataset.state===selectedState));}
+for(const b of document.querySelectorAll("#stateButtons button"))b.addEventListener("click",()=>{selectedState=b.dataset.state;renderState();});$("stateBase").addEventListener("input",renderState);$("stateGain").addEventListener("input",renderState);
+
+/* ===================== One-year tax engine lab (below the Cap Gains lesson) ===================== */
+const LAB_STD_DED=32200,LAB_NIIT_THRESHOLD=250000;
+const LAB_ORD_COLORS=[["#67e8f9","#38bdf8","#818cf8","#a78bfa","#f472b6","#fb923c","#f87171"],["#0b1629","#0b1629","#0b1629","#0b1629","#0b1629","#0b1629","#450a0a"]];
+const LAB_CG_COLORS={at0:["#34d399","#0b1629"],at15:["#fbbf24","#0b1629"],at20:["#ef4444","#ffffff"]};
+function labCalc(other,ira,gain){
+  const ordGross=other+ira,agi=ordGross+gain,ti=Math.max(0,agi-LAB_STD_DED);
+  /* Ordinary income fills taxable income from the bottom; gains stack on top (QDCGT worksheet method).
+     Deduction math: ordinary taxable = clamp(taxable income − gains, 0, ordinary gross). */
+  const ordTaxable=Math.max(0,Math.min(ordGross,ti-gain));
+  const s=gainStack(ordTaxable,ti-ordTaxable);
+  const oTax=bracketTax(ordTaxable,BRACKETS_MFJ),cgTax=s.at15*.15+s.at20*.20;
+  const niit=.038*Math.min(gain,Math.max(0,agi-LAB_NIIT_THRESHOLD)); /* MAGI ≈ AGI here; net investment income = realized gains */
+  return {ordGross,agi,ti,ordTaxable,s,oTax,cgTax,niit,total:oTax+cgTax+niit};
+}
+function renderLab(){
+  const other=Math.max(0,num($("labOther").value)),ira=+$("labIra").value,gain=+$("labGains").value;
+  $("labIraOut").textContent=fmt(ira);$("labGainsOut").textContent=fmt(gain);
+  const r=labCalc(other,ira,gain);
+  const legendRow=(color,label,amt)=>`<div class="legend-row${amt>0?"":" dim"}"><span class="sw" style="background:${color}"></span>${label}<span class="amt">${fmt(amt)}</span></div>`;
+  /* Stacked tower: ordinary brackets, then gain buckets */
+  const segs=[];
+  for(let k=0;k<BRACKETS_MFJ.length;k++){
+    const lo=BRACKETS_MFJ[k][0],hi=k+1<BRACKETS_MFJ.length?BRACKETS_MFJ[k+1][0]:Infinity;
+    const amt=Math.max(0,Math.min(r.ordTaxable,hi)-lo);
+    if(amt>0)segs.push({share:amt/r.ti,label:(BRACKETS_MFJ[k][1]*100).toFixed(0)+"%",amt,bg:LAB_ORD_COLORS[0][k],fg:LAB_ORD_COLORS[1][k],name:(BRACKETS_MFJ[k][1]*100).toFixed(0)+"% ordinary bracket"});
+  }
+  for(const [key,rate,name] of [["at0",0,"0% gain bucket"],["at15",.15,"15% gain bucket"],["at20",.20,"20% gain bucket"]]){
+    if(r.s[key]>0)segs.push({share:r.s[key]/r.ti,label:(rate*100).toFixed(0)+"%",amt:r.s[key],bg:LAB_CG_COLORS[key][0],fg:LAB_CG_COLORS[key][1],name});
+  }
+  const tower=$("labTower");
+  if(r.ti<=0){tower.innerHTML='<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--muted);padding:0 8px;text-align:center">No taxable income — $0 federal tax</div>';}
+  else{
+    tower.innerHTML="";
+    for(const sg of segs){
+      const d=document.createElement("div");
+      d.className="seg";d.style.width=(sg.share*100)+"%";d.style.background=sg.bg;d.style.color=sg.fg;
+      d.title=sg.name+": "+fmt(sg.amt)+" of taxable income";
+      if(sg.share>=.07)d.textContent=sg.label;
+      tower.appendChild(d);
+    }
+  }
+  /* Legend: all ten layers with live amounts */
+  const rows=[];
+  for(let k=0;k<BRACKETS_MFJ.length;k++){
+    const lo=BRACKETS_MFJ[k][0],hi=k+1<BRACKETS_MFJ.length?BRACKETS_MFJ[k+1][0]:Infinity;
+    rows.push(legendRow(LAB_ORD_COLORS[0][k],(BRACKETS_MFJ[k][1]*100).toFixed(0)+"% bracket",Math.max(0,Math.min(r.ordTaxable,hi)-lo)));
+  }
+  rows.push(legendRow(LAB_CG_COLORS.at0[0],"0% gain bucket",r.s.at0));
+  rows.push(legendRow(LAB_CG_COLORS.at15[0],"15% gain bucket",r.s.at15));
+  rows.push(legendRow(LAB_CG_COLORS.at20[0],"20% gain bucket",r.s.at20));
+  $("labLegend").innerHTML=rows.join("");
+  /* Metrics and tax build-up */
+  $("labTotal").textContent=fmt(r.total);$("labTotal2").textContent=fmt(r.total);
+  $("labEff").textContent=(r.ordGross+gain)>0?pct(r.total/(r.ordGross+gain)):"0%";
+  $("labRoom").textContent=fmt(Math.max(0,LTCG_MFJ[0]-r.ti));
+  $("labOrdTax").textContent=fmt(r.oTax);$("labCgTax").textContent=fmt(r.cgTax);$("labNiit").textContent=fmt(r.niit);
+  /* Marginal cost of the next $10,000 (full recompute, so it includes bracket shifts, bucket shifts, and NIIT) */
+  const rI=labCalc(other,ira+10000,gain),rG=labCalc(other,ira,gain+10000);
+  const cI=rI.total-r.total,cG=rG.total-r.total;
+  $("labMargIra").textContent=fmt(cI)+" ("+(cI/10000*100).toFixed(1)+"%)";
+  $("labMargGain").textContent=fmt(cG)+" ("+(cG/10000*100).toFixed(1)+"%)";
+  $("labMargIraHint").textContent="≈ "+fmt(rI.oTax-r.oTax)+" bracket tax + "+fmt(rI.cgTax-r.cgTax)+" gains pushed up a bucket + "+fmt(rI.niit-r.niit)+" NIIT";
+  $("labMargGainHint").textContent="≈ "+fmt(rG.oTax-r.oTax)+" bracket tax + "+fmt(rG.cgTax-r.cgTax)+" gain-bucket tax + "+fmt(rG.niit-r.niit)+" NIIT";
+  /* Strategy readout */
+  const out=[];
+  if(r.total===0&&r.agi>0)out.push("✅ <b>$0 federal tax:</b> the standard deduction and the 0% gain band absorbed this entire year.");
+  const room0=Math.max(0,LTCG_MFJ[0]-r.ti);
+  if(room0>0)out.push("🌱 <b>"+fmt(room0)+" of 0% room remains:</b> that much more could be realized in gains at 0% — but every IRA dollar added eats the same room while paying ordinary rates.");
+  else out.push("🪣 <b>0% room fully used:</b> income reaches the $98,900 ceiling, so each extra dollar — IRA or gain — pays its own rate (ordinary brackets or the 15% / 20% gain buckets).");
+  if(r.niit>0)out.push("⚠️ <b>NIIT applies:</b> AGI is "+fmt(r.agi-LAB_NIIT_THRESHOLD)+" over the $250,000 threshold, so realized gains owe an extra 3.8% ("+fmt(r.niit)+").");
+  const room24=Math.max(0,403550-r.ordTaxable);
+  if(room24>0&&ira>0)out.push("📏 Ordinary taxable income sits "+fmt(room24)+" below the top of the 24% bracket — conversion room at ordinary rates, before the knock-on effects shown above.");
+  $("labReadout").innerHTML=out.map(x=>"<li>"+x+"</li>").join("")||"<li>Drag the sliders — the readout updates with each move.</li>";
+}
+$("labIra").addEventListener("input",renderLab);$("labGains").addEventListener("input",renderLab);$("labOther").addEventListener("input",renderLab);
+const LAB_PRESETS={
+  harvest:{other:0,ira:0,gain:131100},   /* $32,200 deduction + $98,900 0% band = $131,100 of gains, $0 tax */
+  fill12:{other:0,ira:133000,gain:0},    /* $133,000 − $32,200 = $100,800 ordinary taxable = top of 12% */
+  balanced:{other:0,ira:80000,gain:51100},/* AGI $131,100: ordinary fills lower brackets, gains top off 0% */
+  allin:{other:0,ira:1300000,gain:3500000}/* everything at once: the expensive year */
+};
+for(const b of document.querySelectorAll("#labPresets button"))b.addEventListener("click",()=>{const p=LAB_PRESETS[b.dataset.preset];$("labOther").value=fmtInTxt(p.other);$("labIra").value=p.ira;$("labGains").value=p.gain;renderLab();});
+
+// Collapsible lessons: default collapsed. Open via Lessons menu (accordion — closes others)
+// or by clicking a lesson title (native toggle).
+const topicDetails=[...document.querySelectorAll("details.topic")];
+for(const a of document.querySelectorAll(".side a[data-nav]")){
+  a.addEventListener("click",()=>{ for(const d of topicDetails) d.open=(d.id===a.dataset.nav); });
+}
+for(const a of document.querySelectorAll('.side a[href="#tax-lab"]')){
+  a.addEventListener("click",()=>{ for(const d of topicDetails) d.open=(d.id==="tax-lab"); }); /* the lab has no data-topic; expand it and collapse the lessons like the accordion does */
+}
+window.addEventListener("beforeprint",()=>{ for(const d of topicDetails) d.open=true; });
+
+// Floating positioning and line/topic help
+function place(box,anchor){if(!box||!anchor)return;const r=anchor.getBoundingClientRect(),margin=12,gap=9,w=box.offsetWidth||390,h=box.offsetHeight||140;let left=Math.min(Math.max(margin,r.left),Math.max(margin,innerWidth-w-margin)),top=r.bottom+gap;if(top+h>innerHeight-margin)top=r.top-h-gap;if(top<margin)top=margin;box.style.left=Math.round(left)+"px";box.style.top=Math.round(top)+"px";}
+const hoverTip=$("lineHoverTip"),linePop=$("linePopover"),promptPop=$("promptPopover");let hoverAnchor=null,lineAnchor=null,promptAnchor=null,hideTimer=null;
+function helpFor(el){return LINE_HELP[el.dataset.helpKey]||LINE_HELP["generic-line"];}
+function showHover(el){clearTimeout(hideTimer);hoverAnchor=el;const h=helpFor(el);hoverTip.innerHTML=`<div class="tip-title">${escapeHTML(h.title)}</div><div class="tip-line">${escapeHTML(h.line)}</div><div class="tip-desc">${escapeHTML(h.desc)}</div><div class="tip-cta">Click for full help and a copyable AI prompt.</div>`;hoverTip.classList.add("show");hoverTip.setAttribute("aria-hidden","false");requestAnimationFrame(()=>place(hoverTip,el));}
+function hideHover(delay=80){clearTimeout(hideTimer);hideTimer=setTimeout(()=>{hoverTip.classList.remove("show");hoverTip.setAttribute("aria-hidden","true");hoverAnchor=null;},delay);}
+function openLine(el){hideHover(0);closeTopic(false);lineAnchor=el;const h=helpFor(el);$("linePopTitle").textContent=h.title;$("linePopLine").textContent=h.line;$("linePopDesc").textContent=h.desc;$("linePopSource").innerHTML=`Source: <a href="${h.url}" target="_blank" rel="noopener">${escapeHTML(h.source)}</a>`;$("linePrompt").value=buildPrompt(h);linePop.classList.add("show");linePop.setAttribute("aria-hidden","false");requestAnimationFrame(()=>{place(linePop,el);$("copyLinePrompt").focus({preventScroll:true});});}
+function closeLine(restore=false){const a=lineAnchor;linePop.classList.remove("show");linePop.setAttribute("aria-hidden","true");lineAnchor=null;if(restore&&a&&document.contains(a))a.focus({preventScroll:true});}
+function openTopic(key,el){closeLine(false);promptAnchor=el;const t=TOPIC_INFO[key];$("promptPopTitle").textContent=t.title;$("promptPopLine").textContent="Focus: "+t.focus;$("promptPopDesc").textContent="Suggested question to carry into your research: "+t.question;$("topicPrompt").value=buildTopicPrompt(key);promptPop.classList.add("show");promptPop.setAttribute("aria-hidden","false");requestAnimationFrame(()=>{place(promptPop,el);$("copyTopicPrompt").focus({preventScroll:true});});}
+function closeTopic(restore=false){const a=promptAnchor;promptPop.classList.remove("show");promptPop.setAttribute("aria-hidden","true");promptAnchor=null;if(restore&&a&&document.contains(a))a.focus({preventScroll:true});}
+async function copyText(text,ta,button,defaultLabel){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true;}}catch(e){}if(!ok){ta.focus();ta.select();try{ok=document.execCommand("copy");}catch(e){}}button.textContent=ok?"✓ Copied":"Select text to copy";setTimeout(()=>button.textContent=defaultLabel,1800);}
+$("closeLinePop").addEventListener("click",()=>closeLine(true));$("closeLinePop2").addEventListener("click",()=>closeLine(true));$("copyLinePrompt").addEventListener("click",()=>copyText($("linePrompt").value,$("linePrompt"),$("copyLinePrompt"),"Copy prompt"));
+$("closePromptPop").addEventListener("click",()=>closeTopic(true));$("closePromptPop2").addEventListener("click",()=>closeTopic(true));$("copyTopicPrompt").addEventListener("click",()=>copyText($("topicPrompt").value,$("topicPrompt"),$("copyTopicPrompt"),"Copy prompt"));
+document.addEventListener("mouseover",e=>{const t=e.target instanceof Element?e.target:null,a=t&&t.closest(".line-trigger");if(a&&!(e.relatedTarget&&a.contains(e.relatedTarget)))showHover(a);});
+document.addEventListener("mouseout",e=>{const t=e.target instanceof Element?e.target:null,a=t&&t.closest(".line-trigger");if(a&&!(e.relatedTarget&&a.contains(e.relatedTarget)))hideHover();});
+document.addEventListener("focusin",e=>{const t=e.target instanceof Element?e.target:null,a=t&&t.closest(".line-trigger");if(a)showHover(a);});
+document.addEventListener("focusout",e=>{const t=e.target instanceof Element?e.target:null,a=t&&t.closest(".line-trigger");if(a)hideHover();});
+document.addEventListener("click",e=>{const t=e.target instanceof Element?e.target:null;const line=t&&t.closest(".line-trigger");const topic=t&&t.closest(".topic-prompt");const ai=t&&t.closest(".ai-link");if(line){e.preventDefault();e.stopPropagation();openLine(line);return;}if(topic){e.preventDefault();e.stopPropagation();openTopic(topic.dataset.promptTopic,topic);return;}if(ai){e.preventDefault();e.stopPropagation();runAILink(ai);return;}const tdis=t&&t.closest(".ai-toast-dismiss");if(tdis){e.preventDefault();e.stopPropagation();const toast=tdis.closest(".ai-toast");if(toast)toast.classList.remove("show");return;}if(linePop.classList.contains("show")&&!linePop.contains(e.target))closeLine(false);if(promptPop.classList.contains("show")&&!promptPop.contains(e.target))closeTopic(false);});
+document.addEventListener("change",e=>{const t=e.target instanceof Element?e.target:null;const box=t&&t.closest(".ai-toast-quiet-box");if(box){try{localStorage.setItem(AI_NOTICE_KEY,"1");}catch(err){}const toast=box.closest(".ai-toast");if(toast)toast.classList.remove("show");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLine(true);closeTopic(true);hideHover(0);return;}const t=e.target instanceof Element?e.target:null,a=t&&t.closest(".line-trigger");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLine(a);}});
+window.addEventListener("resize",()=>{if(linePop.classList.contains("show")&&lineAnchor)place(linePop,lineAnchor);if(promptPop.classList.contains("show")&&promptAnchor)place(promptPop,promptAnchor);if(hoverTip.classList.contains("show")&&hoverAnchor)place(hoverTip,hoverAnchor);});
+
+// Export notes and completion status
+function buildExport(){collectSaved();const L=[];const push=x=>L.push(x);push("=====================================================================");push("  TAX TUTOR — NOTES FOR REVIEW BY A TAX PROFESSIONAL");push("  Generated "+new Date().toLocaleString("en-US"));push("  Educational tutorial for tax year 2026 — not filing instructions");push("=====================================================================");push("");push("COURSE COMPLETION");for(const key of Object.keys(TOPIC_INFO))push("  "+(saved.complete[key]?"[x] ":"[ ] ")+TOPIC_INFO[key].title);push("");push("TOPIC NOTES AND QUESTIONS");for(const key of Object.keys(TOPIC_INFO)){const item=saved.notes[key];const text=typeof item==="string"?item:(item&&item.text)||"";push("");push("--- "+TOPIC_INFO[key].title.toUpperCase()+" ---");push("Focus: "+TOPIC_INFO[key].focus);push("Note: "+(text.trim()||"(No note entered)"));push("Suggested tax-pro question: "+TOPIC_INFO[key].question);}
+push("");push("2026 FORM 1040 LINE MAP TO VERIFY");push("  Income: 1a/1z wages · 2a tax-exempt interest · 2b taxable interest · 3a qualified dividends");push("  3b ordinary dividends · 4a/4b IRA distributions · 6a/6b Social Security · 7a capital gain/loss");push("  Business: Schedule C 31 → Schedule 1 3 → Form 1040 8");push("  Adjustments: Schedule 1 15 (half SE tax) / 16 (Solo 401(k)/SEP) / 20 (IRA) → 26 → Form 1040 10 · AGI 11a/11b");push("  Deductions: 12e standard/itemized (Schedule A: SALT capped at $40,400 MFJ, 7.5% medical floor) · 13a QBI · 13b Schedule 1-A additional deductions · taxable income 15");push("  Tax: 16 regular tax · Schedule 2 4 SE tax, 10 early-distribution tax, 11/12 → 21 → 1040 23 other taxes · 24 total tax");push("  Payments: 25a W-2 withholding · 26 estimates → 33 refund or 37 amount owed (safe harbor: Form 2210)");push("  ACA: Form 8962 24/26 → Schedule 3 → Form 1040 31; repayment may flow through Schedule 2 to line 17");push("");push("DOCUMENTS TO BRING");push("  W-2s, 1099-INT, 1099-DIV, 1099-B/8949 lot report, 1099-R, 1099-NEC forms for board stipends and consulting,");push("  Schedule C records, Form 1095-A, IRA basis records/Form 8606, Social Security benefit estimate, last year's");push("  Form 1040 and Schedule D (safe harbor and loss carryforward), and any Solo 401(k)/SEP paperwork.");push("");push("QUESTIONS TO RAISE");push("  1. What Roth-conversion range balances current tax, ACA, Social Security, RMDs, and IRMAA?");push("  2. Which brokerage lots should be sold, gifted, or held for a future basis step-up?");push("  3. What changes if residence or domicile changes among UT, WY, ID, NV, or AZ?");push("  4. What estimated-tax or withholding schedule keeps us inside the safe harbor for a conversion year?");push("  5. Does a Solo 401(k) for the 1099-NEC income change the conversion or gain plan? Do QCDs fit?");push("  6. Which omitted items—AMT, credits, QBI limits, state modifications, Form 1095-A details—could change the estimate?");push("");push("SOURCES");push("  IRS Form 1040 and instructions; Rev. Proc. 2025-32; Publications 560, 590-A, 590-B and 915;");push("  Schedules D, SE, 1-A, 2, 3; Forms 8606 and 8962; IRS Topic 306; HHS poverty guidelines; Utah, Idaho, and Arizona sources.");push("");push("DISCLAIMER: Educational notes only. Have a CPA or enrolled agent verify all figures and filing positions.");return L.join("\n");}
+$("btnExport").addEventListener("click",()=>{$("exportText").value=buildExport();$("exportOverlay").classList.add("show");});$("closeExport").addEventListener("click",()=>$("exportOverlay").classList.remove("show"));$("exportOverlay").addEventListener("click",e=>{if(e.target===$("exportOverlay"))$("exportOverlay").classList.remove("show");});$("copyExport").addEventListener("click",()=>copyText($("exportText").value,$("exportText"),$("copyExport"),"Copy report"));$("downloadExport").addEventListener("click",()=>{try{const blob=new Blob([$("exportText").value],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tax-tutor-notes-2026.txt";a.click();URL.revokeObjectURL(a.href);}catch(e){alert("Download blocked in this preview — use Copy report instead.");}});
+
+/* ===================== THEME (dark / light) ===================== */
+const THEME_KEY="toddsTaxTheme";
+function applyTheme(t){document.documentElement.dataset.theme=t;const b=$("btnTheme");if(b)b.textContent=t==="light"?"☀️ Light":"🌙 Dark";}
+let theme=null;try{theme=localStorage.getItem(THEME_KEY);}catch(e){}
+if(theme!=="light"&&theme!=="dark")theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";
+applyTheme(theme);
+$("btnTheme").addEventListener("click",()=>{theme=(theme==="light")?"dark":"light";try{localStorage.setItem(THEME_KEY,theme);}catch(e){}applyTheme(theme);});
+
+/* Comma formatting for lab inputs */
+const fmtInTxt=n=>(Math.round(n*100)/100).toLocaleString("en-US");
+for(const id of ["iraBase","ssOther","ssBenefits","ssExempt","acaMagi","acaSlcsp","stateBase","stateGain","labOther"]){const el=$(id);el.addEventListener("blur",()=>{el.value=fmtInTxt(num(el.value));});}
+
+loadSaved();renderOrdinary();renderIRA();renderGains();renderSS();renderACA();renderState();renderLab();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Tax Deep Dive — Tax Year 2026 · UT · WY · ID · NV · AZ</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
+    --line:#334155; --well:#0f1c31; --soft-ink:#cbd5e1;
+    --page-grad:linear-gradient(160deg,#0f172a 0%,#101c33 60%,#0d1b2e 100%);
+    --radius:14px; color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#eef2f7; --panel:#ffffff; --ink:#1a2433; --muted:#4a5a70;
+    --accent:#0369a1; --green:#047857; --amber:#b45309; --red:#dc2626; --violet:#6d28d9;
+    --line:#c3cedd; --well:#eef2f8; --soft-ink:#3d4c60;
+    --page-grad:linear-gradient(160deg,#f3f6fa 0%,#eaeff6 60%,#e5ecf4 100%);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page-grad); color:var(--ink); min-height:100vh; padding:24px 16px 70px;}
+  .wrap{max-width:960px; margin:0 auto;}
+  header{text-align:center; margin-bottom:20px;}
+  .badge{display:inline-block; background:#0ea5e91a; border:1px solid #0ea5e955; color:var(--accent);
+    border-radius:999px; padding:4px 13px; font-size:.78rem; margin-bottom:10px; font-weight:700;}
+  h1{font-size:1.65rem; letter-spacing:-.02em;}
+  h1 span{color:var(--accent);}
+  .sub{color:var(--muted); margin-top:8px; font-size:.9rem;}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:16px 0;}
+  .btn{background:#0ea5e9; color:#06283d; border:none; border-radius:9px; padding:8px 13px;
+    font-size:.8rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block;}
+  .btn.ghost{background:var(--well); color:var(--accent); border:1px solid var(--accent);}
+  .btn.gray{background:var(--well); color:var(--muted); border:1px solid var(--line);}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:16px;}
+  h2{font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  h3{font-size:.94rem; margin:15px 0 6px; color:var(--accent);}
+  p, li{font-size:.88rem; line-height:1.62; color:var(--soft-ink);}
+  p{margin:8px 0;}
+  ul, ol{margin:8px 0 8px 22px;}
+  li{margin:5px 0;}
+  li::marker{color:var(--accent);}
+  b{color:var(--ink);}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8em; background:var(--well);
+    border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--accent);}
+  pre{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; background:var(--well);
+    border:1px solid var(--line); border-radius:9px; padding:13px; overflow-x:auto;
+    color:var(--soft-ink); line-height:1.55; margin:10px 0; white-space:pre;}
+  table{width:100%; border-collapse:collapse; font-size:.82rem; margin:10px 0;}
+  td,th{padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left;}
+  th{color:var(--muted); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .callout{background:var(--well); border-left:3px solid var(--accent); border-radius:0 9px 9px 0;
+    padding:11px 14px; margin:12px 0; font-size:.84rem; line-height:1.6; color:var(--soft-ink);}
+  .callout.green{border-left-color:var(--green);}
+  .callout.amber{border-left-color:var(--amber);}
+  .callout.red{border-left-color:var(--red);}
+  .callout.violet{border-left-color:var(--violet);}
+  .toc{display:flex; gap:7px; flex-wrap:wrap; justify-content:center; margin:14px 0 4px;}
+  .toc a{background:var(--well); border:1px solid var(--line); border-radius:999px; color:var(--soft-ink);
+    padding:5px 11px; font-size:.74rem; text-decoration:none; font-weight:600;}
+  .toc a:hover{border-color:var(--accent); color:var(--accent);}
+  .sources{font-size:.76rem; color:var(--muted); line-height:1.6;}
+  .sources a{color:var(--accent); text-decoration:none;}
+  .sources a:hover{text-decoration:underline;}
+  .disclaimer{margin-top:4px; padding:11px 13px; background:#7f1d1d22; border:1px solid #7f1d1d66;
+    border-radius:9px; color:#fca5a5; font-size:.8rem; line-height:1.55;}
+  html[data-theme="light"] .disclaimer{color:#b91c1c;}
+  footer{font-size:.75rem; color:var(--muted); text-align:center; margin-top:10px;}
+  footer a{color:var(--accent); text-decoration:none;} footer a:hover{text-decoration:underline;}
+  @media print{
+    body{background:white; color:#111; padding:0;}
+    .toolbar,.toc{display:none;}
+    .card{border-color:#bbb; break-inside:avoid;}
+    p,li,td,.callout{color:#222;}
+    b,h1,h2,h3,th{color:#000;}
+    code{background:#f2f2f2; color:#111;}
+    pre{background:#f6f6f6; color:#222;}
+    a{color:#111;}
+    .disclaimer{color:#7f1d1d;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Tax Year 2026 · companion to the Tax Planner · updated for the 2026 law set and the December 2026 planner refresh</div>
+    <h1>US Tax <span>Deep Dive</span> — Tax Year 2026</h1>
+    <p class="sub">Ordinary Income · Traditional IRAs · Long-Term Capital Gains · State Taxes (UT · WY · ID · NV · AZ)</p>
+  </header>
+
+  <div class="toolbar">
+    <a class="btn gray" href="index.html" title="Back to toolkit home">🏠 Toolkit</a>
+    <a class="btn ghost" href="tax-calculator-2026.html">🧮 Tax planner</a>
+    <a class="btn ghost" href="tax-tutor.html">🎓 Tax tutor</a>
+    <a class="btn ghost" href="readme.html">📘 README</a>
+    <button class="btn gray" id="btnTheme">🌙 Dark</button>
+  </div>
+
+  <nav class="toc">
+    <a href="#s1">1 · Big picture</a>
+    <a href="#s1a">1A · On the 2026 return</a>
+    <a href="#s2">2 · Ordinary brackets</a>
+    <a href="#s3">3 · IRAs</a>
+    <a href="#s4">4 · Capital gains</a>
+    <a href="#s5">5 · Five states</a>
+    <a href="#s6">6 · Playbook</a>
+    <a href="#s7">7 · Bibliography</a>
+  </nav>
+
+  <div class="card">
+    <p><i>Prepared for the 2026 planning year. All figures are for <b>tax year 2026</b> — the return you file in early 2027. Federal parameters follow IRS Revenue Procedure 2025-32 (October 2025), the SSA 2026 taxable-maximum announcement, and the 2025 HHS poverty guidelines (used for 2026 ACA coverage). Because the 2026 IRS forms and instructions publish in late 2026, form-line references follow the 2025-form structure, which OBBBA locked in through 2028. Items marked <b>VERIFY</b> should be confirmed against the state's official 2026 instructions when published.</i></p>
+    <div class="disclaimer">⚠️ <b>Educational use only.</b> This is not tax, legal, or investment advice. Real returns involve credits, itemized deductions, and edge cases not covered here. Consult a CPA or enrolled agent for your situation.</div>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <div class="card" id="s1">
+    <h2>1. The Big Picture: How a US Tax Return Flows</h2>
+    <p>US federal income tax is computed in layers. Understanding the order of operations explains almost everything else:</p>
+<pre>  Gross income          (wages, 1099-NEC stipends and consulting, interest, dividends,
+                         net capital gains after loss netting, IRA withdrawals, Roth conversions...)
+− Above-the-line deductions   (half of SE tax, Solo 401(k)/SEP contributions,
+                         deductible Traditional IRA contribution)
+= Adjusted Gross Income (AGI)
+− Standard deduction (or itemized: mortgage interest, SALT capped at 40,400 MFJ,
+                      charity, medical expenses over 7.5% of AGI)
+− OBBBA "senior bonus" deduction (2025–2028, if 65+)
+− QBI deduction (20% of business income; limits apply)
+= TAXABLE INCOME
+   ├── Ordinary portion  → progressive brackets (10% … 37%)
+   └── Long-term capital gains portion → preferential rates (0% / 15% / 20%)
++ Other taxes: SE tax (12.4% on the wage base left after W-2 wages + 2.9%), Additional
+    Medicare (0.9%), NIIT (3.8%), 10% early-distribution tax, ACA payback (Form 8962 line 29)
+− Credits (child tax credit, etc.)
+= Total federal tax  →  minus withholding + estimates  =  refund or amount owed</pre>
+    <p><b>Two key ideas for beginners:</b></p>
+    <ol>
+      <li><b>Marginal ≠ effective.</b> Being "in the 22% bracket" does <i>not</i> mean you pay 22% on everything. Each bracket only taxes the dollars that fall inside it. Your <i>effective</i> rate (total tax ÷ income) is always lower than your top <i>marginal</i> rate.</li>
+      <li><b>The stacking rule.</b> Long-term capital gains sit "on top of" your ordinary income. Ordinary income fills the brackets first; your gains are then taxed at 0%, 15%, or 20% depending on where they land in the <i>capital-gains</i> bracket ladder. This means a raise can push your <i>gains</i> from 0% into 15% even though gains rates never touch your wages.</li>
+    </ol>
+    <div class="callout">The planner's <b>Effective vs. marginal rate</b> card computes both for your real numbers: the effective rate as total tax ÷ gross income received (with the numerator and denominator itemized), and the marginal rate by re-running your entire return with +1,000 and showing a waterfall of every component that moved — Social Security dragged into taxable income, gains pushed from 0% to 15%, the ACA credit slope, QBI and deduction phase-outs, state tax.</div>
+    <div class="callout red"><b>New for 2026 — the ACA cliff is back.</b> The enhanced premium-tax-credit subsidies created during the pandemic expired after 2025. In 2026 the pre-2021 rules apply again: the applicable-percentage scale runs from 2% to 9.5% of income, and a household above <b>400% of the federal poverty line</b> gets <b>no subsidy at all</b>. For a couple, 400% FPL is about <b>84,600 USD</b> (2025 FPL of 21,150 × 4). And if you received <b>advance credits (APTC)</b> during the year, crossing the line means repaying <b>all of it</b> — above 400% FPL the repayment is uncapped (Form 8962 line 29 → Form 1040 line 17).</div>
+  </div>
+
+  <!-- ============ 1A ============ -->
+  <div class="card" id="s1a">
+    <h2>1A. Where the Planner's Figures Appear on the 2026 Return</h2>
+    <p>The 2026 Form 1040 is not yet published; the line map below follows the <b>2025-form structure</b>, which continues in 2026 under OBBBA (including Schedule 1-A for the senior deduction). The calculator is a planning model, not a substitute for completing the return. Practical crosswalk:</p>
+    <table>
+      <tr><th>Planner figure</th><th>Form 1040 destination</th><th>Detail / supporting form</th></tr>
+      <tr><td>W-2 wages</td><td><b>Lines 1a and 1z</b></td><td>W-2 box 1 starts on line 1a; line 1z totals the wage lines.</td></tr>
+      <tr><td>Self-employment net profit</td><td><b>Line 8</b></td><td>Schedule C line 31 → Schedule 1 line 3 → Form 1040 line 8.</td></tr>
+      <tr><td>Taxable interest</td><td><b>Line 2b</b></td><td>Schedule B may provide the underlying payer detail.</td></tr>
+      <tr><td>Tax-exempt interest</td><td><b>Line 2a</b></td><td>Not included in total income, but it can affect Social Security taxation and ACA MAGI.</td></tr>
+      <tr><td>Qualified dividends</td><td><b>Line 3a</b></td><td>Also enters the qualified-dividend/capital-gain computation used for line 16.</td></tr>
+      <tr><td>Ordinary dividends</td><td><b>Line 3b</b></td><td>Taxed with ordinary income.</td></tr>
+      <tr><td>Short-term gains</td><td><b>Line 7a</b></td><td>Schedule D Part I (and Form 8949 when required) feeds the net capital gain or loss to line 7a; short-term gains are ordinary-rate income.</td></tr>
+      <tr><td>Brokerage proceeds and cost basis</td><td>No standalone Form 1040 line</td><td>Form 8949 reports proceeds in column (d) and basis in column (e); Schedule D computes the net result.</td></tr>
+      <tr><td>Net long-term capital gain</td><td><b>Line 7a</b></td><td>Form 8949 → Schedule D Part II, ultimately Schedule D line 16 → Form 1040 line 7a. Short-term and long-term results are netted first.</td></tr>
+      <tr><td>Capital loss deduction (net loss capped at 3,000; 1,500 MFS)</td><td><b>Line 7a</b></td><td>Schedule D line 21 → Form 1040 line 7a; the remainder carries forward to next year's Schedule D (lines 6c / 14c).</td></tr>
+      <tr><td>Traditional IRA withdrawal or Roth conversion</td><td><b>Lines 4a and 4b</b></td><td>Line 4a is the gross IRA distribution and line 4b is the taxable amount (after any Form 8606 basis). A Roth conversion is generally reported within these same lines; Form 1099-R supports the entry.</td></tr>
+      <tr><td>Qualified charitable distribution (70½+)</td><td><b>Line 4a, marked "QCD"</b></td><td>Excluded from line 4b; counts toward the RMD. Enter it in its own planner field, not inside the withdrawal.</td></tr>
+      <tr><td>Social Security benefits</td><td><b>Lines 6a and 6b</b></td><td>Gross benefits go on 6a; the taxable portion calculated with the Social Security worksheet goes on 6b.</td></tr>
+      <tr><td>One-half of self-employment tax</td><td><b>Line 10</b></td><td>Schedule SE line 13 → Schedule 1 line 15 → Schedule 1 line 26 → Form 1040 line 10.</td></tr>
+      <tr><td>Deductible Traditional IRA contribution</td><td><b>Line 10</b></td><td>Schedule 1 line 20 → Schedule 1 line 26 → Form 1040 line 10.</td></tr>
+      <tr><td>Solo 401(k) / SEP contribution</td><td><b>Line 10</b></td><td>Schedule 1 line 16 → Schedule 1 line 26 → Form 1040 line 10: employee deferral plus any employer profit-sharing share. Making one counts as workplace-plan coverage for the IRA phase-out.</td></tr>
+      <tr><td>Adjusted gross income (AGI)</td><td><b>Lines 11a and 11b</b></td><td>Line 11a calculates AGI; line 11b carries the amount into the deductions section.</td></tr>
+      <tr><td>Standard or itemized deduction</td><td><b>Line 12e</b></td><td>Schedule A supports itemized deductions; the age-65 add-on is included in the standard-deduction computation. The planner itemizes from a Schedule A breakdown: mortgage interest, state and local taxes (capped at 40,400 MFJ / 20,200 single and MFS in 2026, phasing down toward 10,000 above 500,000 of MAGI), charity, and medical expenses over 7.5% of AGI.</td></tr>
+      <tr><td>QBI deduction</td><td><b>Line 13a</b></td><td>Form 8995 or Form 8995-A → Form 1040 line 13a.</td></tr>
+      <tr><td>Enhanced senior deduction</td><td><b>Line 13b</b></td><td>Schedule 1-A Part V line 37 → Schedule 1-A line 38 → Form 1040 line 13b.</td></tr>
+      <tr><td>Total deductions</td><td><b>Line 14</b></td><td>Adds lines 12e, 13a, and 13b.</td></tr>
+      <tr><td>Taxable income</td><td><b>Line 15</b></td><td>Subtract line 14 from line 11b.</td></tr>
+      <tr><td>Regular income tax</td><td><b>Line 16</b></td><td>The planner shows ordinary and LTCG/QDI components separately, but the return carries the combined regular-tax result here.</td></tr>
+      <tr><td>Self-employment, Additional Medicare, NIIT, and early-distribution taxes</td><td><b>Line 23</b></td><td>Schedule SE line 12 → Schedule 2 line 4; Form 8959 → Schedule 2 line 11; Form 8960 → Schedule 2 line 12; the 10% early-distribution tax → Schedule 2 line 10. Schedule 2 line 21 feeds Form 1040 line 23.</td></tr>
+      <tr><td>Total federal tax</td><td><b>Line 24</b></td><td>Form 1040 line 24 adds the tax after credits (line 22) and other taxes (line 23). The tool's modeled total is before federal credits and other items it does not calculate; the banner total also includes any ACA payback unless you toggle it off.</td></tr>
+      <tr><td>Withholding and estimated payments</td><td><b>Lines 25a, 26 → 33 or 37</b></td><td>W-2 box 2 withholding (25a) and 1040-ES estimates (26) are credited against total tax; line 33 is a refund, line 37 an amount owed. Safe harbor: Form 2210 (the planner checks it annually).</td></tr>
+      <tr><td>ACA premium tax credit</td><td>Usually <b>line 31</b> after reconciliation</td><td>Form 8962 line 24 is total allowed PTC; line 26 is net PTC → Schedule 3 line 9 → Schedule 3 line 15 → Form 1040 line 31. Excess advance PTC repayment is Form 8962 line 29 → Schedule 2 line 1a/line 3 → Form 1040 line 17.</td></tr>
+      <tr><td>State income tax</td><td>State return, not Form 1040 income lines</td><td>If itemizing, state and local income and property taxes paid during the calendar year go on Schedule A, subject to the OBBBA SALT cap (40,400 USD MFJ in 2026) — enter them in the planner's deductions section; the modeled state liability itself is not added automatically. Utah's taxpayer and Social Security credits are computed; other state credits are an input.</td></tr>
+    </table>
+    <p class="sources">Primary form references (2025 versions shown pending the 2026 releases): <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">Form 1040</a> · <a href="https://www.irs.gov/instructions/i1040gi">Form 1040 instructions</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040s1.pdf">Schedule 1</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf">Schedule 1-A</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040s2.pdf">Schedule 2</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040s3.pdf">Schedule 3</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040sd.pdf">Schedule D</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040sse.pdf">Schedule SE</a> · <a href="https://www.irs.gov/pub/irs-pdf/f8962.pdf">Form 8962</a></p>
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <div class="card" id="s2">
+    <h2>2. Ordinary Income — 2026 Federal Brackets</h2>
+    <p>Ordinary income includes wages, salaries, tips, self-employment income, interest, non-qualified dividends, <b>short-term</b> capital gains (assets held ≤ 1 year), and Traditional IRA/401(k) <b>withdrawals</b>.</p>
+    <h3>2026 marginal rates (IRS Rev. Proc. 2025-32)</h3>
+    <table>
+      <tr><th>Rate</th><th>Single</th><th>Married Filing Jointly</th><th>Head of Household</th><th>Married Filing Separately</th></tr>
+      <tr><td><b>10%</b></td><td class="num">0 – 12,400</td><td class="num">0 – 24,800</td><td class="num">0 – 17,700</td><td class="num">0 – 12,400</td></tr>
+      <tr><td><b>12%</b></td><td class="num">to 50,400</td><td class="num">to 100,800</td><td class="num">to 66,350</td><td class="num">to 50,400</td></tr>
+      <tr><td><b>22%</b></td><td class="num">to 105,700</td><td class="num">to 211,400</td><td class="num">to 105,700</td><td class="num">to 105,700</td></tr>
+      <tr><td><b>24%</b></td><td class="num">to 201,775</td><td class="num">to 403,550</td><td class="num">to 201,775 <span class="tag a">VERIFY</span></td><td class="num">to 201,775</td></tr>
+      <tr><td><b>32%</b></td><td class="num">to 256,225</td><td class="num">to 512,450</td><td class="num">to 256,225 <span class="tag a">VERIFY</span></td><td class="num">to 256,225</td></tr>
+      <tr><td><b>35%</b></td><td class="num">to 640,600</td><td class="num">to 768,700</td><td class="num">to 640,600</td><td class="num">to 320,300</td></tr>
+      <tr><td><b>37%</b></td><td class="num">over 640,600</td><td class="num">over 768,700</td><td class="num">over 640,600</td><td class="num">over 320,300</td></tr>
+    </table>
+    <h3>2026 standard deduction (Rev. Proc. 2025-32)</h3>
+    <table>
+      <tr><th>Filing status</th><th>Standard deduction</th></tr>
+      <tr><td>Single / Married Filing Separately</td><td class="num"><b>16,100</b></td></tr>
+      <tr><td>Married Filing Jointly</td><td class="num"><b>32,200</b></td></tr>
+      <tr><td>Head of Household</td><td class="num"><b>24,150</b></td></tr>
+    </table>
+    <p><b>Extras:</b></p>
+    <ul>
+      <li><b>Age 65+ / blind add-on:</b> +1,650 (single/HOH) or +1,250 per qualifying spouse (married) — the OBBBA-reset base amounts, indexed for 2026. <span class="tag a">VERIFY</span> exact figures against Rev. Proc. 2025-32 tables.</li>
+      <li><b>OBBBA "senior bonus" deduction (2025–2028):</b> up to <b>6,000 per person 65+</b>, phasing out at 6¢ per dollar of MAGI above 75,000 (single) / 150,000 (joint). Thresholds are not indexed.</li>
+    </ul>
+    <h3>Self-employment tax (Schedule SE)</h3>
+    <p>Net Schedule C profit — 1099-NEC board stipends and consulting less business expenses; no separate entity needed — is multiplied by <b>92.35%</b> to get SE earnings. Social Security tax (12.4%) applies only to the part of the <b>184,500</b> wage base (2026) <b>not already used by W-2 wages</b>; Medicare (2.9%) applies to all SE earnings, plus another 0.9% above 200,000 / 250,000 (MFJ). Half of the tax is an above-the-line deduction, and the QBI deduction is 20% of the profit less half SE tax (and less any self-employed retirement contribution). The planner coordinates W-2 wages and SE profit on the wage base automatically.</p>
+    <p class="sources">Sources: IRS Revenue Procedure 2025-32 · Tax Foundation "2026 Tax Brackets" · CRS Report RL34498 (OBBBA deductions).</p>
+  </div>
+
+  <!-- ============ 3 ============ -->
+  <div class="card" id="s3">
+    <h2>3. Traditional IRAs</h2>
+    <p>A Traditional IRA is a tax-<b>deferred</b> retirement account: contributions may be deductible now, growth is untaxed along the way, and <b>withdrawals in retirement are taxed as ordinary income</b>.</p>
+    <h3>2026 contribution limits</h3>
+    <ul>
+      <li><b>7,500</b> per person (8,500 if age 50+ thanks to the 1,000 catch-up).</li>
+      <li>You need at least that much <i>earned income</i> (compensation) to contribute.</li>
+      <li>Deadline: you can make a 2026 contribution until the April 2027 filing deadline.</li>
+    </ul>
+    <h3>Is the contribution deductible? (the part people get wrong)</h3>
+    <p>Anyone with earned income can <i>contribute</i>, but the <i>deduction</i> phases out if you (or your spouse) are <b>covered by a workplace retirement plan</b> (401(k), 403(b), pension — check Box 13 on your W-2):</p>
+    <table>
+      <tr><th>Situation (2026)</th><th>Full deduction if MAGI ≤</th><th>Phase-out range</th><th>No deduction at ≥</th></tr>
+      <tr><td>Single/HOH, <b>covered</b> at work</td><td class="num">81,000</td><td class="num">81,000 – 91,000</td><td class="num">91,000</td></tr>
+      <tr><td>MFJ, contributor <b>covered</b></td><td class="num">128,000</td><td class="num">128,000 – 148,000</td><td class="num">148,000</td></tr>
+      <tr><td>MFJ, contributor NOT covered, <b>spouse is</b></td><td class="num">238,000</td><td class="num">238,000 – 248,000</td><td class="num">248,000</td></tr>
+      <tr><td>MFS, either covered</td><td class="num">—</td><td class="num">0 – 10,000</td><td class="num">10,000</td></tr>
+      <tr><td><b>Nobody covered</b> by a workplace plan</td><td colspan="3"><b>No limit — always fully deductible</b></td></tr>
+    </table>
+    <p>Inside the phase-out range, the deduction shrinks proportionally (IRS rounds up to the nearest 10, with a 200 minimum while you're in the range).</p>
+    <h3>Why it matters in this calculator</h3>
+    <p>A deductible Traditional IRA contribution is an <b>above-the-line deduction</b>: it lowers AGI, which can</p>
+    <ol>
+      <li>cut ordinary tax at your top marginal rate,</li>
+      <li>open up more room in the <b>0% long-term-capital-gains bracket</b> (because that bracket is measured against taxable income), and</li>
+      <li>reduce state tax in AGI-based states like Utah, Idaho, and Arizona.</li>
+    </ol>
+    <div class="callout green">That "triple play" is why IRA contributions are one of the highest-leverage moves for middle-income savers.</div>
+    <h3>Self-employed? Add a Solo 401(k)</h3>
+    <p>A sole proprietor with no employees can adopt a <b>Solo 401(k)</b>: an employee deferral of up to <b>24,500</b> plus the 50+ catch-up (<b>8,000</b>; <b>11,250</b> at ages 60–63 — <span class="tag a">VERIFY</span> 2026 figures), never more than SE earnings, plus an employer profit-sharing share of about 20% of SE earnings after half SE tax; overall annual-additions cap 72,000 (<span class="tag a">VERIFY</span>). A <b>SEP-IRA</b> is the employer share alone. Both reduce AGI and the QBI base, and either makes you a workplace-plan participant for the deduction phase-out above. The plan generally must be adopted by December 31 for the employee deferral. For a household living on 1099-NEC income, this is the single biggest MAGI lever.</p>
+    <h3>Withdrawals: basis, QCDs, the early tax, and RMDs</h3>
+    <ul>
+      <li><b>Nondeductible basis</b> (Form 8606): each withdrawal is partly tax-free in proportion to basis over the year-end value of all traditional IRAs. The planner uses the 12/31 balance you enter as the pro-rata denominator.</li>
+      <li><b>Qualified charitable distributions</b>: from age 70½, up to the annual indexed limit (last confirmed 108,000 — <span class="tag a">VERIFY</span> 2026) can go straight from the IRA to charity, excluded from income and counted toward the RMD. It is not also deductible on Schedule A.</li>
+      <li><b>10% additional tax</b> on most withdrawals and conversions before 59½ (Schedule 2 line 10), with exceptions the planner doesn't model.</li>
+      <li><b>RMDs begin at 73</b> (75 for those born in 1960 or later): the prior December 31 balance divided by the Uniform Lifetime table period (26.5 at 73, 24.6 at 75). Each owner's IRAs use their own age; the planner applies the oldest spouse's age to the whole balance as an upper bound, projects the schedule, warns on a shortfall, and shows how a conversion now shrinks every later RMD.</li>
+      <li>Nondeductible contributions are still allowed; they are the basis tracked on Form 8606.</li>
+    </ul>
+    <p class="sources">Sources: IRS Newsroom ("401(k) limit increases to 24,500 for 2026, IRA limit increases to 7,500") · IRS Publication 590-A · IRS VITA courseware.</p>
+  </div>
+
+  <!-- ============ 4 ============ -->
+  <div class="card" id="s4">
+    <h2>4. Long-Term Capital Gains (LTCG)</h2>
+    <p>Sell an investment held <b>more than one year</b> and the profit is a long-term capital gain, taxed at preferential rates. (Held ≤ 1 year = short-term = ordinary rates.) Qualified dividends use the same preferential ladder.</p>
+    <h3>2026 LTCG brackets (based on <i>taxable income</i>, with gains stacked on top)</h3>
+    <table>
+      <tr><th>Rate</th><th>Single</th><th>MFJ</th><th>HOH</th><th>MFS</th></tr>
+      <tr><td><b>0%</b></td><td class="num">up to 49,450</td><td class="num">up to 98,900</td><td class="num">up to 66,350</td><td class="num">up to 49,450</td></tr>
+      <tr><td><b>15%</b></td><td class="num">to 545,500</td><td class="num">to 613,700</td><td class="num">to 578,100</td><td class="num">to 306,850</td></tr>
+      <tr><td><b>20%</b></td><td class="num">above</td><td class="num">above</td><td class="num">above</td><td class="num">above</td></tr>
+    </table>
+    <h3>The stacking rule, by example</h3>
+    <div class="callout violet">Married couple, 80,000 wages, 40,000 LTCG, standard deduction 32,200:<br>
+    • Taxable income = <b>87,800</b> → ordinary portion 47,800, gains portion 40,000.<br>
+    • The 0% gains bracket runs to 98,900. Ordinary income "uses up" 47,800 of it, leaving 51,100 of room.<br>
+    • All 40,000 of gains fit in that room → <b>0 USD of federal tax on the gains.</b></div>
+    <p>This is the basis of <b>"gain harvesting"</b>: in low-income years, deliberately realizing gains up to the 0% ceiling resets your cost basis tax-free.</p>
+    <h3>Losses, holding periods, and finding your room</h3>
+    <p>Real portfolios have losses. Short-term and long-term results are <b>netted first</b> (a short-term loss offsets long-term gain and vice versa); only <b>3,000</b> (1,500 MFS) of any remaining net loss offsets ordinary income each year, and the rest <b>carries forward</b> with its character. The planner does this netting, tracks the carryforward (enter last year's in the Investments section), and has a holding-period toggle for the brokerage sale — held one year or less means ordinary rates.</p>
+    <p>How much more can you realize at 0%? The simple answer is "98,900 minus taxable income," but Social Security taxability and deduction phase-outs change it. The planner's <b>"How much room is left?"</b> panel re-runs your whole return to find the exact extra ordinary income or long-term gain that still fits each target — a bracket, the 0% band, the NIIT line, or the ACA cliff.</p>
+    <h3>Net Investment Income Tax (NIIT)</h3>
+    <p>An extra <b>3.8%</b> applies to net investment income when MAGI exceeds <b>200,000</b> (single/HOH) or <b>250,000</b> (MFJ) — thresholds that are <i>not</i> inflation-indexed. Top all-in federal rate on gains: 23.8%.</p>
+    <p>Special cases (outside this tool's scope): collectibles up to 28%, unrecaptured §1250 real-estate depreciation up to 25%, the 250k/500k home-sale exclusion, and the wash-sale rule for losses.</p>
+    <p class="sources">Sources: IRS Rev. Proc. 2025-32 via Tax Foundation · IRS Topic 559 (NIIT).</p>
+  </div>
+
+  <!-- ============ 5 ============ -->
+  <div class="card" id="s5">
+    <h2>5. State Income Taxes — The Five States</h2>
+    <p>All five states either have <b>no income tax</b> or a <b>flat tax</b> starting from federal AGI — but the details differ in ways that matter. State figures below use the most recent certified law; <b>VERIFY each state's 2026 instructions when published</b> (rates and indexed amounts can change each spring).</p>
+    <p>Two federal–state interactions the planner models: <b>SALT</b> — state and local income and property taxes you <i>pay during the calendar year</i> are deductible on Schedule A up to the OBBBA cap (40,400 MFJ / 20,200 single and MFS in 2026, phasing down toward 10,000 above 500,000 of MAGI; the 7.5% medical floor and mortgage interest and charity are in the same breakdown) — and <b>credits</b>: Utah's taxpayer and Social Security credits are computed automatically; other credits (Arizona's charitable, dependent and school credits; Idaho's refundable grocery credit) go in the planner's "other state credits" field and are subtracted in every state's estimate.</p>
+
+    <h3>🟦 Utah — 4.5% flat (with a credit that makes it progressive)</h3>
+    <ul>
+      <li>The rate has been cut five years running and stood at <b>4.50%</b> for 2025 (HB 106). <span class="tag a">VERIFY</span> the Tax Commission's certified 2026 rate — an adjustment mechanism can nudge it.</li>
+      <li>Utah starts from federal AGI and does <b>not</b> subtract a standard deduction. Instead it grants a <b>Taxpayer Tax Credit</b> = <b>6% of (your federal standard/itemized deduction + per-dependent exemption — 2,111 for 2025; VERIFY the 2026 amount)</b>.</li>
+      <li>The credit <b>phases out at 1.3¢ per dollar</b> of income above the filing-status thresholds (18,213 single / 27,320 HOH / 36,426 MFJ for 2025; VERIFY 2026) — so low earners pay little, high earners pay close to a true 4.5%.</li>
+      <li>Social Security: taxable SS can receive a separate Utah credit (SB 71, 90k MFJ / 54k single income ceilings; VERIFY 2026).</li>
+      <li>Capital gains are taxed the same as wages: no LTCG break.</li>
+    </ul>
+
+    <h3>🟨 Wyoming — 0%</h3>
+    <ul><li><b>No individual income tax at all</b> — no tax on wages, retirement income, or capital gains.</li></ul>
+
+    <h3>🟩 Idaho — 5.3% flat</h3>
+    <ul>
+      <li><b>HB 40 (2025)</b> set the flat rate at <b>5.3%</b>. No further scheduled change — <span class="tag a">VERIFY</span> no 2026 legislation.</li>
+      <li>Idaho conforms to the <b>federal standard deduction</b> and applies a small <b>0% band</b> (4,811 single / 9,622 joint for 2025, indexed; VERIFY 2026) before the 5.3% kicks in.</li>
+      <li>Social Security is <b>exempt</b>.</li>
+      <li>Stocks/bonds/fund gains get <b>no state LTCG break</b>. A <b>60% capital-gains deduction</b> exists but only for qualifying <i>Idaho real property</i> or <i>Idaho business tangible property</i> held 12+ months (Idaho Code §63-3022H, Form CG).</li>
+    </ul>
+
+    <h3>⬜ Nevada — 0%</h3>
+    <ul><li><b>No individual income tax</b> — constitutionally difficult to enact. Wages, IRA withdrawals, and capital gains are all state-tax-free.</li></ul>
+
+    <h3>🟥 Arizona — 2.5% flat (with an LTCG discount)</h3>
+    <ul>
+      <li>Flat <b>2.5%</b> — the lowest flat income-tax rate in the country.</li>
+      <li>Standard deduction <b>mirrors the federal amounts</b> (16,100 / 32,200 / 24,150 for 2026).</li>
+      <li>Social Security is <b>exempt</b>.</li>
+      <li><b>25% subtraction for net long-term capital gains</b> (A.R.S. §43-1022): only 75% of your LTCG is taxed, for an effective <b>~1.875%</b> rate on gains.</li>
+      <li><b>S.B. 1331</b>: starting with tax year <b>2026</b>, the subtraction applies to gains on assets of <b>any acquisition date</b> — the 2023–2025 post-2011 purchase condition is gone.</li>
+    </ul>
+
+    <h3>Side-by-side (2026)</h3>
+    <table>
+      <tr><th></th><th>Utah</th><th>Wyoming</th><th>Idaho</th><th>Nevada</th><th>Arizona</th></tr>
+      <tr><td><b>Rate</b></td><td>4.5% flat</td><td><b>0%</b></td><td>5.3% flat</td><td><b>0%</b></td><td>2.5% flat</td></tr>
+      <tr><td><b>Deduction mechanism</b></td><td>6% credit on fed. deduction (phases out)</td><td>—</td><td>Federal std. deduction + 0% band</td><td>—</td><td>Federal std. deduction</td></tr>
+      <tr><td><b>LTCG treatment</b></td><td>Same as wages</td><td>Untaxed</td><td>Same as wages (60% ded. for ID property only)</td><td>Untaxed</td><td><b>25% subtraction, all assets</b></td></tr>
+      <tr><td><b>Trad. IRA withdrawals</b></td><td>Taxed 4.5%</td><td>Untaxed</td><td>Taxed 5.3%</td><td>Untaxed</td><td>Taxed 2.5%</td></tr>
+    </table>
+    <div class="callout"><b>Example:</b> 100,000 long-term stock gain, no other income changes: WY/NV 0 · AZ ≈ 1,875 · UT 4,500 · ID 5,300.</div>
+    <p class="sources">Sources: Utah State Tax Commission TC-40 instructions · Idaho State Tax Commission · Arizona DOR / S.B. 1331 fact sheet · Tax Foundation "State Income Tax Rates" · PolicyEngine analyses.</p>
+  </div>
+
+  <!-- ============ 6 ============ -->
+  <div class="card" id="s6">
+    <h2>6. Planning Playbook for 2026</h2>
+    <ol>
+      <li><b>Mind the returning ACA cliff — and the payback.</b> Every conversion and brokerage sale should be checked against 400% FPL (~84,600 for a couple). Just over the line, the marginal cost of an extra dollar can exceed 25¢ once the lost credit is counted. Worse: if you received <b>advance credits (APTC)</b> during the year — the subsidy paid to your insurer monthly (Form 1095-A, column C) — crossing 400% FPL means repaying <b>all of it</b> at filing (Form 8962 line 29 → Form 1040 line 17); above 400% FPL the repayment is <b>uncapped</b>. Below 400% FPL, repayment of the excess is capped at 700 / 2,600 / 3,550 (MFJ) or 350 / 1,300 / 2,150 (single) by income band — statutory caps, not inflation-indexed. If income is trending up mid-year, update your Marketplace projection (shrinks future APTC) or set aside/quarterly-pay the expected repayment.</li>
+      <li><b>Max the deductible IRA if you're in the phase-out sweet spot.</b> A 7,500 deduction at the 22% federal + 4.5% Utah bracket saves ≈ 1,985 immediately.</li>
+      <li><b>Harvest 0% gains in low-income years</b> (early retirement, sabbatical): realize gains up to the 0% ceiling (98,900 taxable, MFJ) and immediately rebuy to step up basis — no federal wash-sale rule applies to <i>gains</i>. But in 2026, check ACA MAGI before filling the 0% bracket.</li>
+      <li><b>Hold 366+ days.</b> The difference between a short-term and long-term sale can be 22% vs 0% federal.</li>
+      <li><b>State residency matters at sale time.</b> Gains are taxed by the state where you're domiciled when the sale settles — moving from Idaho (5.3%) to Nevada (0%) before a big sale is a real strategy, but states scrutinize timing.</li>
+      <li><b>IRA withdrawals are ordinary income everywhere that taxes income</b> — Utah/Idaho/Arizona tax them at their flat rates; Wyoming/Nevada don't.</li>
+      <li><b>The senior deduction runs through 2028.</b> Taxpayers 65+ get up to 6,000 each (2025–2028) on top of the age add-on — worth stacking with conversion planning before it sunsets.</li>
+      <li><b>Use the Solo 401(k) before converting.</b> For a household with 1099-NEC income it is the biggest MAGI lever: up to 24,500 plus catch-up plus an employer share of about 20%, deducted above the line, shrinking QBI and indirectly protecting ACA and 0%-gain room. Adopt by December 31.</li>
+      <li><b>Prepay deliberately — nothing is withheld from 1099-NEC income.</b> Quarterly 1040-ES payments (and any W-2 withholding) are your prepayments. Safe harbor: prepay the lesser of 90% of this year's tax or 100% of last year's (110% if last year's AGI exceeded 150,000) and no underpayment penalty applies — the prior-year route is what protects a big-conversion year. Enter prepayments and last year's tax in the planner; it shows the balance due or refund and whether the harbor is met.</li>
+      <li><b>Find the ceiling before you choose an amount.</b> The planner's "How much room is left?" panel gives, for each target, the exact extra conversion or gain that still fits — and the marginal-rate waterfall shows what the next 1,000 costs once you get there.</li>
+      <li><b>From 70½, give from the IRA first.</b> A QCD keeps the distribution out of AGI entirely (unlike a withdrawal plus a Schedule A deduction, which the SALT cap and standard deduction may not even reward) and counts toward the RMD — check it before any large taxable withdrawal in your giving years.</li>
+      <li><b>Claim Social Security with the numbers, not the folklore.</b> For full retirement age 67, claiming at 62 pays 70% of your PIA, at 67 100%, at 70 124% — permanent for life. Enter each spouse's benefit separately in the planner; once anyone is 65 they leave the marketplace household and the premium credit stops applying to them.</li>
+      <li><b>Work baseline-and-compare.</b> Save a no-change scenario, then save each idea as a new scenario (update a snapshot only when you mean to replace it) and compare all-in cash — tax, any ACA payback, and the subsidy you keep or lose.</li>
+    </ol>
+  </div>
+
+  <!-- ============ 7 ============ -->
+  <div class="card" id="s7">
+    <h2>7. Bibliography</h2>
+    <h3>Federal</h3>
+    <ul class="sources">
+      <li>IRS Rev. Proc. 2025-32 — official 2026 inflation adjustments: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">irs.gov/pub/irs-drop/rp-25-32.pdf</a></li>
+      <li>IRS Newsroom — "401(k) limit increases to 24,500 for 2026, IRA limit increases to 7,500": <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">irs.gov/newsroom</a></li>
+      <li>SSA — 2026 Social Security taxable maximum (184,500): <a href="https://www.ssa.gov/oact/cola/cbb.html">ssa.gov/oact/cola/cbb.html</a></li>
+      <li>IRS Publication 590-A (IRA contributions/deductions): <a href="https://www.irs.gov/publications/p590a">irs.gov/publications/p590a</a></li>
+      <li>IRS Newsroom (Nov 2025) and Publication 560 — 2026 401(k)/Solo 401(k) limits, catch-up, and the self-employed plan worksheet: <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">irs.gov/newsroom</a> · <a href="https://www.irs.gov/publications/p560">irs.gov/publications/p560</a></li>
+      <li>IRS Publication 590-B (QCDs, early distributions) and Form 8606 (nondeductible basis): <a href="https://www.irs.gov/publications/p590b">irs.gov/publications/p590b</a> · <a href="https://www.irs.gov/instructions/i8606">irs.gov/instructions/i8606</a></li>
+      <li>IRS RMD Uniform Lifetime table (2022 final regulations): <a href="https://www.irs.gov/retirement-plans/retirement-topics-beneficiary-rmds">irs.gov — RMDs</a></li>
+      <li>IRS Topic 306 / Form 2210 (estimated-tax safe harbor): <a href="https://www.irs.gov/taxtopics/tc306">irs.gov/taxtopics/tc306</a></li>
+      <li>IRS Schedule A instructions (OBBBA SALT cap, 7.5% medical floor): <a href="https://www.irs.gov/instructions/ischa">irs.gov/instructions/ischa</a></li>
+      <li>Tax Foundation, "2026 Tax Brackets": <a href="https://taxfoundation.org/data/all/federal/2026-tax-brackets/">taxfoundation.org</a></li>
+      <li>IRS Form 1040 and instructions (2025 versions pending 2026 releases): <a href="https://www.irs.gov/instructions/i1040gi">irs.gov/instructions/i1040gi</a></li>
+      <li>Congressional Research Service RL34498 (standard deduction/OBBBA): <a href="https://www.congress.gov/crs-product/RL34498">congress.gov/crs-product/RL34498</a></li>
+      <li>IRS PTC Q&amp;A — enhanced credit expired after 2025; 2026 applicable-percentage table: <a href="https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit">irs.gov ACA PTC Q&amp;A</a></li>
+      <li>HHS Poverty Guidelines (2025 guidelines apply to 2026 coverage): <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines">aspe.hhs.gov</a></li>
+    </ul>
+    <h3>States</h3>
+    <ul class="sources">
+      <li>Utah State Tax Commission, TC-40 Instructions (rate, exemption amount, credit phase-outs): <a href="https://tax.utah.gov/forms/current/tc-40inst.pdf">tax.utah.gov</a></li>
+      <li>Idaho State Tax Commission — individual income tax: <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/">tax.idaho.gov</a></li>
+      <li>Arizona Dept. of Revenue: <a href="https://azdor.gov/individuals">azdor.gov/individuals</a></li>
+      <li>Arizona S.B. 1331 fact sheet (25% LTCG subtraction, all assets from 2026): <a href="https://www.azleg.gov/legtext/57leg/1R/summary/S.1331FIN_REVISED.DOCX.htm">azleg.gov</a></li>
+      <li>Tax Foundation, "State Individual Income Tax Rates and Brackets": <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/">taxfoundation.org</a></li>
+    </ul>
+  </div>
+
+  <footer>Built for offline use · dark/light theme shared with the rest of the toolkit · this page is the single source of truth for the written deep-dive (the interim markdown version was removed) · its figures are checked against the calculator's engine by <code>test-engine.js</code> · © 2026 <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">Applied AI Labs</a> · <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">www.appliedailabs.com</a></footer>
+</div>
+
+<script>
+(function(){
+  var KEY="toddsTaxTheme";
+  function apply(t){ document.documentElement.dataset.theme=t; var b=document.getElementById("btnTheme"); if(b) b.textContent = t==="light" ? "☀️ Light" : "🌙 Dark"; }
+  var theme=null; try{ theme=localStorage.getItem(KEY); }catch(e){}
+  if(theme!=="light" && theme!=="dark") theme=(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  apply(theme);
+  var btn=document.getElementById("btnTheme");
+  if(btn) btn.addEventListener("click", function(){ theme=(theme==="light")?"dark":"light"; try{ localStorage.setItem(KEY,theme); }catch(e){} apply(theme); });
+})();
+</script>
+</body>
+</html>
