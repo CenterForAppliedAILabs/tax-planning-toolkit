@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 Tax Planner — IRA · Capital Gains · Social Security · ACA · UT/WY/ID/NV/AZ</title>
+<title>2026 Tax Planner — IRA · Capital Gains · Social Security · ACA · UT/WY/ID/NV/AZ/KY</title>
 <style>
   :root{
     --bg:#0f172a; --panel:#1e293b; --ink:#e2e8f0; --muted:#94a3b8;
@@ -59,7 +59,7 @@
   .chk{display:flex; align-items:flex-start; gap:9px; margin:9px 0 0; cursor:pointer; font-size:.84rem; font-weight:500;}
   .chk input{margin-top:3px; accent-color:var(--accent); width:15px; height:15px; flex:none; cursor:pointer;}
   .chk .sub{color:var(--muted); font-weight:400; display:block; font-size:.75rem; margin-top:2px;}
-  .statepick{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:6px;}
+  .statepick{display:grid; grid-template-columns:repeat(6,1fr); gap:7px; margin-top:6px;}
   .statepick button{background:var(--well); border:1px solid var(--line); color:var(--ink); border-radius:9px;
     padding:8px 4px; cursor:pointer; font-size:.82rem; font-weight:600; transition:.15s;}
   .statepick button small{display:block; color:var(--muted); font-weight:400; font-size:.67rem; margin-top:2px;}
@@ -256,7 +256,7 @@
   <header>
     <div class="badge">Tax Year 2026 · filed spring 2027 · OBBBA-updated · 400% FPL subsidy cliff in effect</div>
     <h1>Tax <span>Planner</span></h1>
-    <p>Model the full picture for a retired Schedule-C household: 1099-NEC board stipends and consulting, dividends &amp; interest, low-basis brokerage sales, Traditional-IRA withdrawals, QCDs &amp; Roth conversions, Social Security claiming, Solo 401(k) room, prepayments &amp; the safe harbor, RMDs ahead, and the <b>ACA premium tax credit</b> — with state tax for UT · WY · ID · NV · AZ, a fill-the-bracket table, saved scenarios, and a tax-pro export.</p>
+    <p>Model the full picture for a retired Schedule-C household: 1099-NEC board stipends and consulting, dividends &amp; interest, low-basis brokerage sales, Traditional-IRA withdrawals, QCDs &amp; Roth conversions, Social Security claiming, Solo 401(k) room, prepayments &amp; the safe harbor, RMDs ahead, and the <b>ACA premium tax credit</b> — with state tax for UT · WY · ID · NV · AZ · KY, a fill-the-bracket table, saved scenarios, and a tax-pro export.</p>
   </header>
 
   <!-- ============ SCENARIO TOOLBAR ============ -->
@@ -338,6 +338,7 @@
             <button data-st="ID">ID<small>5.3%</small></button>
             <button data-st="NV">NV<small>0%</small></button>
             <button data-st="AZ">AZ<small>2.5%</small></button>
+            <button data-st="KY">KY<small>3.0%*</small></button>
           </div>
           <label>Qualifying dependents <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="dependents">Form 1040 dependents section; federal dependent credit flows to line 19</small></label>
           <input type="number" id="deps" value="0" min="0" max="15">
@@ -628,6 +629,7 @@
       <div>• <a href="https://files.tax.utah.gov/tax/train/webinars/2026-01-15-presentation.pdf">Utah Tax Commission 2025 update webinar</a> — SS credit revisions</div>
       <div>• <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/">Idaho State Tax Commission</a> + HB 40 — 5.3% flat, SS exempt</div>
       <div>• <a href="https://azdor.gov/individuals">Arizona DOR</a> + <a href="https://www.azleg.gov/legtext/57leg/1R/summary/S.1331FIN_REVISED.DOCX.htm">S.B. 1331</a> — 2.5% flat, SS exempt, 25% LTCG subtraction</div>
+      <div>• <a href="https://revenue.ky.gov">Kentucky Department of Revenue</a> — flat individual income tax (HB 8 rate schedule) and Form 740 instructions — <b>VERIFY 2026 rate and indexed amounts</b></div>
       <div>• <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/">Tax Foundation</a> — WY &amp; NV: no income tax</div>
       <div>• <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html">SSA</a> — early-claiming reduction</div>
       <div>• <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA</a> — 2026 Social Security wage base ($184,500)</div>
@@ -719,7 +721,8 @@ const T = {
         exemption:2111, ssThr:{single:54000, hoh:90000, mfj:90000, mfs:45000}},
     ID:{name:"Idaho", rate:.053, zero:{single:4811, mfs:4811, hoh:9622, mfj:9622}},     // VERIFY 2026 0% band
     AZ:{name:"Arizona", rate:.025, ltcgSub:.25},   // S.B. 1331: 25% subtraction applies to ALL LTCG from 2026
-    WY:{name:"Wyoming", rate:0}, NV:{name:"Nevada", rate:0}
+    WY:{name:"Wyoming", rate:0}, NV:{name:"Nevada", rate:0},
+    KY:{name:"Kentucky", rate:.03, std:3480, retire:{amt:44250}}   // VERIFY 2026: HB 8 trigger rate (5.0% 2022 → 4.5% 2023 → 4.0% 2024 → 3.5% 2025; 3.0% expected 2026), KY standard deduction (2025: 3,380), 65+ retirement-income exclusion (2025: 43,180)
   }
 };
 const fmt = n => (n<0?"−$":"$") + Math.round(Math.abs(n)).toLocaleString("en-US");
@@ -1241,6 +1244,14 @@ function calc(inp, extraOrd=0, extraLTG=0){
     const ti = Math.max(0, AGI - taxableSS - sub - dedUsed);
     const before = ti*a.rate;
     st.AZ = {tax: Math.max(0, before - stCred), before, ti, sub};
+  }
+  { // Kentucky — flat rate on federal AGI with KY modifications: Social Security fully exempt, a 65+ retirement-income
+    // exclusion (per person), and Kentucky's own small standard deduction. Gains and wages are taxed alike.
+    const k=T.states.KY;
+    const retireExcl = Math.min(iraTaxable, k.retire.amt*n65);   // simplified: IRA withdrawals/conversions stand in for all retirement income
+    const ti = Math.max(0, AGI - taxableSS - retireExcl - k.std);
+    const before = ti*k.rate;
+    st.KY = {tax: Math.max(0, before - stCred), before, ti, retireExcl};
   }
   st.WY={tax:0, before:0}; st.NV={tax:0, before:0};
   const stTax = st[inp.state].tax;
@@ -1877,7 +1888,7 @@ function renderRmd(inp, r){
 }
 
 function renderState(inp, r){
-  const names={UT:"Utah",WY:"Wyoming",ID:"Idaho",NV:"Nevada",AZ:"Arizona"};
+  const names={UT:"Utah",WY:"Wyoming",ID:"Idaho",NV:"Nevada",AZ:"Arizona",KY:"Kentucky"};
   $("stateTitle").textContent = "🏛️ State tax — " + names[state];
   let html="";
   if(state==="WY"||state==="NV"){
@@ -1915,10 +1926,22 @@ function renderState(inp, r){
       ${r.stCred>0?`<tr><td>− Other state credits (entered — e.g. charitable / dependent / school credits)</td><td>−${fmt(Math.min(r.stCred,a.before))}</td></tr>`:""}
       <tr class="sum"><td>Arizona tax</td><td>${fmt(a.tax)}</td></tr></table>
       <div class="hint" style="margin-top:8px;">Effective ~1.875% on long-term gains. Under S.B. 1331, the subtraction covers gains on assets of any purchase date from 2026 on.</div>`;
+  } else if(state==="KY"){
+    const k=r.st.KY;
+    html=`<table>
+      <tr><td>Federal AGI</td><td>${fmt(r.AGI)}</td></tr>
+      <tr><td>− Social Security (Kentucky doesn't tax it)</td><td>−${fmt(r.taxableSS)}</td></tr>
+      ${k.retireExcl>0?`<tr><td>− Retirement income exclusion, 65+ (up to ${fmt(T.states.KY.retire.amt)}/person)</td><td>−${fmt(k.retireExcl)}</td></tr>`:""}
+      <tr><td>− Kentucky standard deduction (Kentucky's own small amount — not the federal figure)</td><td>−${fmt(T.states.KY.std)}</td></tr>
+      <tr><td>= Kentucky taxable income</td><td>${fmt(k.ti)}</td></tr>
+      <tr><td>Tax at ${Math.round(T.states.KY.rate*1000)/10}%</td><td>${fmt(k.before)}</td></tr>
+      ${r.stCred>0?`<tr><td>− Other state credits (entered)</td><td>−${fmt(Math.min(r.stCred,k.before))}</td></tr>`:""}
+      <tr class="sum"><td>Kentucky tax</td><td>${fmt(k.tax)}</td></tr></table>
+      <div class="hint" style="margin-top:8px;">Kentucky taxes wages, self-employment income, investment income and gains all at one flat rate — no LTCG preference. From 65+, up to ${fmt(T.states.KY.retire.amt)} per person of retirement income (IRA withdrawals, conversions, pensions) is excluded; pensions aren't entered here, so the exclusion shown may understate if you have one. *VERIFY the 2026 certified rate — HB 8 cut it 0.5%/yr (3.5% in 2025; 3.0% expected for 2026) — and the indexed deduction/exclusion. Kentucky's family-size tax credit for low incomes isn't modeled.</div>`;
   }
   $("stateBody").innerHTML = html;
 
-  const order=["WY","NV","AZ","UT","ID"];
+  const order=["WY","NV","AZ","UT","ID","KY"];
   const mx=Math.max(...order.map(k=>r.st[k].tax),1);
   let cb=`<div style="margin-top:14px;font-size:.8rem;color:var(--muted);font-weight:600;">Same situation in each state:</div>`;
   for(const k of order){
@@ -2292,6 +2315,10 @@ function buildReport(){
     push("25% LTCG subtraction", fmt(r.st.AZ.sub));
     push("Arizona taxable income", fmt(r.st.AZ.ti));
     push("ARIZONA TAX (2.5%)", fmt(r.st.AZ.tax));
+  } else if(inp.state==="KY"){
+    push("Retirement income exclusion applied (65+, per person)", fmt(r.st.KY.retireExcl));
+    push("Kentucky taxable income (SS exempt; KY standard deduction)", fmt(r.st.KY.ti));
+    push("KENTUCKY TAX (3.0% — VERIFY 2026 certified rate)", fmt(r.st.KY.tax));
   }
   if(r.stCred>0) push("Less other state credits entered (nonrefundable, floor $0)", fmt(Math.min(r.stCred, r.st[inp.state].before||0)));
 
@@ -2391,12 +2418,13 @@ function buildReport(){
   L.push("  QCD $108,000 (VERIFY); SALT cap $40,400 MFJ / $20,200 other, $10,000 floor > $500k MAGI;");
   L.push("  capital loss cap $3,000 ($1,500 MFS); SS taxation $32k/$44k provisional (MFJ);");
   L.push("  ACA 2-9.5% with 400% FPL cliff, FPL $21,150/2 (Medicare-eligible members excluded);");
-  L.push("  UT 4.5% + credits; ID 5.3%; AZ 2.5% (25% LTCG sub, all assets); WY/NV none.");
+  L.push("  UT 4.5% + credits; ID 5.3%; AZ 2.5% (25% LTCG sub, all assets); WY/NV none;");
+  L.push("  KY 3.0% flat (SS exempt, 65+ retirement exclusion, KY standard deduction — VERIFY 2026 figures).");
   L.push("");
   L.push("SOURCES: IRS Form 1040 (2025-form line structure; 2026 forms pending) and Instructions;");
   L.push("Schedules 1, 1-A, 2, 3, D, SE; Form 8962; IRS Rev. Proc. 2025-32; IRS Pubs 590-A & 915;");
   L.push("IRS PTC Q&A; 2025 HHS poverty guidelines; SSA 2026 wage base; Utah TC-40 instructions");
-  L.push("& SB 71; Idaho HB 40; Arizona A.R.S. 43-1022 & S.B. 1331. Full links in the planner tool.");
+  L.push("& SB 71; Idaho HB 40; Arizona A.R.S. 43-1022 & S.B. 1331; Kentucky DOR (HB 8 rate schedule, Form 740). Full links in the planner tool.");
   L.push("");
   L.push("DISCLAIMER: Educational estimate. Line references follow the 2025-form structure");
   L.push("(2026 forms pending) and are not filing instructions. Excludes AMT, IRMAA, credits");

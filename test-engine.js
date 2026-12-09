@@ -527,6 +527,26 @@ console.log('--- Scenario save status & "Save new scenario" ---');
   delete global.window.confirm;
 }
 
+console.log('--- Kentucky (KY) state model ---');
+{
+  const base = {status:'mfj', state:'KY', age1:62, age2:58, seProfit:0, wages:0, interest:0, qualDiv:100000, ordDiv:0, saleProceeds:0, saleBasis:0, acaOn:false};
+  const r = calc(base);
+  near(r.st.KY.tax, (100000 - T.states.KY.std) * T.states.KY.rate, 0.01, 'KY: flat rate on AGI less the KY standard deduction');
+  const rSS = calc({...base, ssOn:true, ss1:30000});
+  ok(rSS.taxableSS > 0, 'KY: setup — federal taxable SS exists');
+  exact(rSS.st.KY.tax, r.st.KY.tax, 'KY: Social Security fully exempt (tax unchanged when benefits are claimed)');
+  near(rSS.st.KY.ti, 100000 - T.states.KY.std, 0.01, 'KY: taxable income excludes taxable SS');
+  const rRet = calc({...base, age1:71, age2:71, iraW:60000});
+  near(rRet.st.KY.retireExcl, 60000, 0.01, 'KY: 65+ retirement exclusion covers IRA withdrawals');
+  near(rRet.st.KY.tax, (160000 - 60000 - T.states.KY.std) * T.states.KY.rate, 0.01, 'KY: exclusion reduces taxable income');
+  const rCap = calc({...base, age1:71, age2:71, iraW:120000});
+  near(rCap.st.KY.retireExcl, T.states.KY.retire.amt * 2, 0.01, 'KY: exclusion capped at the per-person limit × 65+ members');
+  const rC = calc({...base, stCredits:500});
+  near(rC.st.KY.tax, r.st.KY.tax - 500, 0.01, 'KY: entered state credits reduce KY tax');
+  const rW = calc({...base, wages:50000});
+  near(rW.st.KY.tax, ((100000 + 50000 - T.states.KY.std) * T.states.KY.rate), 0.01, 'KY: wages taxed like everything else (no preference)');
+}
+
 console.log('--- Tutor alignment (tax-tutor.html must mirror the calculator) ---');
 {
   const tutorHtml = fs.readFileSync(path.join(__dirname, 'tax-tutor.html'), 'utf8');
