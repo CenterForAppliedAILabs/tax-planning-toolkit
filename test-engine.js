@@ -41,9 +41,9 @@ global.localStorage = {getItem:()=>null, setItem(){}, removeItem(){}};
 global.requestAnimationFrame = (f)=>f();
 global.setTimeout = (f)=>0;  // don't let the UI schedule timers during tests
 
-eval(src + '\n;global.__calc=calc;global.__DEFAULTS=DEFAULTS;global.__T=T;global.__trueMarginal=trueMarginal;global.__roomFinder=roomFinder;global.__ssClaimFactor=ssClaimFactor;global.__migrateScenario=migrateScenario;global.__buildReport=buildReport;global.__renderScenarios=renderScenarios;global.__sameInputs=sameInputs;global.__FIELDS=FIELDS;global.__MONEY_FIELDS=MONEY_FIELDS;global.__setScenarios=o=>{scenarios=o;};global.__getScenarios=()=>scenarios;global.__renderRoom=renderRoom;global.__rateWaterfall=rateWaterfall;global.__marginalMechanisms=marginalMechanisms;global.__renderRates=renderRates;global.__setRepayExcluded=v=>{repayExcluded=!!v;};');
+eval(src + '\n;global.__calc=calc;global.__DEFAULTS=DEFAULTS;global.__T=T;global.__trueMarginal=trueMarginal;global.__roomFinder=roomFinder;global.__ssClaimFactor=ssClaimFactor;global.__migrateScenario=migrateScenario;global.__buildReport=buildReport;global.__renderScenarios=renderScenarios;global.__sameInputs=sameInputs;global.__FIELDS=FIELDS;global.__MONEY_FIELDS=MONEY_FIELDS;global.__APP_VERSION=APP_VERSION;global.__APP_VERSION_DATE=APP_VERSION_DATE;global.__setScenarios=o=>{scenarios=o;};global.__getScenarios=()=>scenarios;global.__renderRoom=renderRoom;global.__rateWaterfall=rateWaterfall;global.__marginalMechanisms=marginalMechanisms;global.__renderRates=renderRates;global.__setRepayExcluded=v=>{repayExcluded=!!v;};');
 const calc = global.__calc, DEFAULTS = global.__DEFAULTS, T = global.__T;
-const MONEY_FIELDS = global.__MONEY_FIELDS, roomFinder = global.__roomFinder, ssClaimFactor = global.__ssClaimFactor, migrateScenario = global.__migrateScenario, buildReport = global.__buildReport;
+const MONEY_FIELDS = global.__MONEY_FIELDS, APP_VERSION = global.__APP_VERSION, APP_VERSION_DATE = global.__APP_VERSION_DATE, roomFinder = global.__roomFinder, ssClaimFactor = global.__ssClaimFactor, migrateScenario = global.__migrateScenario, buildReport = global.__buildReport;
 const renderScenarios = global.__renderScenarios, sameInputs = global.__sameInputs, FIELDS = global.__FIELDS, setScenarios = global.__setScenarios, getScenarios = global.__getScenarios, renderRoom = global.__renderRoom;
 const trueMarginal = global.__trueMarginal, rateWaterfall = global.__rateWaterfall, marginalMechanisms = global.__marginalMechanisms, renderRates = global.__renderRates;
 
@@ -545,6 +545,17 @@ console.log('--- Kentucky (KY) state model ---');
   near(rC.st.KY.tax, r.st.KY.tax - 500, 0.01, 'KY: entered state credits reduce KY tax');
   const rW = calc({...base, wages:50000});
   near(rW.st.KY.tax, ((100000 + 50000 - T.states.KY.std) * T.states.KY.rate), 0.01, 'KY: wages taxed like everything else (no preference)');
+}
+
+console.log('--- Version numbering ---');
+{
+  ok(/^\d+\.\d+\.\d+$/.test(APP_VERSION), `version: APP_VERSION is semver (v${APP_VERSION})`);
+  ok(/^\d{4}-\d{2}-\d{2}$/.test(APP_VERSION_DATE), 'version: APP_VERSION_DATE is an ISO date');
+  ok(/id="appVersion"/.test(html) && /APP_VERSION \+ " · " \+ APP_VERSION_DATE/.test(src), 'version: footer slot filled from the single source constant');
+  const rep = buildReport();
+  ok(rep.includes('Tool version ' + APP_VERSION + ' (' + APP_VERSION_DATE + ')'), 'version: tax-pro export carries the version and date');
+  ok(/tax-projection-2026-v" \+ APP_VERSION/.test(src), 'version: exported filename includes the version');
+  ok(/MAJOR\.MINOR\.PATCH/.test(fs.readFileSync(path.join(__dirname, 'readme.html'), 'utf8')), 'version: scheme documented in the README runbook');
 }
 
 console.log('--- Tutor alignment (tax-tutor.html must mirror the calculator) ---');

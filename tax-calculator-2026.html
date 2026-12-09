@@ -192,6 +192,7 @@
   footer{margin-top:10px; font-size:.77rem; color:var(--muted); line-height:1.7;}
   footer h3{color:var(--ink); font-size:.9rem; margin-bottom:8px;}
   .copyright{margin-top:12px; font-size:.74rem;}
+  .verline{margin-top:12px; font-size:.74rem;}
   footer a{color:var(--accent); text-decoration:none;}
   footer a:hover{text-decoration:underline;}
   .cols{display:grid; grid-template-columns:1fr 1fr; gap:5px 22px;}
@@ -636,6 +637,7 @@
     </div>
     <div class="disclaimer">⚠️ <b>Educational estimate only — not tax, legal, or investment advice.</b> Simplifications include: annualized ACA credit (no monthly proration or Form 1095-A reconciliation), approximate MAGI ordering, no AMT, no IRMAA, no state additions/subtractions beyond those shown, no QBI wage/SSTB limits above $403,550 MFJ, annual (not quarterly) safe-harbor check with no Form 2210 annualized-income method, Solo 401(k) employer share ≈ SE earnings after ½ SE tax ÷ 6, QCD and early-distribution age tests on whole ages, RMDs on the oldest spouse's age against the whole balance, and Form 8606 basis pro-rated on the 12/31 balance. Items marked VERIFY are pending final 2026 publications. The Form 1040 line map is for orientation, not filing instructions. Take the export to a CPA/EA before acting on large conversions or sales.</div>
     <div class="copyright">© 2026 <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">Applied AI Labs</a> · <a href="https://www.appliedailabs.com" target="_blank" rel="noopener">www.appliedailabs.com</a></div>
+    <div class="verline">Tax Planner <span id="appVersion"></span> · change history in the <a href="readme.html">README &amp; runbook</a></div>
   </footer>
 </div>
 
@@ -675,6 +677,11 @@
 
 <script>
 "use strict";
+/* ===================== VERSION ===================== */
+/* MAJOR.MINOR.PATCH — MAJOR: annual rework or engine-logic change · MINOR: new feature (a card, a state, a panel)
+   · PATCH: fixes and tuning. Bump on every meaningful edit; the change history lives in readme.html §7. */
+const APP_VERSION = "2.1.0";
+const APP_VERSION_DATE = "2026-12-09";
 /* ===================== 2026 CONSTANTS (see Sources) ===================== */
 /* Federal figures per IRS Rev. Proc. 2025-32 (Oct 2025), SSA 2026 wage base, and the 2025 HHS poverty guidelines. */
 const T = {
@@ -2139,6 +2146,7 @@ function buildReport(){
   L.push("=====================================================================");
   L.push("  2026 TAX PROJECTION — PREPARED FOR REVIEW BY A TAX PROFESSIONAL");
   L.push("  Generated " + new Date().toLocaleDateString("en-US") + "  ·  Educational estimate, not advice");
+  L.push("  Tool version " + APP_VERSION + " (" + APP_VERSION_DATE + ")");
   L.push("=====================================================================");
   const married = inp.status==="mfj"||inp.status==="mfs";
   const money = v => { const n = +v||0; return n < 0 ? "−$"+fmtInput(-n) : "$"+fmtInput(n); };
@@ -2495,7 +2503,7 @@ $("btnDownload").addEventListener("click", ()=>{
   try{
     const blob = new Blob([$("reportText").value], {type:"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-    a.download="tax-projection-2026.txt"; a.click(); URL.revokeObjectURL(a.href);
+    a.download="tax-projection-2026-v" + APP_VERSION + ".txt"; a.click(); URL.revokeObjectURL(a.href);
   }catch(e){ alert("Download blocked in this preview — use Copy instead."); }
 });
 
@@ -2657,6 +2665,8 @@ $("btnTheme").addEventListener("click", ()=>{
   applyTheme(theme);
 });
 
+$("appVersion").textContent = "v" + APP_VERSION + " · " + APP_VERSION_DATE;
+console.log("Tax Planner v" + APP_VERSION + " (" + APP_VERSION_DATE + ")");
 loadStore();
 (function restoreRepayToggle(){ let v=null; try{ v = localStorage.getItem(REPAY_KEY); }catch(e){} if(v==="0"){ repayExcluded = true; $("exclRepay").checked = false; } })();
 (function restoreInputs(){
