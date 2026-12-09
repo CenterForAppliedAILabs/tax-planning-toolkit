@@ -218,7 +218,7 @@ const calc=global.__calc, DEFAULTS=global.__DEFAULTS;
     <h3>Step 3 — Golden scenarios (TY2026 expected values)</h3>
     <table>
       <tr><th>Scenario</th><th>Inputs</th><th>Expected (TY2026)</th></tr>
-      <tr><td>Defaults regression</td><td><code>calc({...DEFAULTS})</code></td><td>fed ≈ 16,812 · UT ≈ 8,873 · total ≈ 25,684 · PTC 0 (over400=true) · repayment 0</td></tr>
+      <tr><td>Baseline case study</td><td><code>BASELINE</code> in <code>test-engine.js</code> — MFJ 62/58, UT; SE 40,000 · interest 15,000 · QDI 60,000 · ORD 5,000 · sale 100,000/20,000 · SS 42,000 · SLCSP 1,900/mo</td><td>fed ≈ 16,812 · UT ≈ 8,873 · total ≈ 25,684 · PTC 0 (over400=true) · repayment 0</td></tr>
       <tr><td>Below-cliff ACA</td><td>seProfit 10,000, interest 5,000, qualDiv 20,000, ordDiv 1,000, sale 30,000/20,000</td><td>AGI ≈ 45,294 · ratio ≈ 2.14 · PTC ≈ 19,722</td></tr>
       <tr><td>Wage-base cap</td><td>seProfit 500,000, acaOn false</td><td>seTax = <b>36,268.75</b> exactly (12.4% × 184,500 + 2.9% × 461,750)</td></tr>
       <tr><td>Stacking example</td><td>MFJ, wages 80,000, sale 40,000/0, everything else 0, WY</td><td>taxable income 87,800 — ordinary portion 47,800 after the 40,000 preferential · at0=40,000 · at15=at20=0 · ordinary tax 5,240</td></tr>
@@ -227,6 +227,7 @@ const calc=global.__calc, DEFAULTS=global.__DEFAULTS;
       <tr><td>MFS ineligibility</td><td><code>status:'mfs', aptc:10000</code></td><td>PTC 0 · repayment 10,000</td></tr>
       <tr><td>No-excess payback</td><td>below-cliff inputs + <code>aptc:5000</code></td><td>repayment 0</td></tr>
     </table>
+    <div class="callout"><b>Shipped defaults are a clean slate:</b> MFJ, ages 62/58, Utah, 0 dependents, ACA coverage on (household 2), and every money field at <b>0</b> — the only non-zero default is the 5% expected-return assumption used by the RMD projection. The golden scenarios above run against the <code>BASELINE</code> fixture in <code>test-engine.js</code>, not the shipped defaults, so cleaning the inputs can never silently invalidate the regression suite. The harness also asserts that the HTML <code>value=""</code> attributes match <code>DEFAULTS</code> (they are the first-run defaults before any auto-save exists) and that a fresh page estimates $0.</div>
     <p>When you update for a new year, recompute this table by hand for two or three scenarios from the new Rev. Proc. numbers and replace the expectations — then the suite protects next year's update too.</p>
 
     <h3>Step 4 — Browser walk-through</h3>

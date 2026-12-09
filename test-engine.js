@@ -41,9 +41,9 @@ global.localStorage = {getItem:()=>null, setItem(){}, removeItem(){}};
 global.requestAnimationFrame = (f)=>f();
 global.setTimeout = (f)=>0;  // don't let the UI schedule timers during tests
 
-eval(src + '\n;global.__calc=calc;global.__DEFAULTS=DEFAULTS;global.__T=T;global.__trueMarginal=trueMarginal;global.__roomFinder=roomFinder;global.__ssClaimFactor=ssClaimFactor;global.__migrateScenario=migrateScenario;global.__buildReport=buildReport;global.__renderScenarios=renderScenarios;global.__sameInputs=sameInputs;global.__FIELDS=FIELDS;global.__setScenarios=o=>{scenarios=o;};global.__getScenarios=()=>scenarios;global.__renderRoom=renderRoom;global.__rateWaterfall=rateWaterfall;global.__marginalMechanisms=marginalMechanisms;global.__renderRates=renderRates;global.__setRepayExcluded=v=>{repayExcluded=!!v;};');
+eval(src + '\n;global.__calc=calc;global.__DEFAULTS=DEFAULTS;global.__T=T;global.__trueMarginal=trueMarginal;global.__roomFinder=roomFinder;global.__ssClaimFactor=ssClaimFactor;global.__migrateScenario=migrateScenario;global.__buildReport=buildReport;global.__renderScenarios=renderScenarios;global.__sameInputs=sameInputs;global.__FIELDS=FIELDS;global.__MONEY_FIELDS=MONEY_FIELDS;global.__setScenarios=o=>{scenarios=o;};global.__getScenarios=()=>scenarios;global.__renderRoom=renderRoom;global.__rateWaterfall=rateWaterfall;global.__marginalMechanisms=marginalMechanisms;global.__renderRates=renderRates;global.__setRepayExcluded=v=>{repayExcluded=!!v;};');
 const calc = global.__calc, DEFAULTS = global.__DEFAULTS, T = global.__T;
-const roomFinder = global.__roomFinder, ssClaimFactor = global.__ssClaimFactor, migrateScenario = global.__migrateScenario, buildReport = global.__buildReport;
+const MONEY_FIELDS = global.__MONEY_FIELDS, roomFinder = global.__roomFinder, ssClaimFactor = global.__ssClaimFactor, migrateScenario = global.__migrateScenario, buildReport = global.__buildReport;
 const renderScenarios = global.__renderScenarios, sameInputs = global.__sameInputs, FIELDS = global.__FIELDS, setScenarios = global.__setScenarios, getScenarios = global.__getScenarios, renderRoom = global.__renderRoom;
 const trueMarginal = global.__trueMarginal, rateWaterfall = global.__rateWaterfall, marginalMechanisms = global.__marginalMechanisms, renderRates = global.__renderRates;
 
@@ -54,18 +54,20 @@ const near = (a, b, tol, msg) => ok(Math.abs(a-b) <= tol, `${msg} (got ${Math.ro
 const exact = (a, b, msg) => ok(a === b, `${msg} (got ${a}, expected ${b})`);
 const fmtFor = n => (n<0?"−$":"$") + Math.round(Math.abs(n)).toLocaleString("en-US");   // mirror of the page's fmt()
 const pctFor = n => (n*100).toFixed(1) + "%";                                                  // mirror of the page's pct()
-const below = (extra={}) => ({...DEFAULTS, seProfit:10000, interest:5000, qualDiv:20000, ordDiv:1000, saleProceeds:30000, saleBasis:20000, ...extra});
+const below = (extra={}) => ({...BASELINE, seProfit:10000, interest:5000, qualDiv:20000, ordDiv:1000, saleProceeds:30000, saleBasis:20000, ...extra});
+/* BASELINE: the case-study household the golden scenarios were hand-computed against (the shipped app defaults are a clean slate). */
+const BASELINE = {...DEFAULTS, seProfit:40000, interest:15000, qualDiv:60000, ordDiv:5000, saleProceeds:100000, saleBasis:20000, ss1:42000, slcsp:1900};
 
-/* ===================== README §4 golden scenarios (TY2026) ===================== */
-console.log('--- README golden scenarios ---');
+/* ===================== README §4 golden scenarios (TY2026, baseline fixture) ===================== */
+console.log('--- README golden scenarios (baseline fixture) ---');
 {
-  const r = calc({...DEFAULTS});
-  near(r.fed, 16812, 1, 'defaults: federal');
-  near(r.st.UT.tax, 8873, 1, 'defaults: Utah');
-  near(r.total, 25684, 1, 'defaults: total');
-  exact(r.aca.ptc, 0, 'defaults: PTC is 0 (over 400% FPL)');
-  ok(r.aca.over400 === true, 'defaults: over400 flag');
-  exact(r.aca.repayment, 0, 'defaults: no repayment when APTC = 0');
+  const r = calc(BASELINE);
+  near(r.fed, 16812, 1, 'baseline fixture: federal');
+  near(r.st.UT.tax, 8873, 1, 'baseline fixture: Utah');
+  near(r.total, 25684, 1, 'baseline fixture: total');
+  exact(r.aca.ptc, 0, 'baseline fixture: PTC is 0 (over 400% FPL)');
+  ok(r.aca.over400 === true, 'baseline fixture: over400 flag');
+  exact(r.aca.repayment, 0, 'baseline fixture: no repayment when APTC = 0');
 }
 {
   const r = calc(below());
@@ -87,7 +89,7 @@ console.log('--- README golden scenarios ---');
   exact(r.ordTax, 5240, 'stacking: ordinary tax');
 }
 {
-  const r = calc({...DEFAULTS, aptc:20000});
+  const r = calc({...BASELINE, aptc:20000});
   exact(r.aca.repayment, 20000, 'cliff payback: uncapped, full 20,000');
   near(r.total, 45684, 1, 'cliff payback: total');
 }
@@ -107,6 +109,30 @@ console.log('--- README golden scenarios ---');
 }
 
 /* ===================== Dec-2026 refresh probes ===================== */
+console.log('--- Shipped defaults (clean slate) ---');
+{
+  const moneyFields = MONEY_FIELDS.filter(f => DEFAULTS[f] !== undefined);
+  const nz = moneyFields.filter(f => +DEFAULTS[f] !== 0);
+  ok(nz.length === 0, 'defaults: every money field ships at 0' + (nz.length ? ' (nonzero: ' + nz.join(',') + ')' : ''));
+  exact(DEFAULTS.status, 'mfj', 'defaults: Married filing jointly');
+  exact(DEFAULTS.age1, 62, 'defaults: your age 62');
+  exact(DEFAULTS.age2, 58, 'defaults: spouse age 58');
+  exact(DEFAULTS.deps, 0, 'defaults: 0 dependents');
+  exact(DEFAULTS.state, 'UT', 'defaults: Utah');
+  exact(DEFAULTS.hhSize, 2, 'defaults: ACA household of 2');
+  exact(DEFAULTS.acaOn, true, 'defaults: ACA coverage on');
+  // The HTML value="" attributes are the first-run defaults (before any auto-save exists) — they must match DEFAULTS
+  const val = id => { const m = html.match(new RegExp('id="' + id + '"[^>]*value="([^"]*)"')); return m ? m[1] : null; };
+  const pn = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return Number.isFinite(n) ? n : 0; };
+  const mismatched = moneyFields.filter(f => { const v = val(f); return v === null || pn(v) !== DEFAULTS[f]; });
+  ok(mismatched.length === 0, 'defaults: HTML input values match DEFAULTS (' + (mismatched.length ? 'mismatch: ' + mismatched.join(',') : 'all ' + moneyFields.length + ' fields') + ')');
+  ok(val('age1') === '62' && val('age2') === '58' && val('deps') === '0' && val('hhSize') === '2', 'defaults: HTML number inputs match DEFAULTS');
+  ok(/<option value="mfj" selected>/.test(html), 'defaults: filing status ships on MFJ');
+  const r = calc({...DEFAULTS});
+  exact(r.total, 0, 'defaults: clean slate produces a $0 estimate');
+  exact(r.grossIncome, 0, 'defaults: no residual gross income');
+}
+
 console.log('--- Schedule D netting & loss cap ---');
 {
   // $40k LT loss alone → only $3,000 deductible, $37,000 carries forward
@@ -125,13 +151,13 @@ console.log('--- Schedule D netting & loss cap ---');
 }
 {
   // LT gain +40k / ST −15k (the old bug: ST loss offset ordinary income instead of LTCG)
-  const r = calc({...DEFAULTS, stg:-15000, state:'WY', acaOn:false});
+  const r = calc({...DEFAULTS, stg:-15000, saleProceeds:100000, saleBasis:20000, state:'WY', acaOn:false});
   exact(r.ltg, 65000, 'netting: LT 80k − ST 15k = 65k net LT');
   exact(r.stcg, 0, 'netting: ST 0');
 }
 {
   // Short-term holding toggle on the brokerage sale
-  const r = calc({...DEFAULTS, saleST:true, state:'WY', acaOn:false});
+  const r = calc({...DEFAULTS, saleST:true, saleProceeds:100000, saleBasis:20000, state:'WY', acaOn:false});
   exact(r.stcg, 80000, 'holding toggle: sale treated as ST');
   exact(r.ltg, 0, 'holding toggle: no LT gain');
 }
@@ -158,11 +184,11 @@ console.log('--- Medicare guard on ACA ---');
 
 console.log('--- Solo 401(k) / SEP ---');
 {
-  const r = calc({...DEFAULTS, soloDeferral:24500, soloEmployer:true, acaOn:false});
+  const r = calc({...DEFAULTS, seProfit:40000, soloDeferral:24500, soloEmployer:true, acaOn:false});
   ok(r.solo.total > 0, 'solo 401k: contribution computed');
   near(r.solo.ec, (r.seEarn - r.halfSE)/6, 0.01, 'solo 401k: employer share = EI/6');
   exact(r.solo.deferral, 24500, 'solo 401k: employee deferral used in full');
-  near(r.AGI, calc({...DEFAULTS, acaOn:false}).AGI - r.solo.total, 0.01, 'solo 401k: deduction lowers AGI');
+  near(r.AGI, calc({...DEFAULTS, seProfit:40000, acaOn:false}).AGI - r.solo.total, 0.01, 'solo 401k: deduction lowers AGI');
   const r2 = calc({...DEFAULTS, seProfit:5000, soloDeferral:24500, acaOn:false});
   ok(r2.solo.deferral < 24500, 'solo 401k: deferral capped by earned income');
   const r3 = calc({...DEFAULTS, soloDeferral:10000, age1:62, acaOn:false});
@@ -184,7 +210,7 @@ console.log('--- Prepayments & safe harbor ---');
   exact(r.prepay.fedPre, 17000, 'prepayments: federal total');
   exact(r.prepay.safeReq, 20000, 'safe harbor: 100% of prior tax (AGI ≤ 150k)');
   exact(r.prepay.safePct, 1.00, 'safe harbor: 100%');
-  const r2 = calc({...DEFAULTS, fedWh:5000, fedEst:5000, priorTax:20000, priorAGI:200000});
+  const r2 = calc({...BASELINE, fedWh:5000, fedEst:5000, priorTax:20000, priorAGI:200000});   // BASELINE so 90%-of-current-tax binds (clean defaults tax $0)
   exact(r2.prepay.safePct, 1.10, 'safe harbor: 110% when prior AGI > 150k');
   exact(r2.prepay.safeReq, 22000, 'safe harbor: required amount (prior-year rule)');
   exact(r2.prepay.required, Math.min(r2.prepay.cur90, 22000), 'safe harbor: required = lesser of 90% current / prior-year rule');
@@ -207,7 +233,7 @@ console.log('--- RMD ---');
 
 console.log('--- Fill-the-bracket room finder ---');
 {
-  const inp = {...DEFAULTS};
+  const inp = {...BASELINE};   // the classic case study (clean defaults have no gains to cross the 0% line)
   const r = calc(inp);
   const room = roomFinder(inp, r);
   ok(room.length >= 4, 'room finder returns targets');
@@ -266,7 +292,7 @@ console.log('--- Fill-the-bracket room finder ---');
 console.log('--- Effective vs. marginal rate ---');
 {
   // ACA cash: premiums actually paid (bench − APTC) + payback = full price when the whole advance credit comes back
-  const rc = calc({...DEFAULTS, aptc:20000});
+  const rc = calc({...BASELINE, aptc:20000});
   exact(rc.aca.netCash, rc.aca.bench, 'net premium + payback = full price when the APTC is fully repaid');
   exact(rc.aca.repayment, 20000, '…and the repayment is the full advance credit');
   // Marginal with no APTC: cost = Δtax + Δ(allowed credit)
@@ -283,7 +309,7 @@ console.log('--- Effective vs. marginal rate ---');
   ok(tm2.ordPTC > 0 && tm2.r2.aca.repayment === 0 && b2.aca.repayment === 0, 'APTC below allowed credit: cost shows up as the shrinking refundable credit');
   near(tm2.ordPTC, (b0.aca.ptc - tm0.r2.aca.ptc), 1, '…and equals the allowed-credit loss (same slope as the no-APTC case)');
   // Over the cliff with APTC: payback already at the full advance credit → no further ACA term
-  const tm3 = trueMarginal({...DEFAULTS, aptc:20000}, rc);
+  const tm3 = trueMarginal({...BASELINE, aptc:20000}, rc);
   exact(tm3.ordPTC, 0, 'over the cliff: no credit term');
   exact(tm3.r2.aca.repayment - rc.aca.repayment, 0, 'over the cliff: payback already maxed');
   // Waterfall sums to the headline
@@ -299,25 +325,25 @@ console.log('--- Effective vs. marginal rate ---');
   near(b0.total/b0.grossIncome, b0.total/b0.grossIncome, 0, 'effective rate = total ÷ gross income');
   // Banner toggle: leave the payback out of totals/rates while still computing and showing it
   const setRepayExcluded = global.__setRepayExcluded;
-  const incl = calc({...DEFAULTS, aptc:20000});
+  const incl = calc({...BASELINE, aptc:20000});
   near(incl.total, 45684, 1, 'toggle on (default): total includes the payback');
   setRepayExcluded(true);
-  const excl = calc({...DEFAULTS, aptc:20000});
+  const excl = calc({...BASELINE, aptc:20000});
   near(excl.total, 25684, 1, 'toggle off: total excludes the payback');
   near(excl.fedTotal, 16812, 1, 'toggle off: federal total excludes the payback');
   exact(excl.aca.repayment, 20000, 'toggle off: the payback itself is still computed');
   exact(excl.repayInTotals, 0, 'toggle off: repayInTotals = 0');
   near(excl.prepay.fedBal, excl.fedTotal, 1e-9, 'toggle off: balance due excludes the payback');
   near(incl.total - excl.total, 20000, 1e-9, 'toggle: difference is exactly the payback');
-  const tmX = trueMarginal({...DEFAULTS, aptc:20000}, excl);
-  const wfX = rateWaterfall({...DEFAULTS, aptc:20000}, excl, tmX.r2, tmX.ordPTC).find(p => /payback/.test(p.label));
+  const tmX = trueMarginal({...BASELINE, aptc:20000}, excl);
+  const wfX = rateWaterfall({...BASELINE, aptc:20000}, excl, tmX.r2, tmX.ordPTC).find(p => /payback/.test(p.label));
   exact(wfX.v, 0, 'toggle off: waterfall payback component is zero');
-  ok(/excluded/.test(renderRates({...DEFAULTS, aptc:20000}, excl, tmX)), 'rates card: says the payback is excluded');
+  ok(/excluded/.test(renderRates({...BASELINE, aptc:20000}, excl, tmX)), 'rates card: says the payback is excluded');
   const noAca = calc({...DEFAULTS, acaOn:false});
   ok(/excluded/.test(renderRates({...DEFAULTS, acaOn:false}, noAca, trueMarginal({...DEFAULTS, acaOn:false}, noAca))), 'rates card: exclusion note also renders with ACA coverage off (no aca object)');
   ok(/ACA payback EXCLUDED/.test(buildReport()), 'export: flags the exclusion');
   setRepayExcluded(false);
-  near(calc({...DEFAULTS, aptc:20000}).total, 45684, 1, 'toggle back on: totals restored');
+  near(calc({...BASELINE, aptc:20000}).total, 45684, 1, 'toggle back on: totals restored');
 }
 
 console.log('--- Export: data-only section present and purely raw ---');

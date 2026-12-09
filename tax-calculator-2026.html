@@ -328,7 +328,7 @@
           </select>
           <div class="row">
             <div><label>Your age <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="age">affects Form 1040 lines 12d / 12e and 13b</small></label><input type="number" id="age1" value="62" min="18" max="100"></div>
-            <div id="age2wrap"><label>Spouse age <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="age">affects Form 1040 lines 12d / 12e and 13b</small></label><input type="number" id="age2" value="62" min="18" max="100"></div>
+            <div id="age2wrap"><label>Spouse age <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="age">affects Form 1040 lines 12d / 12e and 13b</small></label><input type="number" id="age2" value="58" min="18" max="100"></div>
           </div>
           <div class="hint">Ages drive the IRA catch-up (50+), the extra standard deduction and $6,000/person senior bonus deduction (65+), and Medicare vs ACA (65). Age-65 indicators affect Form 1040 <b>line 12d</b> / <b>12e</b>; the enhanced senior deduction flows to <b>line 13b</b>.</div>
           <label>State <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="state">state return · not a Form 1040 income-tax line</small></label>
@@ -346,7 +346,7 @@
         <details class="sec">
           <summary>💼 <span class="em">Work income &amp; Solo 401(k)</span></summary>
           <label>Self-employment net profit <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="self-employment">Schedule C line 31 → Schedule 1 line 3 → Form 1040 line 8 · 1099-NEC stipends + consulting, after expenses</small></label>
-          <div class="money"><input type="text" inputmode="decimal" id="seProfit" value="40,000"></div>
+          <div class="money"><input type="text" inputmode="decimal" id="seProfit" value="0"></div>
           <div class="hint">Schedule C sole-proprietor profit — no separate business entity needed. Add up every 1099-NEC (board stipends from <b>for-profit</b> universities are self-employment income, and so are AI / business-coaching engagements), then subtract business expenses (travel to board meetings, home office, software). Triggers <b>SE tax</b>, the half-SE deduction and the 20% <b>QBI deduction</b>, and opens Solo 401(k) room below.</div>
           <label>W-2 wages <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="wages">Form 1040 lines 1a → 1z · W-2 box 1</small></label>
           <div class="money"><input type="text" inputmode="decimal" id="wages" value="0"></div>
@@ -360,20 +360,20 @@
         <details class="sec">
           <summary>📈 <span class="em">Investments &amp; brokerage sale</span></summary>
           <label>Taxable interest <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="taxable-interest">Form 1040 line 2b</small></label>
-          <div class="money"><input type="text" inputmode="decimal" id="interest" value="15,000"></div>
+          <div class="money"><input type="text" inputmode="decimal" id="interest" value="0"></div>
           <label>Tax-exempt (municipal) interest <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="tax-exempt-interest">Form 1040 line 2a</small></label>
           <div class="money"><input type="text" inputmode="decimal" id="taxExempt" value="0"></div>
           <div class="hint">Not federally taxed, but it <b>does</b> count toward Social Security taxation and ACA MAGI.</div>
           <label>Qualified dividends <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="qualified-dividends">Form 1040 line 3a · most US stock/fund dividends</small></label>
-          <div class="money"><input type="text" inputmode="decimal" id="qualDiv" value="60,000"></div>
+          <div class="money"><input type="text" inputmode="decimal" id="qualDiv" value="0"></div>
           <label>Non-qualified (ordinary) dividends <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="ordinary-dividends">Form 1040 line 3b</small></label>
-          <div class="money"><input type="text" inputmode="decimal" id="ordDiv" value="5,000"></div>
+          <div class="money"><input type="text" inputmode="decimal" id="ordDiv" value="0"></div>
           <label>Short-term gains <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="short-term-gains">Schedule D Part I → Form 1040 line 7a · held ≤ 1 year, taxed at ordinary rates · enter losses as negative</small></label>
           <div class="money"><input type="text" inputmode="decimal" id="stg" value="0"></div>
           <label style="margin-top:16px;">Brokerage sale this year — proceeds <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="sale-proceeds">Form 8949 column (d) → Schedule D → Form 1040 line 7a; no standalone 1040 line</small></label>
-          <div class="money"><input type="text" inputmode="decimal" id="saleProceeds" value="100,000"></div>
+          <div class="money"><input type="text" inputmode="decimal" id="saleProceeds" value="0"></div>
           <label>Cost basis of the shares sold <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="cost-basis">Form 8949 column (e) → Schedule D → Form 1040 line 7a; no standalone 1040 line</small></label>
-          <div class="money"><input type="text" inputmode="decimal" id="saleBasis" value="20,000"></div>
+          <div class="money"><input type="text" inputmode="decimal" id="saleBasis" value="0"></div>
           <label class="chk"><input type="checkbox" id="saleST"><span>Shares held one year or less (short-term) <span class="sub line-trigger" role="button" tabindex="0" data-help-key="holding-period">default assumes long-term (&gt; 1 year) — the "sell the long-held lots first" distinction</span></span></label>
           <div class="hint" id="gainHint"></div>
           <label style="margin-top:16px;">Capital-loss carryforward into this year <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="capital-loss">Schedule D line 6c / 14c (from last year's Schedule D line 16 loss)</small></label>
@@ -411,7 +411,7 @@
           <label class="chk"><input type="checkbox" id="ssOn"><span>Claiming Social Security this year <span class="sub line-trigger" role="button" tabindex="0" data-help-key="social-security">when on the return: Form 1040 lines 6a / 6b</span></span></label>
           <div id="ssFields" style="display:none;">
             <div class="row">
-              <div><label>Your annual benefit <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="social-security">part of Form 1040 lines 6a / 6b</small></label><div class="money"><input type="text" inputmode="decimal" id="ss1" value="42,000"></div></div>
+              <div><label>Your annual benefit <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="social-security">part of Form 1040 lines 6a / 6b</small></label><div class="money"><input type="text" inputmode="decimal" id="ss1" value="0"></div></div>
               <div id="ss2wrap"><label>Spouse's annual benefit <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="social-security">part of Form 1040 lines 6a / 6b</small></label><div class="money"><input type="text" inputmode="decimal" id="ss2" value="0"></div></div>
             </div>
             <div class="hint">Gross benefits go on line 6a; between 0% and 85% is federally taxable depending on other income — computed below. UT taxes SS (with an offsetting credit); ID, AZ, WY, NV don't.</div>
@@ -434,7 +434,7 @@
           <label class="chk"><input type="checkbox" id="acaOn" checked><span>We buy insurance on the ACA marketplace <span class="sub line-trigger" role="button" tabindex="0" data-help-key="aca-marketplace">pre-Medicare (under 65) · Form 1095-A / Form 8962, not a Form 1040 income line</span></span></label>
           <div id="acaFields">
             <label>Benchmark "SLCSP" premium <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="aca-slcsp">Form 1095-A line 33B → Form 8962 line 11b · not a Form 1040 line</small></label>
-            <div class="money"><input type="text" inputmode="decimal" id="slcsp" value="1,900"></div>
+            <div class="money"><input type="text" inputmode="decimal" id="slcsp" value="0"></div>
             <div class="hint">Find it at healthcare.gov → "plan comparison" or on last year's Form 1095-A, line 33B. A 62-year-old couple is often $1,600–$2,400/month.</div>
             <label>Household size for ACA <small class="input-line line-trigger" role="button" tabindex="0" data-help-key="aca-size">Form 8962 line 1 · not a Form 1040 line</small></label>
             <input type="number" id="hhSize" value="2" min="1" max="8">
@@ -1431,11 +1431,11 @@ const FIELDS = ["status","age1","age2","deps","seProfit","wages","soloDeferral",
   "ordDiv","stg","saleProceeds","saleBasis","saleST","capLossCf","iraW","rothConv","qcd","iraBal","iraBasis","iraGrowth","iraContrib","covered","spouseCovered",
   "ssOn","ss1","ss2","acaOn","slcsp","aptc","hhSize","mortInt","saltPaid","propTax","charity","medical","itemized","stCredits",
   "fedWh","fedEst","stEst","priorTax","priorAGI"];
-const DEFAULTS = {status:"mfj",age1:62,age2:62,deps:0,seProfit:40000,wages:0,soloDeferral:0,soloEmployer:false,interest:15000,taxExempt:0,
-  qualDiv:60000,ordDiv:5000,stg:0,saleProceeds:100000,saleBasis:20000,saleST:false,capLossCf:0,iraW:0,rothConv:0,qcd:0,iraBal:0,iraBasis:0,iraGrowth:5,iraContrib:0,
-  covered:false,spouseCovered:false,ssOn:false,ss1:42000,ss2:0,acaOn:true,slcsp:1900,aptc:0,hhSize:2,
+const DEFAULTS = {status:"mfj",age1:62,age2:58,deps:0,seProfit:0,wages:0,soloDeferral:0,soloEmployer:false,interest:0,taxExempt:0,
+  qualDiv:0,ordDiv:0,stg:0,saleProceeds:0,saleBasis:0,saleST:false,capLossCf:0,iraW:0,rothConv:0,qcd:0,iraBal:0,iraBasis:0,iraGrowth:5,iraContrib:0,
+  covered:false,spouseCovered:false,ssOn:false,ss1:0,ss2:0,acaOn:true,slcsp:0,aptc:0,hhSize:2,
   mortInt:0,saltPaid:0,propTax:0,charity:0,medical:0,itemized:0,stCredits:0,
-  fedWh:0,fedEst:0,stEst:0,priorTax:0,priorAGI:0, state:"UT"};
+  fedWh:0,fedEst:0,stEst:0,priorTax:0,priorAGI:0, state:"UT"};   // clean slate: MFJ 62/58, UT, no residual income data (iraGrowth is the RMD-projection assumption)
 /* Raw labels for the data-only export section (no computed values — only what was entered). */
 const FIELD_LABELS = {
   status:"Filing status", age1:"Your age", age2:"Spouse age", state:"State of residence", deps:"Qualifying dependents",
