@@ -670,6 +670,8 @@
     <div class="mrow">
       <button class="btn ghost" id="btnCopy">Copy to clipboard</button>
       <button class="btn ghost" id="btnDownload">Download .txt</button>
+      <button class="btn ghost" id="btnHtmlOpen" title="Open the report as a navigable HTML document in a new tab">🌐 HTML report</button>
+      <button class="btn ghost" id="btnHtmlSave" title="Download the HTML report as a standalone file">⬇ HTML</button>
       <button class="btn gray" id="btnClose">Close</button>
     </div>
   </div>
@@ -680,7 +682,7 @@
 /* ===================== VERSION ===================== */
 /* MAJOR.MINOR.PATCH — MAJOR: annual rework or engine-logic change · MINOR: new feature (a card, a state, a panel)
    · PATCH: fixes and tuning. Bump on every meaningful edit; the change history lives in readme.html §7. */
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.2.0";
 const APP_VERSION_DATE = "2026-12-09";
 /* ===================== 2026 CONSTANTS (see Sources) ===================== */
 /* Federal figures per IRS Rev. Proc. 2025-32 (Oct 2025), SSA 2026 wage base, and the 2025 HHS poverty guidelines. */
@@ -2405,34 +2407,11 @@ function buildReport(){
     }
   }
   L.push(""); L.push("QUESTIONS TO RAISE WITH THE TAX PRO");
-  L.push("  1. Optimal 2026 Roth conversion amount given ACA credit loss, the 400% FPL");
-  L.push("     subsidy cliff, future RMDs at 73 (schedule above) and the room-to-target table.");
-  L.push("  2. Quarterly 1040-ES amounts / safe harbor for the conversion and 1099-NEC income;");
-  L.push("     whether the prior-year safe harbor is the better route this year.");
-  L.push("  3. Lot selection & specific-ID for the low-basis brokerage sales (holding period");
-  L.push("     entered as " + (r.holdingST ? "short-term" : "long-term") + "); loss carryforward of " + fmt(r.carry) + "; charitable gifting of shares or DAF.");
-  L.push("  4. Social Security claiming timing vs conversion window (62 vs 67/70) — see the");
-  L.push("     claiming-age helper figures in the planner.");
-  L.push("  5. Solo 401(k) adoption deadline (Dec 31 for employee deferrals), employer share");
-  L.push("     calculation, and whether a SEP-IRA or QCDs fit the plan; QBI details.");
-  L.push("  6. IRMAA look-back once each spouse reaches 63 (2-year MAGI lag).");
-  L.push("  7. If income beats our estimate, how much ACA payback should we prepay");
-  L.push("     (safe harbor / 1040-ES), and when to update the Marketplace projection?");
+  for(const q of taxProQuestions(inp, r)) L.push("  " + q);
   L.push(""); L.push("KEY PARAMETERS USED (TY2026)");
-  L.push("  Std deduction MFJ $32,200 (+$1,250/spouse 65+); senior bonus $6,000/person");
-  L.push("  65+ (6% phase-out over $150k MFJ); LTCG 0/15/20 breaks $98,900/$613,700");
-  L.push("  (MFJ); NIIT 3.8% > $250k; SE base $184,500 (shared with W-2 wages); IRA $7,500+$1,000;");
-  L.push("  Solo 401(k) $24,500 + $8,000 catch-up ($11,250 ages 60-63), $72,000 total (VERIFY);");
-  L.push("  QCD $108,000 (VERIFY); SALT cap $40,400 MFJ / $20,200 other, $10,000 floor > $500k MAGI;");
-  L.push("  capital loss cap $3,000 ($1,500 MFS); SS taxation $32k/$44k provisional (MFJ);");
-  L.push("  ACA 2-9.5% with 400% FPL cliff, FPL $21,150/2 (Medicare-eligible members excluded);");
-  L.push("  UT 4.5% + credits; ID 5.3%; AZ 2.5% (25% LTCG sub, all assets); WY/NV none;");
-  L.push("  KY 3.0% flat (SS exempt, 65+ retirement exclusion, KY standard deduction — VERIFY 2026 figures).");
+  for(const p of KEY_PARAM_LINES) L.push("  " + p);
   L.push("");
-  L.push("SOURCES: IRS Form 1040 (2025-form line structure; 2026 forms pending) and Instructions;");
-  L.push("Schedules 1, 1-A, 2, 3, D, SE; Form 8962; IRS Rev. Proc. 2025-32; IRS Pubs 590-A & 915;");
-  L.push("IRS PTC Q&A; 2025 HHS poverty guidelines; SSA 2026 wage base; Utah TC-40 instructions");
-  L.push("& SB 71; Idaho HB 40; Arizona A.R.S. 43-1022 & S.B. 1331; Kentucky DOR (HB 8 rate schedule, Form 740). Full links in the planner tool.");
+  for(const s of SOURCES_LINES) L.push(s);
   L.push("");
   L.push("DISCLAIMER: Educational estimate. Line references follow the 2025-form structure");
   L.push("(2026 forms pending) and are not filing instructions. Excludes AMT, IRMAA, credits");
@@ -2442,6 +2421,305 @@ function buildReport(){
   L.push("distribution rules use whole ages; RMD applies the oldest spouse's age to the whole");
   L.push("balance; Form 8606 basis uses the 12/31 balance as the pro-rata denominator.");
   return L.join("\n");
+}
+
+/* ---------- shared report content (text and HTML builders) ---------- */
+const TAX_PRO_QUESTIONS = [
+  "1. Optimal 2026 Roth conversion amount given ACA credit loss, the 400% FPL subsidy cliff, future RMDs at 73 (schedule above) and the room-to-target table.",
+  "2. Quarterly 1040-ES amounts / safe harbor for the conversion and 1099-NEC income; whether the prior-year safe harbor is the better route this year.",
+  "3. Lot selection & specific-ID for the low-basis brokerage sales (holding period entered as {HOLD}); loss carryforward of {CARRY}; charitable gifting of shares or a donor-advised fund.",
+  "4. Social Security claiming timing vs conversion window (62 vs 67/70) — see the claiming-age helper figures in the planner.",
+  "5. Solo 401(k) adoption deadline (Dec 31 for employee deferrals), employer share calculation, and whether a SEP-IRA or QCDs fit the plan; QBI details.",
+  "6. IRMAA look-back once each spouse reaches 63 (2-year MAGI lag).",
+  "7. If income beats our estimate, how much ACA payback should we prepay (safe harbor / 1040-ES), and when to update the Marketplace projection?"
+];
+function taxProQuestions(inp, r){ return TAX_PRO_QUESTIONS.map(q => q.replace("{HOLD}", r.holdingST ? "short-term" : "long-term").replace("{CARRY}", fmt(r.carry))); }
+const KEY_PARAM_LINES = [
+  "Std deduction MFJ $32,200 (+$1,250/spouse 65+); senior bonus $6,000/person 65+ (6% phase-out over $150k MFJ)",
+  "LTCG 0/15/20 breaks $98,900/$613,700 (MFJ); NIIT 3.8% > $250k; SE base $184,500 (shared with W-2 wages)",
+  "IRA $7,500 + $1,000 catch-up; Solo 401(k) $24,500 + $8,000 catch-up ($11,250 ages 60-63), $72,000 total (VERIFY)",
+  "QCD $108,000 (VERIFY); SALT cap $40,400 MFJ / $20,200 other, $10,000 floor above $500k MAGI; capital loss cap $3,000 ($1,500 MFS)",
+  "SS taxation $32k/$44k provisional (MFJ); ACA 2-9.5% with the 400% FPL cliff, FPL $21,150/2 (Medicare-eligible members excluded)",
+  "UT 4.5% + credits; ID 5.3%; AZ 2.5% (25% LTCG subtraction, all assets); WY/NV none; KY 3.0% flat (SS exempt, 65+ retirement exclusion — VERIFY 2026 figures)"
+];
+const SOURCES_LINES = [
+  "SOURCES: IRS Form 1040 (2025-form line structure; 2026 forms pending) and Instructions; Schedules 1, 1-A, 2, 3, D, SE;",
+  "Form 8962; IRS Rev. Proc. 2025-32; IRS Pubs 560, 590-A, 590-B & 915; IRS PTC Q&A; 2025 HHS poverty guidelines;",
+  "SSA 2026 wage base; Utah TC-40 instructions & SB 71; Idaho HB 40; Arizona A.R.S. 43-1022 & S.B. 1331;",
+  "Kentucky DOR (HB 8 rate schedule, Form 740). Full links in the planner tool."
+];
+
+/* ---------- HTML tax-pro report: standalone, navigable, copy-friendly ---------- */
+function buildHtmlReport(){
+  const inp = readInputs(); const r = calc(inp); const tm = trueMarginal(inp, r);
+  const married = inp.status==="mfj"||inp.status==="mfs";
+  const e = escapeHTML;
+  const money = v => { const n = +v||0; return (n<0?"−$":"$")+fmtInput(Math.abs(n)); };
+  const kv = rows => `<table>` + rows.map(([l,v,note]) => `<tr><td>${l}${note?`<div class="r-note">${note}</div>`:""}</td><td class="num">${v}</td></tr>`).join("") + `</table>`;
+  const S = [];
+  const add = (id, short, title, body) => S.push({id, short, title, body});
+  const repayOn = !!(r.aca && r.aca.repayment>0 && !repayExcluded);
+
+  add("summary","Summary","Summary",
+    kv([
+      ["Total " + (repayExcluded ? "tax <span class='hard'>ACA payback excluded by the banner toggle</span>" : "tax + ACA payback"), fmt(r.total)],
+      ["Federal tax (modeled 1040 line 24)", fmt(r.fed)],
+      [T.states[inp.state].name + " income tax", fmt(r.stTax)],
+      ["ACA premium credit allowed (Form 8962 line 24)", r.aca ? fmt(r.aca.ptc) : "—"],
+      ["ACA payback (Form 8962 line 29)", r.aca ? fmt(r.aca.repayment) : "—"],
+      ["Prepaid (federal + state)", fmt(r.prepay.fedPre + r.prepay.stEst)],
+      ["Due at filing / (refund)", r.prepay.due >= 0 ? fmt(r.prepay.due) + " due" : fmt(-r.prepay.due) + " refund"],
+      ["Gross income received", fmt(r.grossIncome)],
+      ["Effective rate (tax ÷ gross income)", r.grossIncome ? pct(r.total/r.grossIncome) : "—"],
+      ["True marginal — next $1,000 ordinary · LT gain", pct(tm.ordRate) + " · " + pct(tm.ltgRate)],
+    ]));
+
+  const BOOL={covered:1,spouseCovered:1,ssOn:1,acaOn:1,saleST:1,soloEmployer:1};
+  const NUM={age1:1,age2:1,deps:1,hhSize:1,iraGrowth:1};
+  const raw=[];
+  for(const k of DATA_ORDER){
+    if((k==="age2"||k==="spouseCovered"||k==="ss2") && !married) continue;
+    const v=inp[k]; let s;
+    if(k==="status") s=statusNames[v]||String(v);
+    else if(k==="state") s=T.states[v]?T.states[v].name:String(v);
+    else if(BOOL[k]) s=v?"Yes":"No";
+    else if(NUM[k]) s=String(v);
+    else s=money(v);
+    raw.push([e(FIELD_LABELS[k]||k), e(s)]);
+  }
+  add("raw","Data as entered","Data as entered — raw inputs only",
+    `<p class="r-note">Nothing in this section is calculated, capped, netted, or phased out by the tool — exactly what was typed in.</p>` +
+    `<table>` + raw.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join("") + `</table>`);
+
+  const fed=[];
+  if(inp.seProfit>0){
+    fed.push(["SE earnings (92.35% of profit)", fmt(r.seEarn)]);
+    fed.push(["SE tax (12.4% on the wage base left after W-2 wages + 2.9%)", fmt(r.seTax)]);
+    fed.push(["One-half SE tax deduction", "−"+fmt(r.halfSE)]);
+  }
+  if(r.solo.total>0) fed.push(["Solo 401(k)/SEP contribution — deferral "+fmt(r.solo.deferral)+" + employer "+fmt(r.solo.ec), "−"+fmt(r.solo.total)]);
+  if(inp.stg!==0||r.saleGain<0||inp.capLossCf>0||r.capLoss<0){
+    fed.push(["Schedule D netting: ST "+fmt(r.stgRaw)+" vs LT "+fmt(r.ltgRaw)+" (before netting)", ""]);
+    fed.push(["Net ST gain / net LT gain", fmt(r.stcg)+" / "+fmt(r.ltg)]);
+    if(r.capLoss<0) fed.push(["Capital loss deduction (cap "+fmt(r.lossCap)+") / carryforward to next year", fmt(r.capLoss)+" / "+fmt(r.carry)]);
+  }
+  if(r.ss>0) fed.push(["Provisional income / taxable Social Security", fmt(r.provisional)+" / "+fmt(r.taxableSS)]);
+  if(r.iraGross>0) fed.push(["IRA: gross (4a) / taxable (4b) — QCD "+fmt(r.qcd)+" excluded", fmt(r.iraGross)+" / "+fmt(r.iraTaxable)]);
+  fed.push(["Adjusted gross income", fmt(r.AGI)]);
+  fed.push([(r.usingItemized?"Itemized":"Standard")+" deduction", "−"+fmt(r.dedUsed),
+    r.usingItemized ? ("Schedule A: mortgage "+fmt(r.item.mortInt)+" · SALT "+fmt(r.item.saltAllowed)+" of "+fmt(r.item.saltPaid)+" paid (cap "+fmt(r.item.saltCap)+") · medical "+fmt(r.item.medAllowed)+" of "+fmt(r.item.medPaid)+" · charity "+fmt(r.item.charity)+(r.item.other?" · other "+fmt(r.item.other):"")) : ""]);
+  if(r.seniorDed>0) fed.push(["OBBBA senior bonus deduction", "−"+fmt(r.seniorDed)]);
+  if(r.qbi>0) fed.push(["QBI deduction (§199A)"+(r.qbiOverThr?" — over the threshold; wage/SSTB limits may apply":""), "−"+fmt(r.qbi)]);
+  fed.push(["Taxable income", fmt(r.taxable)],
+    ["Ordinary / preferential split", fmt(r.ordTaxable)+" / "+fmt(r.pref)],
+    ["Ordinary income tax", fmt(r.ordTax)],
+    ["LTCG/QDI tax (0/15/20: "+fmt(r.at0)+" / "+fmt(r.at15)+" / "+fmt(r.at20)+")", fmt(r.prefTax)]);
+  if(r.seTax>0) fed.push(["Self-employment tax", fmt(r.seTax)]);
+  if(r.addlMed>0) fed.push(["Additional Medicare tax", fmt(r.addlMed)]);
+  if(r.niit>0) fed.push(["Net Investment Income Tax", fmt(r.niit)]);
+  if(r.earlyPen>0) fed.push(["10% additional tax on early distributions", fmt(r.earlyPen)]);
+  fed.push(["TOTAL FEDERAL TAX (modeled 1040 line 24)", fmt(r.fed)]);
+  add("federal","Federal","Federal calculation (TY2026)", kv(fed));
+
+  const map=[];
+  const mp=(l,a,loc)=>map.push([e(l), a, loc]);
+  mp("W-2 wages", fmt(inp.wages), "Form 1040 lines 1a → 1z");
+  mp("Self-employment net profit", fmt(inp.seProfit), "Schedule C 31 → Schedule 1 3 → Form 1040 8");
+  mp("Taxable / tax-exempt interest", fmt(inp.interest)+" / "+fmt(inp.taxExempt), "Form 1040 2b / 2a");
+  mp("Qualified / non-qualified dividends", fmt(inp.qualDiv)+" / "+fmt(inp.ordDiv), "Form 1040 3a / 3b");
+  mp("Net short-term capital gain", fmt(r.stcg), "Schedule D 7 → Form 1040 7a");
+  mp("Brokerage sale proceeds / basis", fmt(inp.saleProceeds)+" / "+fmt(inp.saleBasis), "Form 8949 columns (d)/(e)"+(r.holdingST?" — short-term":""));
+  mp("Net long-term capital gain", fmt(r.ltg), "Schedule D 15/16 → Form 1040 7a");
+  if(r.capLoss<0) mp("Capital loss deduction ("+fmt(r.carry)+" carries forward)", fmt(r.capLoss), "Schedule D 21 → Form 1040 7a");
+  mp("Traditional IRA withdrawal (gross)", fmt(inp.iraW), "Form 1040 4a/4b"+(r.taxableFrac<1?" ("+Math.round((1-r.taxableFrac)*100)+"% tax-free basis)":""));
+  mp("Roth conversion", fmt(inp.rothConv), "Form 1040 4a/4b");
+  if(r.qcd>0) mp("Qualified charitable distribution (excluded)", fmt(r.qcd), "Form 1040 4a marked QCD");
+  mp("Social Security gross / taxable", fmt(r.ss)+" / "+fmt(r.taxableSS), "Form 1040 6a / 6b");
+  mp("One-half SE tax deduction", fmt(r.halfSE), "Schedule SE 13 → Schedule 1 15/26 → 1040 10");
+  mp("Deductible IRA contribution", fmt(r.ira.ded), "Schedule 1 20/26 → Form 1040 10");
+  if(r.solo.total>0) mp("Solo 401(k) / SEP contribution", fmt(r.solo.total), "Schedule 1 16/26 → Form 1040 10");
+  mp("Adjusted gross income", fmt(r.AGI), "Form 1040 11a / 11b");
+  mp((r.usingItemized?"Itemized":"Standard")+" deduction", fmt(r.dedUsed), "Form 1040 12e"+(r.usingItemized?" (Schedule A)":""));
+  mp("QBI deduction", fmt(r.qbi), "Form 8995/8995-A → Form 1040 13a");
+  if(r.seniorDed>0) mp("Enhanced senior deduction", fmt(r.seniorDed), "Schedule 1-A 37/38 → Form 1040 13b");
+  mp("Taxable income", fmt(r.taxable), "Form 1040 15");
+  mp("Regular income tax", fmt(r.ordTax+r.prefTax), "Form 1040 16");
+  mp("Self-employment tax", fmt(r.seTax), "Schedule SE 12 → Schedule 2 4/21 → 1040 23");
+  if(r.earlyPen>0) mp("Additional tax on early distributions", fmt(r.earlyPen), "Schedule 2 10/21 → 1040 23");
+  if(r.addlMed>0) mp("Additional Medicare tax", fmt(r.addlMed), "Form 8959 → Schedule 2 11/21 → 1040 23");
+  if(r.niit>0) mp("Net Investment Income Tax", fmt(r.niit), "Form 8960 → Schedule 2 12/21 → 1040 23");
+  mp("Modeled federal total", fmt(r.fed), "Form 1040 24 (before unmodeled credits)");
+  if(r.aca){
+    mp("ACA MAGI / household income", fmt(r.aca.magiACA), "Form 8962 2a–3");
+    mp("Estimated allowed PTC", fmt(r.aca.ptc), "Form 8962 24/26 → Schedule 3 → 1040 31");
+    mp("Advance credit received", fmt(r.aca.aptc), "Form 1095-A column C");
+    mp("Excess APTC repayment", fmt(r.aca.repayment), "Form 8962 29 → Schedule 2 → 1040 17");
+  }
+  if(r.prepay.fedPre>0) mp("Federal withholding + estimates", fmt(r.prepay.fedPre), "Form 1040 25a/26 → 33 refund or 37 owed");
+  mp(T.states[inp.state].name+" income tax", fmt(r.stTax), "State return; not a Form 1040 income line");
+  add("linemap","Line map","Where these figures appear — 2026 return line map (2025-form structure)",
+    `<table>` + map.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td>${x[2]}</td></tr>`).join("") + `</table>`);
+
+  if(r.aca){
+    const a=r.aca;
+    let acaRows=[
+      ["ACA MAGI (AGI + tax-exempt interest + untaxed SS)", fmt(a.magiACA)],
+      ["Federal poverty line (marketplace household of "+a.hh+(a.n65med?" — "+a.n65med+" Medicare-eligible member"+(a.n65med>1?"s":"")+" excluded":"")+")", fmt(a.fpl)],
+      ["Income as % of FPL", (a.ratio*100).toFixed(0)+"%"],
+      ["Expected contribution ("+(a.ap*100).toFixed(2)+"% of MAGI)", fmt(a.expected)],
+      ["Benchmark Silver premium (annual)", fmt(a.bench)],
+      ["Advance credit received during the year", fmt(a.aptc)],
+      ["ESTIMATED ALLOWED PREMIUM TAX CREDIT", fmt(a.ptc)],
+      ["Excess advance credit / repayment due"+(a.repayCap?" (capped at "+fmt(a.repayCap)+")":" (uncapped, over 400% FPL)"), fmt(a.excess)+" / "+fmt(a.repayment)],
+    ];
+    let acaNote="2026 law ends the enhanced subsidies — the 400% FPL cliff applies ("+fmt(a.fpl*4)+" of MAGI for this household). "+(a.over400?"This MAGI is ABOVE the cliff: credit is $0 and advance credit is repaid in full.":"This MAGI is below the cliff.");
+    if(a.allMedicare) acaNote+=" Everyone is 65+ (Medicare-eligible): no PTC allowed; advance credit repaid in full.";
+    add("aca","ACA","ACA premium tax credit (Form 8962, plan year 2026)", kv(acaRows)+`<div class="r-note">${e(acaNote)}</div>`);
+  }
+
+  const stRows=[]; let stNote="";
+  if(inp.state==="WY"||inp.state==="NV"){
+    stRows.push([T.states[inp.state].name+" has no individual income tax", "$0"]);
+  } else if(inp.state==="UT"){
+    const u=r.st.UT;
+    stRows.push(["Utah income (≈ federal AGI, incl. taxable SS)", fmt(r.AGI)],
+      ["Tax at 4.5%", fmt(u.gross)],
+      ["− Taxpayer tax credit", "−"+fmt(u.tCred)]);
+    if(r.taxableSS>0) stRows.push(["− Social Security credit (SB 71)", "−"+fmt(u.ssCred)]);
+    if(r.stCred>0) stRows.push(["− Other state credits (entered)", "−"+fmt(Math.min(r.stCred,u.before))]);
+    stRows.push(["UTAH TAX", fmt(u.tax)]);
+    stNote="No LTCG preference; the taxpayer credit phases out at 1.3¢ per $1 above "+fmt(T.states.UT.base[inp.status])+".";
+  } else if(inp.state==="ID"){
+    const d=r.st.ID;
+    stRows.push(["Idaho taxable income (AGI − SS − deduction)", fmt(d.ti)],
+      ["Tax at 5.3% (first "+fmt(T.states.ID.zero[inp.status])+" at 0%)", fmt(d.before)]);
+    if(r.stCred>0) stRows.push(["− Other state credits (entered)", "−"+fmt(Math.min(r.stCred,d.before))]);
+    stRows.push(["IDAHO TAX", fmt(d.tax)]);
+    stNote="Social Security exempt; no state break on stock/fund gains.";
+  } else if(inp.state==="AZ"){
+    const az=r.st.AZ;
+    stRows.push(["25% LTCG subtraction (all assets, S.B. 1331)", "−"+fmt(az.sub)],
+      ["Arizona taxable income", fmt(az.ti)],
+      ["Tax at 2.5%", fmt(az.before)]);
+    if(r.stCred>0) stRows.push(["− Other state credits (entered)", "−"+fmt(Math.min(r.stCred,az.before))]);
+    stRows.push(["ARIZONA TAX", fmt(az.tax)]);
+    stNote="Social Security exempt; effective ~1.875% on long-term gains.";
+  } else if(inp.state==="KY"){
+    const k=r.st.KY;
+    stRows.push(["− Social Security (Kentucky doesn't tax it)", "−"+fmt(r.taxableSS)]);
+    if(k.retireExcl>0) stRows.push(["− Retirement income exclusion, 65+ (up to "+fmt(T.states.KY.retire.amt)+"/person)", "−"+fmt(k.retireExcl)]);
+    stRows.push(["− Kentucky standard deduction (KY's own small amount)", "−"+fmt(T.states.KY.std)],
+      ["Kentucky taxable income", fmt(k.ti)],
+      ["Tax at "+(Math.round(T.states.KY.rate*1000)/10)+"%", fmt(k.before)]);
+    if(r.stCred>0) stRows.push(["− Other state credits (entered)", "−"+fmt(Math.min(r.stCred,k.before))]);
+    stRows.push(["KENTUCKY TAX", fmt(k.tax)]);
+    stNote="Gains and wages taxed alike (no LTCG preference). VERIFY the 2026 certified rate and indexed amounts.";
+  }
+  if(stRows.length) add("state","State","State calculation — "+T.states[inp.state].name, kv(stRows)+(stNote?`<div class="r-note">${e(stNote)}</div>`:""));
+
+  const pp=[
+    ["Federal income tax withheld (W-2 box 2)", fmt(r.prepay.fedWh)],
+    ["Federal estimated payments (1040-ES)", fmt(r.prepay.fedEst)],
+    ["Total federal prepaid", fmt(r.prepay.fedPre)],
+    ["Federal tax"+(repayExcluded?" (payback excluded)":" + ACA payback")+" (modeled 1040 line 24)", fmt(r.prepay.fedTotal)],
+    ["FEDERAL BALANCE DUE / (REFUND)", r.prepay.fedBal>=0 ? fmt(r.prepay.fedBal)+" due" : fmt(-r.prepay.fedBal)+" refund"],
+    ["State prepaid / state tax / state balance", fmt(r.prepay.stEst)+" / "+fmt(r.stTax)+" / "+(r.prepay.stBal>=0?fmt(r.prepay.stBal)+" due":fmt(-r.prepay.stBal)+" refund")],
+  ];
+  if(r.prepay.priorTax>0){
+    pp.push(["Prior-year safe harbor ("+Math.round(r.prepay.safePct*100)+"% of "+fmt(r.prepay.priorTax)+")", fmt(r.prepay.safeReq)],
+      ["90% of this year's modeled tax", fmt(r.prepay.cur90)],
+      ["Annual prepayment required (lesser of the two)", fmt(r.prepay.required)],
+      ["Safe-harbor status", r.prepay.safe ? "MET" : "SHORT by "+fmt(r.prepay.shortBy)+" (≈ "+fmt(r.prepay.quarterly)+"/quarter)"]);
+  }
+  add("prepay","Prepayments","Prepayments, balance due & safe harbor (annual view)", kv(pp)+`<div class="r-note">Annual test only — no quarterly timing or annualized-income installment method (Form 2210). The ACA payback `+(repayExcluded?"is excluded from these figures by the banner toggle":"is included in this year's tax for this purpose")+".</div>");
+
+  const rm=[
+    ["IRA balance 12/31 last year / nondeductible basis", fmt(r.rmd.bal)+" / "+fmt(r.rmd.basis)],
+    ["This year's withdrawals + conversion + QCD", fmt(r.rmd.taken)],
+    ["Expected return used for the projection", (r.rmd.growth*100).toFixed(1)+"%"],
+  ];
+  if(r.rmd.rmdNow>0){
+    rm.push(["ESTIMATED RMD THIS YEAR (age "+r.rmd.oldest+", balance ÷ "+T.rmd.table[Math.min(r.rmd.oldest,120)]+")", fmt(r.rmd.rmdNow)],
+      ["RMD shortfall (25% penalty exposure if not cured)", fmt(r.rmd.shortfall)]);
+  } else {
+    rm.push(["Years until RMDs start / projected balance at "+T.rmd.age, r.rmd.yearsToStart+" / "+fmt(r.rmd.firstBal)],
+      ["PROJECTED FIRST RMD at "+T.rmd.age, fmt(r.rmd.first)+"/yr"]);
+    if(inp.rothConv>0) rm.push(["Reduction from this year's "+fmt(inp.rothConv)+" conversion", "≈ "+fmt(r.rmd.convEffect)+"/yr"]);
+  }
+  let rmdHtml = kv(rm);
+  if(r.rmd.sched.length) rmdHtml += `<table><tr><th>Age</th><th class="num">Start of year</th><th class="num">RMD</th><th class="num">End of year</th></tr>` +
+    r.rmd.sched.map(s=>`<tr><td>${s.age}</td><td class="num">${fmt(s.start)}</td><td class="num">${fmt(s.rmd)}</td><td class="num">${fmt(s.end)}</td></tr>`).join("") + `</table>`;
+  rmdHtml += `<div class="r-note">Uniform Lifetime table (2022 final regs); SECURE 2.0 age-73 start (75 if born 1960+). Each owner's IRAs use their own age — this applies the oldest spouse's age to the whole balance (an upper bound). Later years assume no further contributions or conversions.</div>`;
+  add("rmd","RMD","RMD & IRA balance projection", rmdHtml);
+
+  const cell = v => v===undefined ? "n/a" : v===null ? "already past it" : v===Infinity ? "no practical limit" : fmt(v);
+  const roomRows = roomFinder(inp, r).map(row => [
+    e(row.label)+(row.kind==="hard"?` <span class="hard">hard limit</span>`:"")+`<div class="r-note">${e(row.note||"")}</div>`,
+    row.ord===undefined?"n/a":cell(row.ord), row.ltg===undefined?"n/a":cell(row.ltg)
+  ]);
+  add("room","Room","Room to each target (extra income on top of what's entered; exact via the engine)",
+    `<table><tr><th>Target</th><th class="num">Extra ordinary income</th><th class="num">Extra long-term gain</th></tr>` +
+    roomRows.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join("") + `</table>` +
+    `<div class="r-note">Found by re-running the full engine at each candidate amount, so the Social Security torpedo, deduction phase-outs, NIIT and the ACA cliff are already baked in.</div>`);
+
+  const wfRows = rateWaterfall(inp, r, tm.r2, tm.ordPTC).filter(p=>Math.abs(p.v)>0.5)
+    .map(p=>[e(p.label)+(p.why?`<div class="r-note">${e(p.why)}</div>`:""), (p.v<0?"−":"+")+fmt(Math.abs(p.v))+"  ("+pct(p.v/1000)+")"]);
+  wfRows.push(["= COST OF THE NEXT $1,000 ORDINARY (conversion / withdrawal)", fmt(tm.ordTax+tm.ordPTC)+"  → "+pct(tm.ordRate)]);
+  add("rates","Rates","Effective vs. marginal rate",
+    kv([
+      ["Effective rate = total "+(repayExcluded?"tax":"tax + ACA payback")+" ÷ gross income", r.grossIncome?pct(r.total/r.grossIncome):"—"],
+      ["… over AGI / over taxable income", (r.AGI?pct(r.total/r.AGI):"—")+" / "+(r.taxable?pct(r.total/r.taxable):"—")],
+      ["True marginal — next $1,000 LT gain", pct(tm.ltgRate)],
+    ]) +
+    `<div class="sub-t">The next $1,000 of ordinary income — component waterfall</div>` + kv(wfRows) +
+    `<ul class="rlist">` + marginalMechanisms(inp, r, tm.r2, "ord").map(m=>`<li>${m}</li>`).join("") + `</ul>`);
+
+  const names=Object.keys(scenarios);
+  if(names.length){
+    const scRows = names.map(n=>{
+      const sn = migrateScenario(scenarios[n]); const sr = calc(sn);
+      return [e(n)+((sn.note||"").trim()?`<div class="r-note">${e(sn.note.trim())}</div>`:""), fmt(sr.AGI), fmt(sr.fed), fmt(sr.st[sn.state].tax), sr.aca?fmt(sr.aca.ptc):"—", fmt(sr.prepay.due)];
+    });
+    add("scenarios","Scenarios","Saved scenarios (named snapshots)",
+      `<table><tr><th>Scenario</th><th class="num">AGI</th><th class="num">Federal</th><th class="num">State</th><th class="num">PTC</th><th class="num">Due</th></tr>` +
+      scRows.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td><td class="num">${x[3]}</td><td class="num">${x[4]}</td><td class="num">${x[5]}</td></tr>`).join("") + `</table>`);
+  }
+
+  add("questions","Questions","Questions to raise with the tax pro",
+    `<ul class="rlist">` + taxProQuestions(inp, r).map(q=>`<li>${e(q)}</li>`).join("") + `</ul>`);
+  add("params","Parameters","Key parameters used (TY2026)",
+    `<ul class="rlist">` + KEY_PARAM_LINES.map(p=>`<li>${e(p)}</li>`).join("") + `</ul>`);
+
+  const nav = S.map(s=>`<a href="#${s.id}">${e(s.short)}</a>`).join("");
+  const body = S.map(s=>`<section id="${s.id}"><h2>${e(s.title)}<button type="button" class="no-print" data-copy="${s.id}" title="Copy this section's tables as tab-separated text (pastes into Excel / Sheets)">⧉ copy</button></h2>${s.body}</section>`).join("\n");
+  const gen = new Date().toLocaleString("en-US");
+  const css = `*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0 auto;max-width:960px;padding:0 18px 60px;color:#182234;background:#f6f8fb;line-height:1.5}header{padding:26px 0 12px;border-bottom:3px solid #0b62a4;margin-bottom:14px}h1{font-size:1.4rem;margin:0}.h-sub{color:#52637a;font-size:.85rem;margin-top:4px}nav{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #d5dce6;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px}nav a{color:#0b62a4;text-decoration:none;font-size:.78rem;font-weight:600;border:1px solid #d5dce6;border-radius:999px;padding:3px 10px}nav a:hover{background:#eaf3fb}section{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:16px 18px;margin:14px 0}h2{font-size:1.02rem;margin:0 0 10px;color:#0b62a4;display:flex;align-items:center;gap:8px;justify-content:space-between}table{border-collapse:collapse;width:100%;font-size:.84rem;background:#fff;margin:8px 0}td,th{border:1px solid #d5dce6;padding:6px 9px;text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{background:#eef3f9}.r-note{color:#52637a;font-size:.76rem;margin-top:2px;line-height:1.45}.rlist{margin:8px 0 0 18px;padding:0}.rlist li{margin:4px 0;font-size:.84rem}.sub-t{font-size:.8rem;color:#52637a;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}.hard{color:#b45309;font-weight:700;font-size:.72rem;border:1px solid #d9a13c;border-radius:5px;padding:0 5px}button{border:1px solid #0b62a4;background:#fff;color:#0b62a4;border-radius:7px;padding:3px 9px;font-size:.72rem;font-weight:700;cursor:pointer}button:hover{background:#eaf3fb}footer{margin-top:18px}.no-print{}@media print{nav,button{display:none!important}body{background:#fff;padding:0}section{border:none;break-inside:avoid}nav{display:none}}`;
+  const copyScript = `<` + `script>   // opening tag split so source extractors never drop this line
+(function(){
+  function tsv(sec){
+    var out=[];
+    sec.querySelectorAll("table").forEach(function(t){
+      t.querySelectorAll("tr").forEach(function(tr){
+        out.push(Array.prototype.map.call(tr.querySelectorAll("th,td"),function(c){return c.innerText.replace(/\\s+/g," ").trim();}).join("\\t"));
+      });
+      out.push("");
+    });
+    sec.querySelectorAll("ul.rlist li").forEach(function(li){ out.push(li.innerText.replace(/\\s+/g," ").trim()); });
+    return out.join("\\n");
+  }
+  document.addEventListener("click",function(ev){
+    var b=ev.target && ev.target.closest ? ev.target.closest("button[data-copy]") : null;
+    if(!b) return;
+    var sec=document.getElementById(b.getAttribute("data-copy"));
+    if(!sec) return;
+    var txt=tsv(sec);
+    function done(ok){ b.textContent= ok ? "✓ Copied" : "Select the text to copy"; setTimeout(function(){ b.textContent="⧉ copy"; },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);}); }
+    else done(false);
+  });
+})();
+<\/script>`;
+  return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>2026 Tax Report — v${APP_VERSION}</title>\n<style>${css}</style>\n</head>\n<body>\n<header><h1>2026 Tax Report — prepared for review by a tax professional</h1><div class="h-sub">Generated ${gen} · Tool version ${APP_VERSION} (${APP_VERSION_DATE}) · © 2026 <a href="https://www.appliedailabs.com">Applied AI Labs</a> · Educational estimate, not advice</div></header>\n<nav class="no-print">${nav}<button type="button" onclick="window.print()">🖨 Print</button></nav>\n${body}\n<footer><div class="r-note">${e(SOURCES_LINES.join(" "))}</div><div class="r-note">Educational estimate only — not tax, legal, or investment advice. Line references follow the 2025-form structure (2026 forms pending). Excludes AMT, IRMAA, unmodeled credits, QBI wage/SSTB limits, Form 1095-A reconciliation and Form 2210 quarterly penalty math. Verify with a CPA or enrolled agent before acting.</div></footer>\n${copyScript}\n</body>\n</html>`;
 }
 
 /* ===================== WIRING ===================== */
@@ -2505,6 +2783,22 @@ $("btnDownload").addEventListener("click", ()=>{
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
     a.download="tax-projection-2026-v" + APP_VERSION + ".txt"; a.click(); URL.revokeObjectURL(a.href);
   }catch(e){ alert("Download blocked in this preview — use Copy instead."); }
+});
+$("btnHtmlOpen").addEventListener("click", ()=>{
+  try{
+    const blob = new Blob([buildHtmlReport()], {type:"text/html"});
+    const url = URL.createObjectURL(blob);
+    const w = window.open(url, "_blank");
+    if(!w) alert("Popup blocked — use ⬇ HTML to download the report instead.");
+    setTimeout(()=>URL.revokeObjectURL(url), 60000);
+  }catch(e){ alert("Could not build the HTML report: " + e.message); }
+});
+$("btnHtmlSave").addEventListener("click", ()=>{
+  try{
+    const blob = new Blob([buildHtmlReport()], {type:"text/html"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="tax-report-2026-v" + APP_VERSION + ".html"; a.click(); URL.revokeObjectURL(a.href);
+  }catch(e){ alert("Download blocked in this preview — use 🌐 HTML report instead."); }
 });
 
 /* ===================== FORM-LINE HOVER / AI HELP ===================== */

@@ -41,7 +41,7 @@ global.localStorage = {getItem:()=>null, setItem(){}, removeItem(){}};
 global.requestAnimationFrame = (f)=>f();
 global.setTimeout = (f)=>0;  // don't let the UI schedule timers during tests
 
-eval(src + '\n;global.__calc=calc;global.__DEFAULTS=DEFAULTS;global.__T=T;global.__trueMarginal=trueMarginal;global.__roomFinder=roomFinder;global.__ssClaimFactor=ssClaimFactor;global.__migrateScenario=migrateScenario;global.__buildReport=buildReport;global.__renderScenarios=renderScenarios;global.__sameInputs=sameInputs;global.__FIELDS=FIELDS;global.__MONEY_FIELDS=MONEY_FIELDS;global.__APP_VERSION=APP_VERSION;global.__APP_VERSION_DATE=APP_VERSION_DATE;global.__setScenarios=o=>{scenarios=o;};global.__getScenarios=()=>scenarios;global.__renderRoom=renderRoom;global.__rateWaterfall=rateWaterfall;global.__marginalMechanisms=marginalMechanisms;global.__renderRates=renderRates;global.__setRepayExcluded=v=>{repayExcluded=!!v;};');
+eval(src + '\n;global.__calc=calc;global.__DEFAULTS=DEFAULTS;global.__T=T;global.__trueMarginal=trueMarginal;global.__roomFinder=roomFinder;global.__ssClaimFactor=ssClaimFactor;global.__migrateScenario=migrateScenario;global.__buildReport=buildReport;global.__renderScenarios=renderScenarios;global.__sameInputs=sameInputs;global.__FIELDS=FIELDS;global.__MONEY_FIELDS=MONEY_FIELDS;global.__APP_VERSION=APP_VERSION;global.__APP_VERSION_DATE=APP_VERSION_DATE;global.__setScenarios=o=>{scenarios=o;};global.__getScenarios=()=>scenarios;global.__renderRoom=renderRoom;global.__rateWaterfall=rateWaterfall;global.__marginalMechanisms=marginalMechanisms;global.__renderRates=renderRates;global.__setRepayExcluded=v=>{repayExcluded=!!v;};global.__buildHtmlReport=buildHtmlReport;');
 const calc = global.__calc, DEFAULTS = global.__DEFAULTS, T = global.__T;
 const MONEY_FIELDS = global.__MONEY_FIELDS, APP_VERSION = global.__APP_VERSION, APP_VERSION_DATE = global.__APP_VERSION_DATE, roomFinder = global.__roomFinder, ssClaimFactor = global.__ssClaimFactor, migrateScenario = global.__migrateScenario, buildReport = global.__buildReport;
 const renderScenarios = global.__renderScenarios, sameInputs = global.__sameInputs, FIELDS = global.__FIELDS, setScenarios = global.__setScenarios, getScenarios = global.__getScenarios, renderRoom = global.__renderRoom;
@@ -556,6 +556,25 @@ console.log('--- Version numbering ---');
   ok(rep.includes('Tool version ' + APP_VERSION + ' (' + APP_VERSION_DATE + ')'), 'version: tax-pro export carries the version and date');
   ok(/tax-projection-2026-v" \+ APP_VERSION/.test(src), 'version: exported filename includes the version');
   ok(/MAJOR\.MINOR\.PATCH/.test(fs.readFileSync(path.join(__dirname, 'readme.html'), 'utf8')), 'version: scheme documented in the README runbook');
+}
+
+console.log('--- HTML tax-pro report ---');
+{
+  const buildHtmlReport = global.__buildHtmlReport;
+  ok(typeof buildHtmlReport === 'function', 'html report: builder exported');
+  const rep = buildHtmlReport();
+  ok(/^<!DOCTYPE html>/.test(rep), 'html report: standalone document');
+  ok(rep.includes('Tool version ' + APP_VERSION + ' (' + APP_VERSION_DATE + ')'), 'html report: carries the tool version and date');
+  const ids=[...rep.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]);
+  ok(ids.length>=10, `html report: ${ids.length} sections`);
+  ok(ids.every(id=>rep.includes(`href="#${id}"`)), 'html report: nav links to every section');
+  ok((rep.match(/data-copy=/g)||[]).length===ids.length, 'html report: every section has a copy button');
+  ok((rep.match(/<script>/g)||[]).length===1 && rep.split('<').filter(s=>s.startsWith('/script>')).length===1, 'html report: embedded copy script block is well-formed (one opener, one closer)');
+  ok(!/NaN/.test(rep) && !/\bundefined\b/.test(rep), 'html report: no NaN/undefined leaked');
+  global.__setRepayExcluded(true);
+  const rep2 = buildHtmlReport();
+  ok(!/NaN/.test(rep2) && !/\bundefined\b/.test(rep2) && /payback excluded/.test(rep2), 'html report: clean with the payback excluded');
+  global.__setRepayExcluded(false);
 }
 
 console.log('--- Tutor alignment (tax-tutor.html must mirror the calculator) ---');
