@@ -682,7 +682,7 @@
 /* ===================== VERSION ===================== */
 /* MAJOR.MINOR.PATCH — MAJOR: annual rework or engine-logic change · MINOR: new feature (a card, a state, a panel)
    · PATCH: fixes and tuning. Bump on every meaningful edit; the change history lives in readme.html §7. */
-const APP_VERSION = "2.2.0";
+const APP_VERSION = "2.2.1";
 const APP_VERSION_DATE = "2026-12-09";
 /* ===================== 2026 CONSTANTS (see Sources) ===================== */
 /* Federal figures per IRS Rev. Proc. 2025-32 (Oct 2025), SSA 2026 wage base, and the 2025 HHS poverty guidelines. */
@@ -2693,7 +2693,7 @@ function buildHtmlReport(){
   const nav = S.map(s=>`<a href="#${s.id}">${e(s.short)}</a>`).join("");
   const body = S.map(s=>`<section id="${s.id}"><h2>${e(s.title)}<button type="button" class="no-print" data-copy="${s.id}" title="Copy this section's tables as tab-separated text (pastes into Excel / Sheets)">⧉ copy</button></h2>${s.body}</section>`).join("\n");
   const gen = new Date().toLocaleString("en-US");
-  const css = `*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0 auto;max-width:960px;padding:0 18px 60px;color:#182234;background:#f6f8fb;line-height:1.5}header{padding:26px 0 12px;border-bottom:3px solid #0b62a4;margin-bottom:14px}h1{font-size:1.4rem;margin:0}.h-sub{color:#52637a;font-size:.85rem;margin-top:4px}nav{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #d5dce6;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px}nav a{color:#0b62a4;text-decoration:none;font-size:.78rem;font-weight:600;border:1px solid #d5dce6;border-radius:999px;padding:3px 10px}nav a:hover{background:#eaf3fb}section{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:16px 18px;margin:14px 0}h2{font-size:1.02rem;margin:0 0 10px;color:#0b62a4;display:flex;align-items:center;gap:8px;justify-content:space-between}table{border-collapse:collapse;width:100%;font-size:.84rem;background:#fff;margin:8px 0}td,th{border:1px solid #d5dce6;padding:6px 9px;text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{background:#eef3f9}.r-note{color:#52637a;font-size:.76rem;margin-top:2px;line-height:1.45}.rlist{margin:8px 0 0 18px;padding:0}.rlist li{margin:4px 0;font-size:.84rem}.sub-t{font-size:.8rem;color:#52637a;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}.hard{color:#b45309;font-weight:700;font-size:.72rem;border:1px solid #d9a13c;border-radius:5px;padding:0 5px}button{border:1px solid #0b62a4;background:#fff;color:#0b62a4;border-radius:7px;padding:3px 9px;font-size:.72rem;font-weight:700;cursor:pointer}button:hover{background:#eaf3fb}footer{margin-top:18px}.no-print{}@media print{nav,button{display:none!important}body{background:#fff;padding:0}section{border:none;break-inside:avoid}nav{display:none}}`;
+  const css = `*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0 auto;max-width:960px;padding:0 18px 60px;color:#182234;background:#f6f8fb;line-height:1.5}header{padding:26px 0 12px;border-bottom:3px solid #0b62a4;margin-bottom:14px}h1{font-size:1.4rem;margin:0}.h-sub{color:#52637a;font-size:.85rem;margin-top:4px}nav{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #d5dce6;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px}nav a{color:#0b62a4;text-decoration:none;font-size:.78rem;font-weight:600;border:1px solid #d5dce6;border-radius:999px;padding:3px 10px}nav a:hover{background:#eaf3fb}section{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:16px 18px;margin:14px 0;scroll-margin-top:64px}h2{font-size:1.02rem;margin:0 0 10px;color:#0b62a4;display:flex;align-items:center;gap:8px;justify-content:space-between}table{border-collapse:collapse;width:100%;font-size:.84rem;background:#fff;margin:8px 0}td,th{border:1px solid #d5dce6;padding:6px 9px;text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{background:#eef3f9}.r-note{color:#52637a;font-size:.76rem;margin-top:2px;line-height:1.45}.rlist{margin:8px 0 0 18px;padding:0}.rlist li{margin:4px 0;font-size:.84rem}.sub-t{font-size:.8rem;color:#52637a;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}.hard{color:#b45309;font-weight:700;font-size:.72rem;border:1px solid #d9a13c;border-radius:5px;padding:0 5px}button{border:1px solid #0b62a4;background:#fff;color:#0b62a4;border-radius:7px;padding:3px 9px;font-size:.72rem;font-weight:700;cursor:pointer}button:hover{background:#eaf3fb}footer{margin-top:18px}.no-print{}@media print{nav,button{display:none!important}body{background:#fff;padding:0}section{border:none;break-inside:avoid}nav{display:none}}`;
   const copyScript = `<` + `script>   // opening tag split so source extractors never drop this line
 (function(){
   function tsv(sec){
@@ -2708,6 +2708,11 @@ function buildHtmlReport(){
     return out.join("\\n");
   }
   document.addEventListener("click",function(ev){
+    var a=ev.target && ev.target.closest ? ev.target.closest("nav a[href^='#']") : null;
+    if(a){
+      var t=document.getElementById(a.hash.slice(1));
+      if(t){ ev.preventDefault(); t.scrollIntoView({behavior:"smooth",block:"start"}); if(history.replaceState) history.replaceState(null,"","#"+t.id); return; }
+    }
     var b=ev.target && ev.target.closest ? ev.target.closest("button[data-copy]") : null;
     if(!b) return;
     var sec=document.getElementById(b.getAttribute("data-copy"));

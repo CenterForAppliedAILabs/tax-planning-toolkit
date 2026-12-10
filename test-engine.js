@@ -570,6 +570,8 @@ console.log('--- HTML tax-pro report ---');
   ok(ids.every(id=>rep.includes(`href="#${id}"`)), 'html report: nav links to every section');
   ok((rep.match(/data-copy=/g)||[]).length===ids.length, 'html report: every section has a copy button');
   ok((rep.match(/<script>/g)||[]).length===1 && rep.split('<').filter(s=>s.startsWith('/script>')).length===1, 'html report: embedded copy script block is well-formed (one opener, one closer)');
+  ok(/scroll-margin-top:64px/.test(rep), 'html report: sections clear the sticky nav when scrolled to');
+  ok(rep.includes('closest("nav a[href^=' + String.fromCharCode(39) + '#" + String.fromCharCode(39) + "]')|| rep.includes("closest(\"nav a[href^='#']\")"), 'html report: nav links smooth-scroll via script (no reliance on fragment navigation)');
   ok(!/NaN/.test(rep) && !/\bundefined\b/.test(rep), 'html report: no NaN/undefined leaked');
   global.__setRepayExcluded(true);
   const rep2 = buildHtmlReport();
